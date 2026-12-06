@@ -1,5 +1,5 @@
 {
- "name": "源管家精选78",
+ "name": "源管家精选90",
  "logo": "https://cfg.m2027.icu/logo.png",
  "sites": [
   {
@@ -623,6 +623,102 @@
    "name": "[瑟]星梦Asmr",
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_163.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_201",
+   "name": "[音]酷我音乐",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_201.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_184",
+   "name": "[短]河马短剧",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_184.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_189",
+   "name": "[短]石榴短剧",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_189.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_078",
+   "name": "[影]抖音",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_078.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_082",
+   "name": "[影]星辰影院",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_082.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_025",
+   "name": "[影]VS影院",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_025.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_204",
+   "name": "l98",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_204.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_193",
+   "name": "[短]蚕驰短剧",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_193.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_301",
+   "name": "[直]91电视直播",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_301.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_302",
+   "name": "[影]影探4K",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_302.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_303",
+   "name": "[影]移动4K",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_303.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_304",
+   "name": "[影]糖豆",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_304.py",
    "searchable": 1,
    "quickSearch": 1
   }
