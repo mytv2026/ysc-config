@@ -64,7 +64,7 @@ async function main() {
     Array.isArray(a.lives) ? a.lives : [],
     Array.isArray(b.lives) ? b.lives : [],
     EXTRA_LIVES
-  ).filter((x) => x && x.url && x.name !== '\u7efc\u5408\u76f4\u64ad');
+  ).filter((x) => x && x.url && x.name !== '\u7efc\u5408\u76f4\u64ad' && !String(x.url).includes('o.nxog.top'));
   const seenLive = new Set();
   out.lives = lives.filter((l) => {
     if (seenLive.has(l.url)) return false;
