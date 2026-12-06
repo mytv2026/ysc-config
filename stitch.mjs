@@ -119,6 +119,16 @@ async function main() {
     return true;
   });
 
+  // 追加源管家精选 py 源（远程 py 直链方式，实测可用）
+  try {
+    const pyList = JSON.parse(readFileSync('py-78.json', 'utf8')).sites || [];
+    const have = new Set(sites.map((x) => x.key));
+    for (const ps of pyList) {
+      if (!ps || !ps.api || have.has(ps.key)) continue;
+      sites.push(ps);
+      have.add(ps.key);
+    }
+  } catch (e) { console.warn('py-78.json 未加载：', e.message); }
   out.sites = sites;
   return { json: JSON.stringify(out), count: sites.length, lives: out.lives.length };
 }
