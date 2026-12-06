@@ -1,5 +1,5 @@
 {
- "name": "源管家精选90",
+ "name": "源管家精选92",
  "logo": "https://cfg.m2027.icu/logo.png",
  "sites": [
   {
@@ -719,6 +719,22 @@
    "name": "[影]糖豆",
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_304.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_311",
+   "name": "[直]网络直播",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_311.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_312",
+   "name": "[直]Pandalive",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_312.py",
    "searchable": 1,
    "quickSearch": 1
   }
