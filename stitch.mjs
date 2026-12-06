@@ -137,6 +137,14 @@ async function main() {
     pyTop.sort((a, b) => TOP_NAMES.findIndex((t) => String(a.name).includes(t)) - TOP_NAMES.findIndex((t) => String(b.name).includes(t)));
     sites = pyTop.concat(sites, pyRest);
   } catch (e) { console.warn('py-78.json 未加载：', e.message); }
+  // B 站系列（哔哩/听书/戏曲/歌曲/演唱/美食/编程/武术/套餐…）合并成连续一块，排在最前
+  const BILI_RE = /bili|哔哩/i;
+  const isBili = (x) => BILI_RE.test(String(x.name || '')) || BILI_RE.test(String(x.key || ''));
+  const bili = sites.filter(isBili);
+  if (bili.length > 1) {
+    const rest = sites.filter((x) => !isBili(x));
+    sites = bili.concat(rest);
+  }
   out.sites = sites;
   return { json: JSON.stringify(out), count: sites.length, lives: out.lives.length };
 }
