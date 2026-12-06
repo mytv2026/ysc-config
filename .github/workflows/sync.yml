@@ -2,32 +2,57 @@ name: sync-config
 
 on:
   schedule:
-    - cron: '0 18 * * *'
+    - cron: '0 18 * * *'   # UTC 18:00 = 北京时间 02:00
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: sync-config
+  cancel-in-progress: false
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Generate config
-        run: node stitch.mjs > doubao.json
-      - name: Commit if changed
+
+      - name: 生成配置（失败则保留上一版，绝不写坏）
+        run: |
+          if node stitch.mjs > /tmp/new.json; then
+            node -e "
+              const d=require('/tmp/new.json');
+              if(!Array.isArray(d.sites)||d.sites.length<40) throw new Error('站源太少:'+(d.sites&&d.sites.length));
+              if(!Array.isArray(d.lives)||d.lives.length<3) throw new Error('直播太少');
+              console.log('校验通过:',d.sites.length,'站源 /',d.lives.length,'直播');
+            " && cp /tmp/new.json doubao.json
+          else
+            echo "::warning::缝合失败，保留上一版 doubao.json"
+          fi
+
+      - name: 提交（有变化就提交；没变化就心跳空提交，防止 GitHub 60 天自动停用定时任务）
         run: |
           git config user.name "ysc-bot"
           git config user.email "bot@users.noreply.github.com"
-          if git diff --quiet -- doubao.json; then
-            echo "no change"
+          git add doubao.json stitch.mjs
+          if git diff --cached --quiet; then
+            git commit --allow-empty -m "heartbeat $(date -u '+%Y-%m-%d %H:%M UTC')"
           else
-            git add doubao.json
             git commit -m "auto sync $(date -u '+%Y-%m-%d %H:%M UTC')"
-            git push
           fi
-      - name: Purge jsDelivr
-        run: curl -sS "https://purge.jsdelivr.net/gh/mytv2026/ysc-config@main/doubao.json" || true
+          git push
+
+      - name: 清 CDN 缓存
+        run: |
+          curl -sS "https://purge.jsdelivr.net/gh/mytv2026/ysc-config@main/doubao.json" || true
+          curl -sS "https://purge.jsdelivr.net/gh/mytv2026/ysc-config@latest/doubao.json" || true
+
+      - name: 线上体检
+        run: |
+          sleep 10
+          curl -sS --max-time 20 https://cfg.m2027.icu/health || true
