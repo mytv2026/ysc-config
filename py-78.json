@@ -1,0 +1,630 @@
+{
+ "name": "源管家精选78",
+ "logo": "https://cfg.m2027.icu/logo.png",
+ "sites": [
+  {
+   "key": "py_012",
+   "name": "[影]1234影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_012.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_013",
+   "name": "[影]37电影网",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_013.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_014",
+   "name": "[影]4K影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_014.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_016",
+   "name": "[影]55影院",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_016.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_017",
+   "name": "[影]6080影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_017.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_018",
+   "name": "[影]6080新视觉",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_018.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_019",
+   "name": "[影]66大片网",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_019.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_020",
+   "name": "[影]808影院",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_020.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_021",
+   "name": "[影]CNFLIX",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_021.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_022",
+   "name": "[影]E佬苹果",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_022.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_023",
+   "name": "[影]FoFo影院",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_023.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_024",
+   "name": "[影]LIBVIO",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_024.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_026",
+   "name": "[影]ZIP0影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_026.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_027",
+   "name": "[影]bilibili",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_027.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_028",
+   "name": "[影]ik4k影院",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_028.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_029",
+   "name": "[影]pomo",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_029.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_030",
+   "name": "[影]vidhub",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_030.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_031",
+   "name": "[影]一席",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_031.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_032",
+   "name": "[影]一起刷",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_032.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_033",
+   "name": "[影]一起影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_033.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_034",
+   "name": "[影]云朵视频",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_034.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_035",
+   "name": "[影]仙腾影院",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_035.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_036",
+   "name": "[影]优酷",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_036.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_037",
+   "name": "[影]低端影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_037.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_039",
+   "name": "[影]免扫",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_039.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_040",
+   "name": "[影]兔岛影院",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_040.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_042",
+   "name": "[影]八戒影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_042.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_043",
+   "name": "[影]共青春",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_043.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_044",
+   "name": "[影]农民影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_044.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_045",
+   "name": "[影]初见影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_045.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_047",
+   "name": "[影]剧集网",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_047.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_048",
+   "name": "[影]努努影院",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_048.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_049",
+   "name": "[影]华数TV",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_049.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_052",
+   "name": "[影]厂长资源",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_052.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_054",
+   "name": "[影]周六影库",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_054.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_055",
+   "name": "[影]咕噜",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_055.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_056",
+   "name": "[影]咕噜咕噜",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_056.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_057",
+   "name": "[影]咸鱼影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_057.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_058",
+   "name": "[影]嗷呜",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_058.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_059",
+   "name": "[影]嘀嗒影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_059.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_060",
+   "name": "[影]夏日影院",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_060.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_061",
+   "name": "[影]多多影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_061.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_062",
+   "name": "[影]多瑙影院",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_062.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_065",
+   "name": "[影]大马猴",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_065.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_066",
+   "name": "[影]奇优影院",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_066.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_067",
+   "name": "[影]奇点影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_067.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_068",
+   "name": "[影]威视TV",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_068.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_070",
+   "name": "[影]小苹果",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_070.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_071",
+   "name": "[影]小鸡暴走",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_071.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_072",
+   "name": "[影]山水影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_072.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_074",
+   "name": "[影]开端影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_074.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_075",
+   "name": "[影]影巢",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_075.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_077",
+   "name": "[影]手机影院",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_077.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_078",
+   "name": "[影]抖音",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_078.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_079",
+   "name": "[影]搜剧AI",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_079.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_080",
+   "name": "[影]无极电影",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_080.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_083",
+   "name": "[影]枝枝影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_083.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_084",
+   "name": "[影]枫叶",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_084.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_085",
+   "name": "[影]枫叶4K",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_085.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_086",
+   "name": "[影]枫叶影院",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_086.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_090",
+   "name": "[影]毒口条影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_090.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_091",
+   "name": "[影]毒舌影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_091.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_093",
+   "name": "[影]泥视频",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_093.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_095",
+   "name": "[影]热播APP",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_095.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_096",
+   "name": "[影]爱奇艺",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_096.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_097",
+   "name": "[影]爱瓜影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_097.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_099",
+   "name": "[影]特狗影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_099.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_100",
+   "name": "[影]独播库",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_100.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_101",
+   "name": "[影]瓜子",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_101.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_102",
+   "name": "[影]瓜子APP",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_102.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_103",
+   "name": "[影]电影云集",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_103.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_104",
+   "name": "[影]电影天堂",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_104.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_106",
+   "name": "[影]白洋影院",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_106.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_107",
+   "name": "[影]百花影院",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_107.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_108",
+   "name": "[影]看剧AI",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_108.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_109",
+   "name": "[影]看剧AI19",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_109.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_110",
+   "name": "[影]看戏影视",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_110.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "py_112",
+   "name": "[影]第七影院",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_112.py",
+   "searchable": 1,
+   "quickSearch": 1
+  }
+ ]
+}
