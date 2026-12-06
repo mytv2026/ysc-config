@@ -75,7 +75,7 @@ async function main() {
   }
 
   const seen = new Set();
-  const sites = picked.map((s0) => {
+  let sites = picked.map((s0) => {
     const s = { ...s0 };
     let k = clean(s.key) || 'site';
     const base = k;
@@ -120,14 +120,22 @@ async function main() {
   });
 
   // 追加源管家精选 py 源（远程 py 直链方式，实测可用）
+  // TOP：把最常用的几个置顶在最前面，其余 py 源接在原有 45 源之后
+  const TOP_NAMES = ['哔哩直播', '91电视直播', '网络直播', '酷我音乐', '河马短剧', '石榴短剧', '蚕驰短剧', '抖音', '糖豆', '移动4K'];
+  let pyTop = [];
   try {
     const pyList = JSON.parse(readFileSync('py-78.json', 'utf8')).sites || [];
     const have = new Set(sites.map((x) => x.key));
+    const pyRest = [];
     for (const ps of pyList) {
       if (!ps || !ps.api || have.has(ps.key)) continue;
-      sites.push(ps);
       have.add(ps.key);
+      const nm = String(ps.name || '');
+      if (TOP_NAMES.some((t) => nm.includes(t))) pyTop.push(ps);
+      else pyRest.push(ps);
     }
+    pyTop.sort((a, b) => TOP_NAMES.findIndex((t) => String(a.name).includes(t)) - TOP_NAMES.findIndex((t) => String(b.name).includes(t)));
+    sites = pyTop.concat(sites, pyRest);
   } catch (e) { console.warn('py-78.json 未加载：', e.message); }
   out.sites = sites;
   return { json: JSON.stringify(out), count: sites.length, lives: out.lives.length };
