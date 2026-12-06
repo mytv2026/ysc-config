@@ -1,0 +1,30 @@
+{
+ "name": "PY测试配置",
+ "logo": "https://cfg.m2027.icu/logo.png",
+ "sites": [
+  {
+   "key": "t1",
+   "name": "①远程py直链",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_044.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "t2",
+   "name": "②py协议",
+   "type": 3,
+   "api": "py://py_044.py",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "t3",
+   "name": "③镜像直链",
+   "type": 3,
+   "api": "https://ghfast.top/https://raw.githubusercontent.com/mytv2026/ysc-config/main/py/py_044.py",
+   "searchable": 1,
+   "quickSearch": 1
+  }
+ ]
+}
