@@ -92,9 +92,9 @@ async function main() {
   for (const [k, v] of Object.entries(topSrc)) {
     if (!['sites', 'lives', 'wallpaper', 'logo', 'updateTime', 'version'].includes(k)) out[k] = v;
   }
-  const now = new Date();
+  const now = new Date(Date.now() + 8 * 3600 * 1000); // 北京时间
   const pad = (x) => String(x).padStart(2, '0');
-  const stamp = `${now.getUTCFullYear()}-${pad(now.getUTCMonth() + 1)}-${pad(now.getUTCDate())} ${pad((now.getUTCHours() + 8) % 24)}:${pad(now.getUTCMinutes())}`;
+  const stamp = `${now.getUTCFullYear()}-${pad(now.getUTCMonth() + 1)}-${pad(now.getUTCDate())} ${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}`;
   out.name = '豆包配置';
   out.logo = 'https://cfg.m2027.icu/logo.png';
   out.version = stamp.replace(/[-: ]/g, '');
