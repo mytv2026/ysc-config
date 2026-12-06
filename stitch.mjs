@@ -56,6 +56,7 @@ async function main() {
   out.version = stamp.replace(/[-: ]/g, '');
   out.updateTime = stamp + ' (北京时间)';
   const EXTRA_LIVES = [
+    { name: '\u8303\u660e\u660e\uff08\u9700V6\uff09', type: 0, url: 'https://nos.netease.com/ysf/3d75a78a0fc7ede372c03598d6d10367.m3u', playerType: 2 },
     { name: '\u864e\u7259\u4e00\u8d77\u770b', type: 0, url: 'https://sub.ottiptv.cc/huyayqk.m3u', playerType: 2, timeout: 10, ua: 'okHttp/Mod-1.5.0.0' },
     { name: '\u6597\u9c7c\u4e00\u8d77\u770b', type: 0, url: 'https://sub.ottiptv.cc/douyuyqk.m3u', playerType: 2, timeout: 10, ua: 'okHttp/Mod-1.5.0.0' },
     { name: 'YY\u8f6e\u64ad', type: 0, url: 'https://sub.ottiptv.cc/yylunbo.m3u', playerType: 2, timeout: 10, ua: 'okHttp/Mod-1.5.0.0' }
