@@ -55,6 +55,20 @@ async function main() {
   out.logo = 'https://cfg.m2027.icu/logo.png';
   out.version = stamp.replace(/[-: ]/g, '');
   out.updateTime = stamp + ' (北京时间)';
+  const EXTRA_LIVES = [
+    { name: '\u996d\u592a\u786c\uff08\u864e\u7259/\u6296\u97f3/YY\uff09', type: 0, playerType: 2, url: 'http://www.\u996d\u592a\u786c.net/tv' }
+  ];
+  const lives = [].concat(
+    Array.isArray(a.lives) ? a.lives : [],
+    Array.isArray(b.lives) ? b.lives : [],
+    EXTRA_LIVES
+  ).filter((x) => x && x.url && x.name !== '\u7efc\u5408\u76f4\u64ad');
+  const seenLive = new Set();
+  out.lives = lives.filter((l) => {
+    if (seenLive.has(l.url)) return false;
+    seenLive.add(l.url);
+    return true;
+  });
   out.sites = sites;
   return { json: JSON.stringify(out), count: sites.length };
 }
