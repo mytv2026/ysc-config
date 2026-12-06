@@ -737,6 +737,14 @@
    "api": "https://cfg.m2027.icu/py/py_312.py",
    "searchable": 1,
    "quickSearch": 1
+  },
+  {
+   "key": "py_313",
+   "name": "[影]木偶4K网盘",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/py/py_313.py",
+   "searchable": 1,
+   "quickSearch": 1
   }
  ]
 }
