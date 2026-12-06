@@ -1,0 +1,33 @@
+name: sync-config
+
+on:
+  schedule:
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Generate config
+        run: node stitch.mjs > doubao.json
+      - name: Commit if changed
+        run: |
+          git config user.name "ysc-bot"
+          git config user.email "bot@users.noreply.github.com"
+          if git diff --quiet -- doubao.json; then
+            echo "no change"
+          else
+            git add doubao.json
+            git commit -m "auto sync $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
+      - name: Purge jsDelivr
+        run: curl -sS "https://purge.jsdelivr.net/gh/mytv2026/ysc-config@main/doubao.json" || true
