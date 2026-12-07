@@ -43,11 +43,15 @@ jobs:
           done
           if [ "$ok" = "0" ]; then echo "::warning::三次都失败，保留上一版配置"; fi
 
+      - name: 源巡检（重点源优先）
+        continue-on-error: true
+        run: node check.mjs
+
       - name: 提交并推送
         run: |
           git config user.name "ysc-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add doubao.json stitch.mjs extra-sites.json py-78.json
+          git add doubao.json stitch.mjs extra-sites.json py-78.json check-report.json check-report.md check.mjs
           if git diff --cached --quiet; then
             git commit --allow-empty -m "heartbeat $(date -u '+%Y-%m-%d %H:%M UTC')"
           else
