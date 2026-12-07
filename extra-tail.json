@@ -45,6 +45,36 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
+  },
+  {
+   "key": "moyu_xsj",
+   "name": "[影]摸鱼｜新视觉",
+   "type": 3,
+   "api": "https://www.qiqiguai.cn/tv/1/我不是.摸鱼儿/lib/drpy2.min.js",
+   "ext": "https://www.qiqiguai.cn/tv/1/我不是.摸鱼儿/lib/新视觉.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "moyu_free",
+   "name": "[影]摸鱼｜FreeOK",
+   "type": 3,
+   "api": "https://www.qiqiguai.cn/tv/1/我不是.摸鱼儿/lib/drpy2.min.js",
+   "ext": "https://www.qiqiguai.cn/tv/1/我不是.摸鱼儿/lib/FreeOK.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "moyu_bt2",
+   "name": "[影]摸鱼｜两个BT",
+   "type": 3,
+   "api": "https://www.qiqiguai.cn/tv/1/我不是.摸鱼儿/lib/drpy2.min.js",
+   "ext": "https://www.qiqiguai.cn/tv/1/我不是.摸鱼儿/lib/两个BT.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
   }
  ]
 }
