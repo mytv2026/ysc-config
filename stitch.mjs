@@ -113,12 +113,6 @@ async function main() {
   );
   const lives = baseLives.filter((x) => x && x.url && x.name !== '综合直播' && !String(x.url).includes('o.nxog.top'));
   const seenLive = new Set();
-  // 大体积直播源改走本站中转，避免盒子直连海外超时
-  const LIVE_RW = { huyayqk: 'huya', douyuyqk: 'douyu', yylunbo: 'yy' };
-  for (const l of lives) {
-    const m = /sub\.ottiptv\.cc\/([a-z0-9]+)\.m3u/i.exec(String(l.url || ''));
-    if (m && LIVE_RW[m[1]]) l.url = 'https://cfg.m2027.icu/live/' + LIVE_RW[m[1]] + '.m3u';
-  }
   out.lives = lives.filter((l) => {
     if (seenLive.has(l.url)) return false;
     seenLive.add(l.url);
