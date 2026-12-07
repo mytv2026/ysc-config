@@ -107,22 +107,6 @@
    "quickSearch": 1
   },
   {
-   "key": "py_027",
-   "name": "[影]bilibili",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_027.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_028",
-   "name": "[影]ik4k影院",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_028.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "py_029",
    "name": "[影]pomo",
    "type": 3,
@@ -171,14 +155,6 @@
    "quickSearch": 1
   },
   {
-   "key": "py_035",
-   "name": "[影]仙腾影院",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_035.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "py_036",
    "name": "[影]优酷",
    "type": 3,
@@ -191,14 +167,6 @@
    "name": "[影]低端影视",
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_037.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_039",
-   "name": "[影]免扫",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_039.py",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -267,14 +235,6 @@
    "quickSearch": 1
   },
   {
-   "key": "py_052",
-   "name": "[影]厂长资源",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_052.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "py_054",
    "name": "[影]周六影库",
    "type": 3,
@@ -287,14 +247,6 @@
    "name": "[影]咕噜",
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_055.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_056",
-   "name": "[影]咕噜咕噜",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_056.py",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -323,14 +275,6 @@
    "quickSearch": 1
   },
   {
-   "key": "py_060",
-   "name": "[影]夏日影院",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_060.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "py_061",
    "name": "[影]多多影视",
    "type": 3,
@@ -343,22 +287,6 @@
    "name": "[影]多瑙影院",
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_062.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_065",
-   "name": "[影]大马猴",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_065.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_066",
-   "name": "[影]奇优影院",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_066.py",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -531,14 +459,6 @@
    "quickSearch": 1
   },
   {
-   "key": "py_158",
-   "name": "[漫]囧",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_158.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "py_194",
    "name": "[音]DJ呦呦",
    "type": 3,
@@ -575,14 +495,6 @@
    "name": "[书]275听书",
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_005.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_006",
-   "name": "[书]听友",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_006.py",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -659,26 +571,10 @@
    "quickSearch": 1
   },
   {
-   "key": "py_082",
-   "name": "[影]星辰影院",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_082.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "py_025",
    "name": "[影]VS影院",
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_025.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_204",
-   "name": "l98",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_204.py",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -695,14 +591,6 @@
    "name": "[直]91电视直播",
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_301.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_302",
-   "name": "[影]影探4K",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_302.py",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -727,14 +615,6 @@
    "name": "[直]网络直播",
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_311.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_312",
-   "name": "[直]Pandalive",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_312.py",
    "searchable": 1,
    "quickSearch": 1
   },
