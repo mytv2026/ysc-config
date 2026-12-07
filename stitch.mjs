@@ -96,7 +96,7 @@ async function main() {
   const pad = (x) => String(x).padStart(2, '0');
   const stamp = `${now.getUTCFullYear()}-${pad(now.getUTCMonth() + 1)}-${pad(now.getUTCDate())} ${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}`;
   out.name = '豆包配置';
-  out.logo = 'https://cfg.m2027.icu/logo.png?v=20261207';
+  out.logo = 'https://cfg.m2027.icu/logo.png?v=20261207b';
   out.version = stamp.replace(/[-: ]/g, '');
   out.updateTime = stamp + ' (北京时间)';
 
