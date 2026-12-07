@@ -1,0 +1,47 @@
+{
+  "updateTime": "2026-12-07 19:11 (北京时间)",
+  "checkedAt": "2026-12-07 19:26 (北京时间)",
+  "total": 130,
+  "directOk": 81,
+  "cspCount": 49,
+  "failedPriority": [],
+  "failedOther": [],
+  "jars": [
+    {
+      "owner": "全局spider",
+      "url": "http://oss4liview.moji.com/thd_file/2026/12/07/e86021110203ef4722d600b5fec2678d.jpg",
+      "ok": true,
+      "size": 1065502,
+      "md5ok": true
+    },
+    {
+      "owner": "韩剧TV｜初忆",
+      "url": "https://ncstatic-file.clewm.net/rsrc/2026/1122/22/2062a4fae276455781c8fecdc35bb5c1.png",
+      "ok": true,
+      "size": 1126692,
+      "md5ok": true
+    },
+    {
+      "owner": "📢手机｜推送",
+      "url": "https://ncstatic-file.clewm.net/rsrc/2026/1122/22/d095937888fa4f15887302c42bb4d0c4.png",
+      "ok": true,
+      "size": 1126692,
+      "md5ok": true
+    },
+    {
+      "owner": "🐲玩偶｜4K弹幕",
+      "url": "https://ncstatic-file.clewm.net/rsrc/2026/1117/18/45678ed1358a44f98727c98d82eca819.jpg",
+      "ok": true,
+      "size": 262501,
+      "md5ok": true
+    },
+    {
+      "owner": "💡柠檬｜影视",
+      "url": "https://ncstatic.clewm.net/rsrc/2025/0915/15/e210975c2c794cbc8bb1839b54ac213e.png",
+      "ok": true,
+      "size": 385294,
+      "md5ok": true
+    }
+  ],
+  "badJars": 0
+}
