@@ -635,69 +635,6 @@
    "searchable": 1,
    "quickSearch": 1,
    "ext": "{\"server\": \"https://emby.bangumi.ca:443\", \"username\": \"www392194001\", \"password\": \"\", \"proxy\": \"\"}"
-  },
-  {
-   "key": "py_315",
-   "name": "[Emby]太",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_315.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "ext": "{\"server\": \"https://play.aiemby.pro:18881\", \"username\": \"GGH\", \"password\": \"Gh120051125\", \"proxy\": \"\"}"
-  },
-  {
-   "key": "py_316",
-   "name": "[Emby]来啊",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_316.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "ext": "{\"server\": \"http://vipmv.cn:18005\", \"username\": \"d3397\", \"password\": \"eennxx4\", \"proxy\": \"\"}"
-  },
-  {
-   "key": "py_317",
-   "name": "[Emby]C.Em.M.by.",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_317.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "ext": "{\"server\": \"http://175.27.166.155:8991\", \"username\": \"happy\", \"password\": \"12345678\", \"proxy\": \"\"}"
-  },
-  {
-   "key": "py_318",
-   "name": "[Emby]影视库",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_318.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "ext": "{\"server\": \"http://y.embypro.vip:8097\", \"username\": \"peter\", \"password\": \"1010\", \"proxy\": \"\"}"
-  },
-  {
-   "key": "py_319",
-   "name": "[Emby]观影视界",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_319.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "ext": "{\"server\": \"https://emby.hzhhello.top:4664\", \"username\": \"gguutt878\", \"password\": \"gguutt\", \"proxy\": \"\"}"
-  },
-  {
-   "key": "py_320",
-   "name": "[Emby]小涵AITv",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_320.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "ext": "{\"server\": \"http://f.meikanguo.com:18085\", \"username\": \"13597024802\", \"password\": \"024802\", \"proxy\": \"\"}"
-  },
-  {
-   "key": "py_321",
-   "name": "[Emby]8000",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_321.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "ext": "{\"server\": \"http://yidong.4k520.cn:8000\", \"username\": \"kzx260603\", \"password\": \"kzx260603\", \"proxy\": \"\"}"
   }
  ]
 }
