@@ -171,6 +171,19 @@ async function main() {
     }
     sites = picked.concat(sites);
   }
+  // 用户指定：尾部追加源（不影响前面顺序）
+  try {
+    const tail = JSON.parse(readFileSync('extra-tail.json', 'utf8')).sites || [];
+    const haveKey2 = new Set(sites.map((x) => clean(x.key)));
+    for (const e of tail) {
+      let k = clean(e.key) || 'tail';
+      const base = k; let n = 1;
+      while (haveKey2.has(k)) { n++; k = base + '_' + n; }
+      haveKey2.add(k);
+      sites.push({ ...e, key: k });
+    }
+  } catch (err) { console.warn('extra-tail.json 未加载：', err.message); }
+
   out.sites = sites;
   return { json: JSON.stringify(out), count: sites.length, lives: out.lives.length };
 }
