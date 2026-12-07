@@ -1,0 +1,57 @@
+name: sync-config-backup
+
+on:
+  schedule:
+    # 与主任务错开 30 分钟、相位不同：UTC 2,5,8,11,14,17,20,23
+    - cron: '30 2,5,8,11,14,17,20,23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-config
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 生成配置（备份链路，失败保留上一版）
+        run: |
+          ok=0
+          for i in 1 2 3; do
+            if node stitch.mjs > /tmp/new.json && node -e "
+              const d=require('/tmp/new.json');
+              if(!Array.isArray(d.sites)||d.sites.length<40) throw new Error('站源太少');
+              if(!Array.isArray(d.lives)||d.lives.length<3) throw new Error('直播太少');
+              console.log('校验通过:',d.sites.length,d.lives.length);
+            "; then
+              cp /tmp/new.json doubao.json
+              echo "第 $i 次缝合成功"
+              ok=1
+              break
+            fi
+            echo "第 $i 次失败，10 秒后重试"
+            sleep 10
+          done
+          if [ "$ok" = "0" ]; then echo "::warning::三次都失败，保留上一版配置"; fi
+
+      - name: 提交并推送
+        run: |
+          git config user.name "ysc-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add doubao.json stitch.mjs extra-sites.json py-78.json
+          if git diff --cached --quiet; then
+            git commit --allow-empty -m "heartbeat-backup $(date -u '+%Y-%m-%d %H:%M UTC')"
+          else
+            git commit -m "sync-backup $(date -u '+%Y-%m-%d %H:%M UTC')"
+          fi
+          git pull --rebase --autostash || true
+          git push
