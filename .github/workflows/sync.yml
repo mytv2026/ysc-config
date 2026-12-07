@@ -2,7 +2,8 @@ name: sync-config
 
 on:
   schedule:
-    - cron: '0 18 * * *'   # UTC 18:00 = 北京时间 02:00
+    - cron: '0 16 * * *'    # UTC 16:00 = 北京时间 00:00（主跑）
+    - cron: '20 16 * * *'   # UTC 16:20 = 北京时间 00:20（补跑，主跑被延迟/漏跑时兜底）
   workflow_dispatch:
 
 permissions:
