@@ -51,7 +51,7 @@ jobs:
         run: |
           git config user.name "ysc-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add doubao.json stitch.mjs extra-sites.json py-78.json check-report.json check-report.md check.mjs
+          git add doubao.json stitch.mjs extra-sites.json extra-tail.json py-78.json check-report.json check-report.md check.mjs
           if git diff --cached --quiet; then
             git commit --allow-empty -m "heartbeat $(date -u '+%Y-%m-%d %H:%M UTC')"
           else
