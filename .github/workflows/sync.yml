@@ -2,8 +2,8 @@ name: sync-config
 
 on:
   schedule:
-    - cron: '0 16 * * *'    # UTC 16:00 = 北京时间 00:00（主跑）
-    - cron: '20 16 * * *'   # UTC 16:20 = 北京时间 00:20（补跑，主跑被延迟/漏跑时兜底）
+    # 每 3 小时一轮（UTC），含 16:00 = 北京 00:00 主跑
+    - cron: '0 1,4,7,10,13,16,19,22 * * *'
   workflow_dispatch:
 
 permissions:
@@ -23,37 +23,50 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 生成配置（失败则保留上一版，绝不写坏）
+      - name: 生成配置（最多重试 3 次，失败则保留上一版）
         run: |
-          if node stitch.mjs > /tmp/new.json; then
-            node -e "
+          ok=0
+          for i in 1 2 3; do
+            if node stitch.mjs > /tmp/new.json && node -e "
               const d=require('/tmp/new.json');
-              if(!Array.isArray(d.sites)||d.sites.length<40) throw new Error('站源太少:'+(d.sites&&d.sites.length));
+              if(!Array.isArray(d.sites)||d.sites.length<40) throw new Error('站源太少');
               if(!Array.isArray(d.lives)||d.lives.length<3) throw new Error('直播太少');
               console.log('校验通过:',d.sites.length,'站源 /',d.lives.length,'直播');
-            " && cp /tmp/new.json doubao.json
-          else
-            echo "::warning::缝合失败，保留上一版 doubao.json"
-          fi
+            "; then
+              cp /tmp/new.json doubao.json
+              echo "第 $i 次缝合成功"
+              ok=1
+              break
+            fi
+            echo "第 $i 次失败，10 秒后重试"
+            sleep 10
+          done
+          if [ "$ok" = "0" ]; then echo "::warning::三次都失败，保留上一版配置"; fi
 
-      - name: 提交（有变化就提交；没变化就心跳空提交，防止 GitHub 60 天自动停用定时任务）
+      - name: 提交并推送
         run: |
           git config user.name "ysc-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add doubao.json stitch.mjs
+          git add doubao.json stitch.mjs extra-sites.json py-78.json
           if git diff --cached --quiet; then
             git commit --allow-empty -m "heartbeat $(date -u '+%Y-%m-%d %H:%M UTC')"
           else
-            git commit -m "auto sync $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git commit -m "sync $(date -u '+%Y-%m-%d %H:%M UTC')"
           fi
+          git pull --rebase --autostash || true
           git push
 
-      - name: 清 CDN 缓存
+      - name: 验证线上是否已刷新（最多等 6 分钟）
         run: |
-          curl -sS "https://purge.jsdelivr.net/gh/mytv2026/ysc-config@main/doubao.json" || true
-          curl -sS "https://purge.jsdelivr.net/gh/mytv2026/ysc-config@latest/doubao.json" || true
-
-      - name: 线上体检
-        run: |
-          sleep 10
-          curl -sS --max-time 20 https://cfg.m2027.icu/health || true
+          WANT=$(node -e "console.log(require('./doubao.json').updateTime)")
+          echo "本次生成: $WANT"
+          for i in 1 2 3 4 5 6; do
+            GOT=$(curl -s --max-time 20 "https://cfg.m2027.icu/?t=$(date +%s)" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{console.log(JSON.parse(s).updateTime)}catch(e){console.log('')}})")
+            if [ "$GOT" = "$WANT" ]; then
+              echo "线上已生效: $GOT"
+              exit 0
+            fi
+            echo "等待缓存 ($i/6) 线上=$GOT"
+            sleep 60
+          done
+          echo "::warning::线上 6 分钟内没刷新，Worker 有 5 分钟缓存，稍后自动生效"
