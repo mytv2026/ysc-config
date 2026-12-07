@@ -161,7 +161,22 @@ async function main() {
     if (add.length) sites = add.concat(sites);
   } catch (err) { console.warn('extra-sites.json 未加载：', err.message); }
 
+  // 新增源（用户指定：放在置顶之后、老源之前）
+  let TAIL_SITES = [];
+  try {
+    const tail = JSON.parse(readFileSync('extra-tail.json', 'utf8')).sites || [];
+    const haveTail = new Set(sites.map((x) => clean(x.key)));
+    for (const e of tail) {
+      let k = clean(e.key) || 'tail';
+      const base = k; let n = 1;
+      while (haveTail.has(k)) { n++; k = base + '_' + n; }
+      haveTail.add(k);
+      TAIL_SITES.push({ ...e, key: k });
+    }
+  } catch (err) { console.warn('extra-tail.json 未加载：', err.message); }
+
   // 用户指定顺序：免费分享、哔哩直播、91电视、河马短剧、网络直播、酷我音乐、更新、配置、我的、花卷、玩偶、观影、七味、盘库
+  if (!TAIL_SITES.length) {} // noop
   const PIN_ORDER = ['免费分享', '哔哩直播', '91电视', '河马短剧', '网络直播', '酷我音乐', '【更新日期', '配置┃中心', '我的┃网盘', '花卷', '玩偶', '观影', '七味', '盘库'];
   if (PIN_ORDER.some((t) => sites.some((x) => String(x.name || '').includes(t)))) {
     const picked = [];
@@ -169,21 +184,8 @@ async function main() {
       const i = sites.findIndex((x) => String(x.name || '').includes(t));
       if (i >= 0) picked.push(sites.splice(i, 1)[0]);
     }
-    sites = picked.concat(sites);
+    sites = picked.concat(TAIL_SITES, sites);
   }
-  // 用户指定：尾部追加源（不影响前面顺序）
-  try {
-    const tail = JSON.parse(readFileSync('extra-tail.json', 'utf8')).sites || [];
-    const haveKey2 = new Set(sites.map((x) => clean(x.key)));
-    for (const e of tail) {
-      let k = clean(e.key) || 'tail';
-      const base = k; let n = 1;
-      while (haveKey2.has(k)) { n++; k = base + '_' + n; }
-      haveKey2.add(k);
-      sites.push({ ...e, key: k });
-    }
-  } catch (err) { console.warn('extra-tail.json 未加载：', err.message); }
-
   out.sites = sites;
   return { json: JSON.stringify(out), count: sites.length, lives: out.lives.length };
 }
