@@ -1,0 +1,192 @@
+{
+ "sites": [
+  {
+   "key": "yingtan4k",
+   "name": "[影]哈基米｜影探4K",
+   "type": 3,
+   "api": "https://meow.668yun.top/api/s/NR4CtxMmpYPj4nf1KkkhpDYaH0hX5nC3/影探4K.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "mgtv_py",
+   "name": "[影]免扫4K｜芒果",
+   "type": 3,
+   "api": "http://139.155.143.79:33332/zy/芒果TV.py",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 1
+  },
+  {
+   "key": "bili_py",
+   "name": "[影]免扫4K｜哔哩",
+   "type": 3,
+   "api": "http://139.155.143.79:33332/zy/哔哩视频.py",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 1
+  },
+  {
+   "key": "tengteng_js",
+   "name": "[影]免扫4K｜腾腾",
+   "type": 3,
+   "api": "http://139.155.143.79:33332/lib/drpy22.min.js",
+   "ext": "http://139.155.143.79:33332/lib/腾腾.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "emby_easy",
+   "name": "[Emby]免扫4K",
+   "type": 3,
+   "api": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/js/Emby-Easy.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "kuaizi_ai",
+   "name": "[网]快影💯4K",
+   "type": 3,
+   "api": "csp_AiNewKuaiYingGuard",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "laba_ai",
+   "name": "[网]蜡笔💯4K",
+   "type": 3,
+   "api": "csp_AiNewLaBiGuard",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "ai115",
+   "name": "[网]115分享",
+   "type": 3,
+   "api": "csp_FakeAi115ShareGuard",
+   "searchable": 1,
+   "timeout": 50,
+   "style": {
+    "type": "list"
+   }
+  },
+  {
+   "key": "panso",
+   "name": "[搜]盘搜",
+   "type": 3,
+   "api": "csp_SoAiHaiYinGuard",
+   "searchable": 1,
+   "style": {
+    "type": "list"
+   }
+  },
+  {
+   "key": "jiuqi",
+   "name": "[搜]九七",
+   "type": 3,
+   "api": "csp_SoAiPanSooGuard",
+   "searchable": 1,
+   "style": {
+    "type": "list"
+   }
+  },
+  {
+   "key": "kaka",
+   "name": "[搜]卡卡",
+   "type": 3,
+   "api": "csp_SoKaKaGuard",
+   "searchable": 1,
+   "style": {
+    "type": "list"
+   }
+  },
+  {
+   "key": "aipan",
+   "name": "[搜]爱盘",
+   "type": 3,
+   "api": "csp_SoAiAiPanSoGuard",
+   "searchable": 1,
+   "style": {
+    "type": "list"
+   }
+  },
+  {
+   "key": "quanpan",
+   "name": "[搜]全盘",
+   "type": 3,
+   "api": "csp_SoAiQuanPanGuard",
+   "searchable": 1,
+   "style": {
+    "type": "list"
+   }
+  },
+  {
+   "key": "sp_gz",
+   "name": "[体]瓜子体育",
+   "type": 3,
+   "api": "csp_SportAiGuaZiGuard",
+   "searchable": 1,
+   "style": {
+    "type": "list"
+   }
+  },
+  {
+   "key": "sp_fq",
+   "name": "[体]飞球体育",
+   "type": 3,
+   "api": "csp_SportAiFeiQiuGuard",
+   "searchable": 1,
+   "style": {
+    "type": "list"
+   }
+  },
+  {
+   "key": "sp_qt",
+   "name": "[体]球通体育",
+   "type": 3,
+   "api": "csp_SportAiKanQiuTongGuard",
+   "searchable": 1,
+   "style": {
+    "type": "list"
+   }
+  },
+  {
+   "key": "sp_bb",
+   "name": "[体]八八体育",
+   "type": 3,
+   "api": "csp_SportAiKanqiuGuard",
+   "searchable": 1
+  },
+  {
+   "key": "sp_kf",
+   "name": "[体]咖啡体育",
+   "type": 3,
+   "api": "csp_SportAiKaFeiGuard",
+   "searchable": 1,
+   "style": {
+    "type": "list"
+   }
+  },
+  {
+   "key": "sp_wwe",
+   "name": "[体]WWE",
+   "type": 3,
+   "api": "csp_SportAiWweGuard",
+   "searchable": 1,
+   "style": {
+    "type": "list"
+   }
+  },
+  {
+   "key": "fishdrive2",
+   "name": "[盘]我的媒体库",
+   "type": 3,
+   "api": "csp_FishDrive",
+   "searchable": 1,
+   "filterable": 1
+  }
+ ]
+}
