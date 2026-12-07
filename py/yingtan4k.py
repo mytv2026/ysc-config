@@ -32,6 +32,7 @@ KEY = 'yingtan4k'
 # cmsyttv 是官方影探订阅配置(vbskycn/MY探探.txt)里「影探4K」当前用的主域(ext)，为第一优先。
 # 其余为历史/备用域：ytcms 是旧 cat.json 主域；cms 是最早写死的旧域；后两个是官方 js 备用 CMS。
 CMS_HOSTS = [
+    'http://cmsyt114.lyyytv.cn',
     # cms-ytmh 是官方影探V2脚本(gxhchhkd/tvyg js/yt.js)当前生效的 host，最新最权威
     'http://cms-ytmh.lyyytv.cn',
     'http://cms_vip.lyyytv.cn',
