@@ -2407,5 +2407,93 @@
   "quickSearch": 1,
   "filterable": 0,
   "style": null
+ },
+ {
+  "i": 314,
+  "file": "py_314.py",
+  "key": "py_314",
+  "name": "[Emby]天の",
+  "type": 3,
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 0,
+  "style": null
+ },
+ {
+  "i": 315,
+  "file": "py_315.py",
+  "key": "py_315",
+  "name": "[Emby]太",
+  "type": 3,
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 0,
+  "style": null
+ },
+ {
+  "i": 316,
+  "file": "py_316.py",
+  "key": "py_316",
+  "name": "[Emby]来啊",
+  "type": 3,
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 0,
+  "style": null
+ },
+ {
+  "i": 317,
+  "file": "py_317.py",
+  "key": "py_317",
+  "name": "[Emby]C.Em.M.by.",
+  "type": 3,
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 0,
+  "style": null
+ },
+ {
+  "i": 318,
+  "file": "py_318.py",
+  "key": "py_318",
+  "name": "[Emby]影视库",
+  "type": 3,
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 0,
+  "style": null
+ },
+ {
+  "i": 319,
+  "file": "py_319.py",
+  "key": "py_319",
+  "name": "[Emby]观影视界",
+  "type": 3,
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 0,
+  "style": null
+ },
+ {
+  "i": 320,
+  "file": "py_320.py",
+  "key": "py_320",
+  "name": "[Emby]小涵AITv",
+  "type": 3,
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 0,
+  "style": null
+ },
+ {
+  "i": 321,
+  "file": "py_321.py",
+  "key": "py_321",
+  "name": "[Emby]8000",
+  "type": 3,
+  "searchable": 1,
+  "quickSearch": 1,
+  "filterable": 0,
+  "style": null
  }
 ]
