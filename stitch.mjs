@@ -186,6 +186,9 @@ async function main() {
     }
     sites = picked.concat(TAIL_SITES, sites);
   }
+  // 用户指定：统一使用 12/07 版加固 jar（与他那套配置同源，修复新加的 csp 类空白）
+  const SPIDER_1207 = 'http://oss4liview.moji.com/thd_file/2026/12/07/e86021110203ef4722d600b5fec2678d.jpg;md5;021d414478288bfa7f1732be1696b311';
+  out.spider = SPIDER_1207;
   out.sites = sites;
   return { json: JSON.stringify(out), count: sites.length, lives: out.lives.length };
 }
