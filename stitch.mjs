@@ -161,10 +161,16 @@ async function main() {
     if (add.length) sites = add.concat(sites);
   } catch (err) { console.warn('extra-sites.json 未加载：', err.message); }
 
-  // 用户指定：🐮【免费分享】固定排第一位
-  const PIN_FIRST = /免费分享/;
-  const pinIdx = sites.findIndex((x) => PIN_FIRST.test(String(x.name || '')));
-  if (pinIdx > 0) sites.unshift(sites.splice(pinIdx, 1)[0]);
+  // 用户指定顺序：免费分享、哔哩直播、91电视、河马短剧、网络直播、酷我音乐、更新、配置、我的、花卷、玩偶、观影、七味、盘库
+  const PIN_ORDER = ['免费分享', '哔哩直播', '91电视', '河马短剧', '网络直播', '酷我音乐', '【更新日期', '配置┃中心', '我的┃网盘', '花卷', '玩偶', '观影', '七味', '盘库'];
+  if (PIN_ORDER.some((t) => sites.some((x) => String(x.name || '').includes(t)))) {
+    const picked = [];
+    for (const t of PIN_ORDER) {
+      const i = sites.findIndex((x) => String(x.name || '').includes(t));
+      if (i >= 0) picked.push(sites.splice(i, 1)[0]);
+    }
+    sites = picked.concat(sites);
+  }
   out.sites = sites;
   return { json: JSON.stringify(out), count: sites.length, lives: out.lives.length };
 }
