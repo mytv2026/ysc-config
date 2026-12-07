@@ -161,6 +161,10 @@ async function main() {
     if (add.length) sites = add.concat(sites);
   } catch (err) { console.warn('extra-sites.json 未加载：', err.message); }
 
+  // 用户指定：🐮【免费分享】固定排第一位
+  const PIN_FIRST = /免费分享/;
+  const pinIdx = sites.findIndex((x) => PIN_FIRST.test(String(x.name || '')));
+  if (pinIdx > 0) sites.unshift(sites.splice(pinIdx, 1)[0]);
   out.sites = sites;
   return { json: JSON.stringify(out), count: sites.length, lives: out.lives.length };
 }
