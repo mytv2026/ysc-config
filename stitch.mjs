@@ -145,6 +145,22 @@ async function main() {
     const rest = sites.filter((x) => !isBili(x));
     sites = bili.concat(rest);
   }
+  // 用户点名的追加源：固定置顶在最前（来自上游 o.nxog.top 的 5 个）
+  try {
+    const extra = JSON.parse(readFileSync('extra-sites.json', 'utf8')).sites || [];
+    const haveKey = new Set(sites.map((x) => clean(x.key)));
+    const add = [];
+    for (const e of extra) {
+      let k = clean(e.key) || 'extra';
+      const base = k;
+      let n = 1;
+      while (haveKey.has(k)) { n++; k = base + '_' + n; }
+      haveKey.add(k);
+      add.push({ ...e, key: k });
+    }
+    if (add.length) sites = add.concat(sites);
+  } catch (err) { console.warn('extra-sites.json 未加载：', err.message); }
+
   out.sites = sites;
   return { json: JSON.stringify(out), count: sites.length, lives: out.lives.length };
 }
