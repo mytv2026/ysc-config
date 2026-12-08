@@ -183,7 +183,7 @@
  "name": "豆包配置",
  "logo": "https://cfg.m2027.icu/logo.png?v=f2edf6ec",
  "version": "auto202612081406",
- "updateTime": "2026-12-08 23:12 (北京时间)",
+ "updateTime": "2026-12-08 23:30 (北京时间)",
  "lives": [
   {
    "name": "直播｜全频道（央视卫视+轮播）",
@@ -309,7 +309,7 @@
   },
   {
    "key": "Wexconfig",
-   "name": "⚙️设置",
+   "name": "⚙️配置中心",
    "type": 3,
    "api": "csp_PanConfigGuard",
    "searchable": 0,
