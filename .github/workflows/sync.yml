@@ -23,6 +23,16 @@ jobs:
         with:
           node-version: '20'
 
+      - name: 同步央卫视直播源（自托管镜像）
+        run: |
+          tmp=$(mktemp)
+          if curl -fsSL --retry 3 -m 60 "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u" -o "$tmp" && [ -s "$tmp" ] && grep -q '#EXTM3U' "$tmp"; then
+            mv "$tmp" pkg/live.m3u
+            echo "直播源已更新：$(grep -c '^#EXTINF' pkg/live.m3u) 条"
+          else
+            echo "上游拉取失败，保留旧版"
+          fi
+
       - name: 增量缝合上游（只更新已有站接口，不新增不删站、不改顺序）
         continue-on-error: true
         run: node merge.mjs
