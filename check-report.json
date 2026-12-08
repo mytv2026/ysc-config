@@ -1,9 +1,9 @@
 {
-  "updateTime": "2026-12-08 04:26 (北京时间)",
-  "checkedAt": "2026-12-08 04:26 (北京时间)",
-  "total": 135,
-  "directOk": 86,
-  "cspCount": 49,
+  "updateTime": "2026-12-08 12:34 (北京时间)",
+  "checkedAt": "2026-12-08 12:32 (北京时间)",
+  "total": 156,
+  "directOk": 88,
+  "cspCount": 68,
   "failedPriority": [],
   "failedOther": [],
   "jars": [
@@ -12,6 +12,13 @@
       "url": "http://oss4liview.moji.com/thd_file/2026/12/07/e86021110203ef4722d600b5fec2678d.jpg",
       "ok": true,
       "size": 1065502,
+      "md5ok": true
+    },
+    {
+      "owner": "🧩🌐WWE┃体育🌐",
+      "url": "https://cfg.m2027.icu/pkg/jar.jpg",
+      "ok": true,
+      "size": 1070203,
       "md5ok": true
     },
     {
@@ -36,10 +43,24 @@
       "md5ok": true
     },
     {
+      "owner": "🧩轱辘 | 免扫4K",
+      "url": "https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261207/GX0h/0X0/easy12.07-1.png",
+      "ok": true,
+      "size": 1830146,
+      "md5ok": true
+    },
+    {
       "owner": "💡柠檬｜影视",
       "url": "https://ncstatic.clewm.net/rsrc/2025/0915/15/e210975c2c794cbc8bb1839b54ac213e.png",
       "ok": true,
       "size": 385294,
+      "md5ok": true
+    },
+    {
+      "owner": "🧩我的媒体库",
+      "url": "https://qiniu.gongxueyun.com/upload/4919333/2026-11-29/report/905948676_2_1795953602223.jar",
+      "ok": true,
+      "size": 4047326,
       "md5ok": true
     }
   ],
