@@ -23,7 +23,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 校验当前配置（人工维护版，不再自动生成覆盖）
+      - name: 增量缝合上游（只更新已有站接口，不新增不删站、不改顺序）
+        continue-on-error: true
+        run: node merge.mjs
+
+      - name: 校验当前配置（人工维护版）
         run: |
           node -e "const d=require('./doubao.json'); if(!Array.isArray(d.sites)||d.sites.length<40) throw new Error('站源太少'); console.log('当前配置:',d.sites.length,'站 /',(d.lives||[]).length,'直播');"
 
