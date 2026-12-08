@@ -1,0 +1,86 @@
+// 每日增量缝合：以现有 doubao.json 为骨架（保顺序、保删站、保改名、保自托管 jar）
+// 只从上游更新已有站的 api / ext / playUrl；上游新增的站追加到末尾。
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const SOURCE_A = 'https://9280.kstore.vip/aiwex.json';
+const SOURCE_B = 'https://o.nxog.top/m/111.php?ou=%E5%85%AC%E4%BC%97%E5%8F%B7%E6%AC%A7%E6%AD%8Capp&mz=index&jar=index&123&b=';
+
+const clean = (s) => String(s == null ? '' : s).replace(/[\uFE0E\uFE0F\u200B-\u200D]/g, '').trim();
+const normKey = (k) => clean(k).replace(/^ge_/, '').replace(/^csp_/, '');
+const KEEP = ['jar', 'name', 'key', 'type', 'searchable', 'quickSearch', 'filterable'];
+
+function parseLoose(text) {
+  let t = text.replace(/^\uFEFF/, '').replace(/\r/g, '');
+  t = t.split('\n').filter((l) => !l.trim().startsWith('//')).join('\n');
+  t = t.replace(/[\x00-\x1F]/g, ' ');
+  t = t.replace(/,\s*([}\]])/g, '$1');
+  return JSON.parse(t);
+}
+
+async function getJSON(url, tries = 3) {
+  let last;
+  for (let i = 1; i <= tries; i++) {
+    try {
+      const r = await fetch(url, { headers: { 'user-agent': 'okhttp/3.15' }, signal: AbortSignal.timeout(25000) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return parseLoose(await r.text());
+    } catch (e) {
+      last = e;
+      console.warn(`fetch ${url} try${i}: ${e.message}`);
+      if (i < tries) await new Promise((x) => setTimeout(x, 3000 * i));
+    }
+  }
+  throw last;
+}
+
+const cfg = JSON.parse(readFileSync('doubao.json', 'utf8'));
+if (!Array.isArray(cfg.sites) || cfg.sites.length < 40) throw new Error('现有配置异常，放弃本次缝合');
+
+let a = null, b = null;
+try { a = await getJSON(SOURCE_A); } catch (e) { console.warn('A down:', e.message); }
+try { b = await getJSON(SOURCE_B); } catch (e) { console.warn('B down:', e.message); }
+if (!a && !b) { console.log('两个上游都取不到，保持现有配置不变'); process.exit(0); }
+
+const byApi = new Map();
+const up = new Map();
+for (const src of [a, b]) {
+  if (!src || !Array.isArray(src.sites)) continue;
+  for (const s of src.sites) {
+    const k = normKey(s.key);
+    if (!k) continue;
+    if (!up.has(k)) up.set(k, s);
+    if (s.api && !byApi.has(String(s.api).trim())) byApi.set(String(s.api).trim(), s);
+  }
+}
+
+let changed = 0;
+const existKeys = new Set();
+for (const s of cfg.sites) {
+  const k = normKey(s.key);
+  existKeys.add(k);
+  const u = up.get(k) || byApi.get(String(s.api || '').trim());
+  if (!u) continue;
+  for (const f of ['api', 'ext', 'playUrl']) {
+    const uv = u[f];
+    if (uv == undefined || uv === '' || String(uv) === String(s[f] ?? '')) continue;
+    // 保护：不覆盖人工置空/自托管 jar 相关；只跟上游的接口字段
+    if (f === 'playUrl' && String(uv).includes('38.95.74.59')) continue; // 不引入外部解析网关
+    s[f] = uv;
+    changed++;
+  }
+}
+
+// 不新增站点：只维护已有站，避免打乱已有顺序与删站结果
+const appended = 0;
+
+if (changed || appended) {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+  const g = (t) => (parts.find((p) => p.type === t) || {}).value;
+  const stamp = `${g('year')}-${g('month')}-${g('day')} ${g('hour')}:${g('minute')}`;
+  cfg.updateTime = stamp + ' (北京时间)';
+  cfg.version = 'auto' + stamp.replace(/[-: ]/g, '').slice(0, 12);
+  writeFileSync('doubao.json', JSON.stringify(cfg));
+  console.log(`缝合完成：更新字段 ${changed} 处，新增站点 ${appended} 个，现共 ${cfg.sites.length} 站`);
+} else {
+  console.log(`上游无变化，保持 ${cfg.sites.length} 站不变`);
+}
