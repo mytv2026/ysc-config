@@ -183,7 +183,7 @@
  "name": "豆包配置",
  "logo": "https://cfg.m2027.icu/logo.png?v=f2edf6ec",
  "version": "auto202612081406",
- "updateTime": "2026-12-08 23:40 (北京时间)",
+ "updateTime": "2026-12-08 23:50 (北京时间)",
  "lives": [
   {
    "name": "直播｜全频道（央视卫视+轮播）",
@@ -422,15 +422,6 @@
    },
    "timeout": 60,
    "jar": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_a7b.jpg;md5;988a1eebf3179083265c3698474ceb32"
-  },
-  {
-   "key": "KZN",
-   "name": "🈯指南原盘 ⑤",
-   "type": 3,
-   "api": "csp_KZN",
-   "searchable": 1,
-   "changeable": 1,
-   "jar": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_a7a.jpg;md5;2060e2de432396fb0244d0f0f4f56702"
   },
   {
    "key": "即刻",
