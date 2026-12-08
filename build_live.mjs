@@ -19,12 +19,23 @@ async function grab(u) {
   }
   return null;
 }
+function cleanName(n) {
+  return n.replace(/\s*\((?:[^)]*?(?:p|P|hd|HD|4K|8K|SD|FHD)[^)]*?)\)/g, '')
+          .replace(/\s*\[Not 24\/7\]/gi, '')
+          .replace(/\s*\[.*?\]\s*/g, ' ')
+          .trim();
+}
+function nameOf(info) {
+  const i = info.lastIndexOf(',');
+  return i > -1 ? info.slice(i + 1).trim() : '';
+}
 function parse(text, fallbackGroup) {
   const out = [];
   const lines = text.split(/\r?\n/);
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i].trim();
     if (!l.startsWith('#EXTINF')) continue;
+    if (/group-title="[^"]*更新时间/.test(l)) continue;
     let next = '';
     for (let j = i + 1; j < lines.length; j++) {
       const nl = lines[j].trim();
@@ -42,16 +53,33 @@ function parse(text, fallbackGroup) {
   return out;
 }
 const seen = new Set(); const all = [];
+const byName = new Map();   // 归一化台名 -> [url]
+const MAX_LINES = 3;        // 同一台最多保留几条线路
 for (const s of SRC) {
   const t = await grab(s.url);
   if (!t) { console.log('跳过(拉取失败):', s.url); continue; }
   let items = parse(t, s.group);
   if (s.cap) items = items.slice(0, s.cap);
   let add = 0;
-  for (const it of items) { if (seen.has(it.url)) continue; seen.add(it.url); all.push(it); add++; }
+  for (const it of items) {
+    if (seen.has(it.url)) continue;
+    seen.add(it.url);
+    const key = cleanName(nameOf(it.info)).toLowerCase();
+    if (!byName.has(key)) byName.set(key, { info: it.info, name: cleanName(nameOf(it.info)), urls: [] });
+    const g = byName.get(key);
+    if (g.urls.length < MAX_LINES && !g.urls.includes(it.url)) { g.urls.push(it.url); if (g !== undefined) add++; }
+  }
   console.log(`${s.group || '央视卫视'} 取到 ${items.length} 条，新增 ${add}`);
 }
-if (all.length < 100) { console.error('条数太少，放弃覆盖'); process.exit(1); }
-const body = '#EXTM3U\n' + all.map(x => x.info + '\n' + x.url).join('\n') + '\n';
+const rows = [];
+for (const [, g] of byName) {
+  g.urls.forEach((u, i) => {
+    const nm = i === 0 ? g.name : g.name + ' #' + (i + 1);
+    const info = g.info.replace(/,([^,]*)$/, ',' + nm);
+    rows.push(info + '\n' + u);
+  });
+}
+if (rows.length < 100) { console.error('条数太少，放弃覆盖'); process.exit(1); }
+const body = '#EXTM3U\n' + rows.join('\n') + '\n';
 fs.writeFileSync('pkg/live_all.m3u', body);
-console.log('合并完成:', all.length, '条 ->', (body.length / 1024).toFixed(0) + 'KB');
+console.log('合并完成:', rows.length, '条 /', byName.size, '个台 ->', (body.length / 1024).toFixed(0) + 'KB');
