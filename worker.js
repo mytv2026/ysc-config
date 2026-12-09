@@ -73,6 +73,520 @@ async function selfHeal(text, env) {
   } catch (e) {}
 }
 
+
+/* ================= 91电视 直播源 ================= */
+const md5hex91 = (function () {
+  
+  /**
+   * Add integers, wrapping at 2^32.
+   * This uses 16-bit operations internally to work around bugs in interpreters.
+   *
+   * @param {number} x First integer
+   * @param {number} y Second integer
+   * @returns {number} Sum
+   */
+  function safeAdd(x, y) {
+    var lsw = (x & 0xffff) + (y & 0xffff)
+    var msw = (x >> 16) + (y >> 16) + (lsw >> 16)
+    return (msw << 16) | (lsw & 0xffff)
+  }
+  /**
+   * Bitwise rotate a 32-bit number to the left.
+   *
+   * @param {number} num 32-bit number
+   * @param {number} cnt Rotation count
+   * @returns {number} Rotated number
+   */
+  function bitRotateLeft(num, cnt) {
+    return (num << cnt) | (num >>> (32 - cnt))
+  }
+  /**
+   * Basic operation the algorithm uses.
+   *
+   * @param {number} q q
+   * @param {number} a a
+   * @param {number} b b
+   * @param {number} x x
+   * @param {number} s s
+   * @param {number} t t
+   * @returns {number} Result
+   */
+  function md5cmn(q, a, b, x, s, t) {
+    return safeAdd(bitRotateLeft(safeAdd(safeAdd(a, q), safeAdd(x, t)), s), b)
+  }
+  /**
+   * Basic operation the algorithm uses.
+   *
+   * @param {number} a a
+   * @param {number} b b
+   * @param {number} c c
+   * @param {number} d d
+   * @param {number} x x
+   * @param {number} s s
+   * @param {number} t t
+   * @returns {number} Result
+   */
+  function md5ff(a, b, c, d, x, s, t) {
+    return md5cmn((b & c) | (~b & d), a, b, x, s, t)
+  }
+  /**
+   * Basic operation the algorithm uses.
+   *
+   * @param {number} a a
+   * @param {number} b b
+   * @param {number} c c
+   * @param {number} d d
+   * @param {number} x x
+   * @param {number} s s
+   * @param {number} t t
+   * @returns {number} Result
+   */
+  function md5gg(a, b, c, d, x, s, t) {
+    return md5cmn((b & d) | (c & ~d), a, b, x, s, t)
+  }
+  /**
+   * Basic operation the algorithm uses.
+   *
+   * @param {number} a a
+   * @param {number} b b
+   * @param {number} c c
+   * @param {number} d d
+   * @param {number} x x
+   * @param {number} s s
+   * @param {number} t t
+   * @returns {number} Result
+   */
+  function md5hh(a, b, c, d, x, s, t) {
+    return md5cmn(b ^ c ^ d, a, b, x, s, t)
+  }
+  /**
+   * Basic operation the algorithm uses.
+   *
+   * @param {number} a a
+   * @param {number} b b
+   * @param {number} c c
+   * @param {number} d d
+   * @param {number} x x
+   * @param {number} s s
+   * @param {number} t t
+   * @returns {number} Result
+   */
+  function md5ii(a, b, c, d, x, s, t) {
+    return md5cmn(c ^ (b | ~d), a, b, x, s, t)
+  }
+  /**
+   * Calculate the MD5 of an array of little-endian words, and a bit length.
+   *
+   * @param {Array} x Array of little-endian words
+   * @param {number} len Bit length
+   * @returns {Array<number>} MD5 Array
+   */
+  function binlMD5(x, len) {
+    /* append padding */
+    x[len >> 5] |= 0x80 << len % 32
+    x[(((len + 64) >>> 9) << 4) + 14] = len
+    var i
+    var olda
+    var oldb
+    var oldc
+    var oldd
+    var a = 1732584193
+    var b = -271733879
+    var c = -1732584194
+    var d = 271733878
+    for (i = 0; i < x.length; i += 16) {
+      olda = a
+      oldb = b
+      oldc = c
+      oldd = d
+      a = md5ff(a, b, c, d, x[i], 7, -680876936)
+      d = md5ff(d, a, b, c, x[i + 1], 12, -389564586)
+      c = md5ff(c, d, a, b, x[i + 2], 17, 606105819)
+      b = md5ff(b, c, d, a, x[i + 3], 22, -1044525330)
+      a = md5ff(a, b, c, d, x[i + 4], 7, -176418897)
+      d = md5ff(d, a, b, c, x[i + 5], 12, 1200080426)
+      c = md5ff(c, d, a, b, x[i + 6], 17, -1473231341)
+      b = md5ff(b, c, d, a, x[i + 7], 22, -45705983)
+      a = md5ff(a, b, c, d, x[i + 8], 7, 1770035416)
+      d = md5ff(d, a, b, c, x[i + 9], 12, -1958414417)
+      c = md5ff(c, d, a, b, x[i + 10], 17, -42063)
+      b = md5ff(b, c, d, a, x[i + 11], 22, -1990404162)
+      a = md5ff(a, b, c, d, x[i + 12], 7, 1804603682)
+      d = md5ff(d, a, b, c, x[i + 13], 12, -40341101)
+      c = md5ff(c, d, a, b, x[i + 14], 17, -1502002290)
+      b = md5ff(b, c, d, a, x[i + 15], 22, 1236535329)
+      a = md5gg(a, b, c, d, x[i + 1], 5, -165796510)
+      d = md5gg(d, a, b, c, x[i + 6], 9, -1069501632)
+      c = md5gg(c, d, a, b, x[i + 11], 14, 643717713)
+      b = md5gg(b, c, d, a, x[i], 20, -373897302)
+      a = md5gg(a, b, c, d, x[i + 5], 5, -701558691)
+      d = md5gg(d, a, b, c, x[i + 10], 9, 38016083)
+      c = md5gg(c, d, a, b, x[i + 15], 14, -660478335)
+      b = md5gg(b, c, d, a, x[i + 4], 20, -405537848)
+      a = md5gg(a, b, c, d, x[i + 9], 5, 568446438)
+      d = md5gg(d, a, b, c, x[i + 14], 9, -1019803690)
+      c = md5gg(c, d, a, b, x[i + 3], 14, -187363961)
+      b = md5gg(b, c, d, a, x[i + 8], 20, 1163531501)
+      a = md5gg(a, b, c, d, x[i + 13], 5, -1444681467)
+      d = md5gg(d, a, b, c, x[i + 2], 9, -51403784)
+      c = md5gg(c, d, a, b, x[i + 7], 14, 1735328473)
+      b = md5gg(b, c, d, a, x[i + 12], 20, -1926607734)
+      a = md5hh(a, b, c, d, x[i + 5], 4, -378558)
+      d = md5hh(d, a, b, c, x[i + 8], 11, -2022574463)
+      c = md5hh(c, d, a, b, x[i + 11], 16, 1839030562)
+      b = md5hh(b, c, d, a, x[i + 14], 23, -35309556)
+      a = md5hh(a, b, c, d, x[i + 1], 4, -1530992060)
+      d = md5hh(d, a, b, c, x[i + 4], 11, 1272893353)
+      c = md5hh(c, d, a, b, x[i + 7], 16, -155497632)
+      b = md5hh(b, c, d, a, x[i + 10], 23, -1094730640)
+      a = md5hh(a, b, c, d, x[i + 13], 4, 681279174)
+      d = md5hh(d, a, b, c, x[i], 11, -358537222)
+      c = md5hh(c, d, a, b, x[i + 3], 16, -722521979)
+      b = md5hh(b, c, d, a, x[i + 6], 23, 76029189)
+      a = md5hh(a, b, c, d, x[i + 9], 4, -640364487)
+      d = md5hh(d, a, b, c, x[i + 12], 11, -421815835)
+      c = md5hh(c, d, a, b, x[i + 15], 16, 530742520)
+      b = md5hh(b, c, d, a, x[i + 2], 23, -995338651)
+      a = md5ii(a, b, c, d, x[i], 6, -198630844)
+      d = md5ii(d, a, b, c, x[i + 7], 10, 1126891415)
+      c = md5ii(c, d, a, b, x[i + 14], 15, -1416354905)
+      b = md5ii(b, c, d, a, x[i + 5], 21, -57434055)
+      a = md5ii(a, b, c, d, x[i + 12], 6, 1700485571)
+      d = md5ii(d, a, b, c, x[i + 3], 10, -1894986606)
+      c = md5ii(c, d, a, b, x[i + 10], 15, -1051523)
+      b = md5ii(b, c, d, a, x[i + 1], 21, -2054922799)
+      a = md5ii(a, b, c, d, x[i + 8], 6, 1873313359)
+      d = md5ii(d, a, b, c, x[i + 15], 10, -30611744)
+      c = md5ii(c, d, a, b, x[i + 6], 15, -1560198380)
+      b = md5ii(b, c, d, a, x[i + 13], 21, 1309151649)
+      a = md5ii(a, b, c, d, x[i + 4], 6, -145523070)
+      d = md5ii(d, a, b, c, x[i + 11], 10, -1120210379)
+      c = md5ii(c, d, a, b, x[i + 2], 15, 718787259)
+      b = md5ii(b, c, d, a, x[i + 9], 21, -343485551)
+      a = safeAdd(a, olda)
+      b = safeAdd(b, oldb)
+      c = safeAdd(c, oldc)
+      d = safeAdd(d, oldd)
+    }
+    return [a, b, c, d]
+  }
+  /**
+   * Convert an array of little-endian words to a string
+   *
+   * @param {Array<number>} input MD5 Array
+   * @returns {string} MD5 string
+   */
+  function binl2rstr(input) {
+    var i
+    var output = ''
+    var length32 = input.length * 32
+    for (i = 0; i < length32; i += 8) {
+      output += String.fromCharCode((input[i >> 5] >>> i % 32) & 0xff)
+    }
+    return output
+  }
+  /**
+   * Convert a raw string to an array of little-endian words
+   * Characters >255 have their high-byte silently ignored.
+   *
+   * @param {string} input Raw input string
+   * @returns {Array<number>} Array of little-endian words
+   */
+  function rstr2binl(input) {
+    var i
+    var output = []
+    output[(input.length >> 2) - 1] = undefined
+    for (i = 0; i < output.length; i += 1) {
+      output[i] = 0
+    }
+    var length8 = input.length * 8
+    for (i = 0; i < length8; i += 8) {
+      output[i >> 5] |= (input.charCodeAt(i / 8) & 0xff) << i % 32
+    }
+    return output
+  }
+  /**
+   * Calculate the MD5 of a raw string
+   *
+   * @param {string} s Input string
+   * @returns {string} Raw MD5 string
+   */
+  function rstrMD5(s) {
+    return binl2rstr(binlMD5(rstr2binl(s), s.length * 8))
+  }
+  /**
+   * Calculates the HMAC-MD5 of a key and some data (raw strings)
+   *
+   * @param {string} key HMAC key
+   * @param {string} data Raw input string
+   * @returns {string} Raw MD5 string
+   */
+  function rstrHMACMD5(key, data) {
+    var i
+    var bkey = rstr2binl(key)
+    var ipad = []
+    var opad = []
+    var hash
+    ipad[15] = opad[15] = undefined
+    if (bkey.length > 16) {
+      bkey = binlMD5(bkey, key.length * 8)
+    }
+    for (i = 0; i < 16; i += 1) {
+      ipad[i] = bkey[i] ^ 0x36363636
+      opad[i] = bkey[i] ^ 0x5c5c5c5c
+    }
+    hash = binlMD5(ipad.concat(rstr2binl(data)), 512 + data.length * 8)
+    return binl2rstr(binlMD5(opad.concat(hash), 512 + 128))
+  }
+  /**
+   * Convert a raw string to a hex string
+   *
+   * @param {string} input Raw input string
+   * @returns {string} Hex encoded string
+   */
+  function rstr2hex(input) {
+    var hexTab = '0123456789abcdef'
+    var output = ''
+    var x
+    var i
+    for (i = 0; i < input.length; i += 1) {
+      x = input.charCodeAt(i)
+      output += hexTab.charAt((x >>> 4) & 0x0f) + hexTab.charAt(x & 0x0f)
+    }
+    return output
+  }
+  /**
+   * Encode a string as UTF-8
+   *
+   * @param {string} input Input string
+   * @returns {string} UTF8 string
+   */
+  function str2rstrUTF8(input) {
+    return unescape(encodeURIComponent(input))
+  }
+  /**
+   * Encodes input string as raw MD5 string
+   *
+   * @param {string} s Input string
+   * @returns {string} Raw MD5 string
+   */
+  function rawMD5(s) {
+    return rstrMD5(str2rstrUTF8(s))
+  }
+  /**
+   * Encodes input string as Hex encoded string
+   *
+   * @param {string} s Input string
+   * @returns {string} Hex encoded string
+   */
+  function hexMD5(s) {
+    return rstr2hex(rawMD5(s))
+  }
+  /**
+   * Calculates the raw HMAC-MD5 for the given key and data
+   *
+   * @param {string} k HMAC key
+   * @param {string} d Input string
+   * @returns {string} Raw MD5 string
+   */
+  function rawHMACMD5(k, d) {
+    return rstrHMACMD5(str2rstrUTF8(k), str2rstrUTF8(d))
+  }
+  /**
+   * Calculates the Hex encoded HMAC-MD5 for the given key and data
+   *
+   * @param {string} k HMAC key
+   * @param {string} d Input string
+   * @returns {string} Raw MD5 string
+   */
+  function hexHMACMD5(k, d) {
+    return rstr2hex(rawHMACMD5(k, d))
+  }
+  /**
+   * Calculates MD5 value for a given string.
+   * If a key is provided, calculates the HMAC-MD5 value.
+   * Returns a Hex encoded string unless the raw argument is given.
+   *
+   * @param {string} string Input string
+   * @param {string} [key] HMAC key
+   * @param {boolean} [raw] Raw output switch
+   * @returns {string} MD5 output
+   */
+  function md5(string, key, raw) {
+    if (!key) {
+      if (!raw) {
+        return hexMD5(string)
+      }
+      return rawMD5(string)
+    }
+    if (!raw) {
+      return hexHMACMD5(key, string)
+    }
+    return rawHMACMD5(key, string)
+  }
+
+  return md5
+})()
+
+// 91电视直播 -> m3u 直播源（签名实时生成 + 多线探测）
+const H91 = 'http://sj.91kds.cn';
+const A91 = 'http://sjapi1.91kds.cn';
+const APP91 = 'com.jiaoxiang.fangnale', VER91 = '2.3.4', MAC91 = 'fu:ck:92:92:ff';
+const APPEND91 = 'ahkajfkahlajjaflfakhfakfbuyaozaigaolefuquqikangbuzhu';
+const UA91 = 'Dalvik/2.1.0 (Linux; U; Android 10; TVBox Build/2023)';
+const GROUPS91 = ['央视','卫视','高清','4K','影视','体育','动漫','财经','综艺','教育','新闻','纪录','国际','购物'];
+const GROUPS91_EXTRA = ['虎牙','网络'];
+
+async function g91(url, ms = 8000, opt = {}) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const r = await fetch(url, { headers: { 'user-agent': UA91 }, signal: ctrl.signal, cf: { cacheTtl: 10, cacheEverything: true }, ...opt });
+    let t = '';
+    try { t = await r.text(); } catch (e) {}
+    return { status: r.status, type: r.headers.get('content-type') || '', text: t };
+  } catch (e) { return { status: 0, type: '', text: '' }; } finally { clearTimeout(timer); }
+}
+function channelsUrl(cat) { return H91 + '/api/get_channel.php?id=' + encodeURIComponent(cat); }
+function sourceUrl(ename) {
+  const now = Math.floor(Date.now() / 1000);
+  const sign = md5hex91(ename + APP91 + APPEND91 + VER91 + MAC91 + now + '20240918');
+  return A91 + '/api/get_source.php?ename=' + encodeURIComponent(ename) + '&app=' + APP91 + '&version=' + VER91 + '&mac=' + encodeURIComponent(MAC91) + '&nwtime=' + now + '&sign=' + sign + '&ev=20240918';
+}
+function signLine(id, bt) {
+  const now = Math.floor(Date.now() / 1000);
+  const p = [['app', APP91], ['version', VER91], ['mac', MAC91], ['utk', ''], ['nwtime', String(now)], ['ev', '20250113']];
+  let s = id;
+  for (const [k, v] of p) s += (k === 'app' ? v + APPEND91 : v);
+  const parts = (bt ? ['bt=' + bt] : []).concat(['id=' + id], p.map(([k, v]) => k + '=' + encodeURIComponent(v)), ['sign=' + md5hex91(s)]);
+  return parts.join('&');
+}
+function lineToUrl(raw) {
+  let u = String(raw || '').replace(/^kdsvod:\/\//, '');
+  if (!/^http/.test(u)) return null;
+  let referer = '';
+  if (u.indexOf('@@') >= 0) {
+    const parts = u.split('@@');
+    u = parts[0];
+    const m = /referer=([^@&]+)/i.exec(parts.slice(1).join('@@'));
+    if (m) referer = m[1];
+  }
+  if (u.indexOf('pwd=jsdecode') >= 0) {
+    if (referer) return null;
+    const i = u.indexOf('?');
+    const base = i < 0 ? u : u.slice(0, i);
+    const q = new URLSearchParams(i < 0 ? '' : u.slice(i + 1));
+    const id = q.get('id');
+    if (!id) return null;
+    return base + '?' + signLine(id, q.get('bt'));
+  }
+  if (referer) return null;
+  return u;
+}
+async function getLines(ename, limit = 18) {
+  const r = await g91(sourceUrl(ename));
+  if (r.status !== 200 || r.text.indexOf('liveSource') < 0) return [];
+  try {
+    const d = JSON.parse(r.text);
+    const out = [];
+    for (const raw of (d.liveSource || [])) { const u = lineToUrl(raw); if (u) out.push(u); if (out.length >= limit) break; }
+    return out;
+  } catch (e) { return []; }
+}
+async function head91(url, ms = 6000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const r = await fetch(url, { headers: { 'user-agent': UA91, range: 'bytes=0-2000' }, signal: ctrl.signal });
+    let bytes = 0, text = '';
+    if (r.body) {
+      const reader = r.body.getReader();
+      const { value } = await reader.read();
+      try { reader.cancel(); } catch (e) {}
+      if (value) { bytes = value.length; text = new TextDecoder().decode(value.slice(0, 80)); }
+    }
+    return { status: r.status, type: r.headers.get('content-type') || '', bytes, text };
+  } catch (e) { return { status: 0, type: '', bytes: 0, text: '' }; } finally { clearTimeout(timer); }
+}
+async function probeStream(u) {
+  const a = await g91(u, 6000);
+  if (a.status !== 200 || a.text.indexOf('#EXTM3U') !== 0) return false;
+  let body = a.text, base = u;
+  if (body.indexOf('#EXT-X-STREAM-INF') >= 0) {
+    const v = (body.split('\n').find(l => l.trim() && l.charAt(0) !== '#') || '').trim();
+    if (!v) return false;
+    base = new URL(v, u).href;
+    const b = await g91(base, 6000);
+    if (b.status !== 200) return false;
+    body = b.text;
+  }
+  const seg = (body.split('\n').find(l => l.trim() && l.charAt(0) !== '#') || '').trim();
+  if (!seg) return false;
+  const s = await head91(new URL(seg, base).href, 6000);
+  return s.status === 200 && (s.bytes > 200 || /mp2t|octet-stream|video/.test(s.type));
+}
+async function pickLine(ename, cache) {
+  const key = new Request('https://cfg.m2027.icu/__l91/' + encodeURIComponent(ename));
+  if (cache) { try { const hit = await cache.match(key); if (hit) return await hit.text(); } catch (e) {} }
+  const r = await g91(sourceUrl(ename));
+  let data = null;
+  try { data = JSON.parse(r.text); } catch (e) {}
+  const direct = [], udp = [];
+  for (const raw of ((data && data.liveSource) || [])) {
+    const u = lineToUrl(raw);
+    if (!u) continue;
+    (u.indexOf('/udp/') >= 0 ? udp : direct).push(u);
+  }
+  let best = '';
+  if (direct.length) {
+    const probes = await Promise.all(direct.slice(0, 8).map((u, i) => probeStream(u).then(ok => ok ? { i, u } : null)));
+    const hit = probes.filter(Boolean).sort((a, b) => a.i - b.i)[0];
+    if (hit) best = hit.u;
+  }
+  if (!best && udp.length) best = udp[0];
+  if (!best && direct.length) best = direct[0];
+  if (cache && best) { try { await cache.put(key, new Response(best, { headers: { 'cache-control': 'max-age=600' } })); } catch (e) {} }
+  return best;
+}const L91_LIST = [["cctv1hd","CCTV-1HD","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv2hd","CCTV-2HD","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv3hd","CCTV-3HD","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv4hd","CCTV-4HD","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv5hd","CCTV-5HD","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv6hd","CCTV-6HD","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv7hd","CCTV-7HD","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv8hd","CCTV-8HD","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv9hd","CCTV-9HD","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv10hd","CCTV-10HD","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv11hd","CCTV-11HD","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv12hd","CCTV-12HD","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv13hd","CCTV-13HD","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv14hd","CCTV-14HD","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv15hd","CCTV-15HD","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv16hd","CCTV-16HD","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv17hd","CCTV-17HD","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv5p","CCTV-5+HD","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv4o","CCTV-4中文国际欧洲","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv4m","CCTV-4中文国际美洲","http://tb.91kds.cn/tb1/cctv.png","央视"],["cwjd","重温经典","http://tb.91kds.cn/tb1/cwjd.jpg","央视"],["cctv164k","CCTV16-4K超高清","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv4k","CCTV-4K超高清","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv8k","CCTV-8K超高清","http://tb.91kds.cn/tb1/cctv.png","央视"],["hjjc","CCTV-怀旧剧场","http://tb.91kds.cn/tb1/cctv.png","央视"],["dyjc","CCTV-第一剧场","http://tb.91kds.cn/tb1/cctv.png","央视"],["fyjc","CCTV-风云剧场","http://tb.91kds.cn/tb1/cctv.png","央视"],["fyyy","CCTV-风云音乐","http://tb.91kds.cn/tb1/cctv.png","央视"],["fyzq","CCTV-风云足球","http://tb.91kds.cn/tb1/cctv.png","央视"],["gfjs","CCTV-兵器科技","http://tb.91kds.cn/tb1/cctv.png","央视"],["sjdl","CCTV-世界地理","http://tb.91kds.cn/tb1/cctv.png","央视"],["nxss","CCTV-女性时尚","http://tb.91kds.cn/tb1/cctv.png","央视"],["ystq","CCTV-央视台球","http://tb.91kds.cn/tb1/cctv.png","央视"],["dszn","CCTV-电视指南","http://tb.91kds.cn/tb1/cctv.png","央视"],["gefwq","CCTV-高尔夫网球","http://tb.91kds.cn/tb1/cctv.png","央视"],["ysjp","CCTV-央视文化精品","http://tb.91kds.cn/tb1/cctv.png","央视"],["wsjk","CCTV-卫生健康","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv1","CCTV-1综合","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv2","CCTV-2财经","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv3","CCTV-3综艺","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv4","CCTV-4中文国际","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv5","CCTV-5体育","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv6","CCTV-6电影","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv7","CCTV-7国防军事","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv8","CCTV-8电视剧","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv9","CCTV-9纪录","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv10","CCTV-10科教","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv11","CCTV-11戏曲","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv12","CCTV-12社会与法","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv13","CCTV-13新闻","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv14","CCTV-14少儿","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv15","CCTV-15音乐","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctv17","CCTV-17农业农村","http://tb.91kds.cn/tb1/cctv.png","央视"],["cctvnews","CGTN","http://tb.91kds.cn/tb1/cgtn.jpg","央视"],["cctv9y","CGTN纪录","http://tb.91kds.cn/tb1/cgtn.jpg","央视"],["cctvf","CGTN法语","http://tb.91kds.cn/tb1/cgtn.jpg","央视"],["cctve","CGTN西班牙语","http://tb.91kds.cn/tb1/cgtn.jpg","央视"],["cctva","CGTN阿拉伯语","http://tb.91kds.cn/tb1/cgtn.jpg","央视"],["cctvr","CGTN俄罗斯语","http://tb.91kds.cn/tb1/cgtn.jpg","央视"],["lgs","中央新影-老故事","http://tb.91kds.cn/tb1/zyxy-lgs.jpg","央视"],["zxs","中央新影-中学生","http://tb.91kds.cn/tb1/zyxy-zxs.jpg","央视"],["fxzl","中央新影-发现之旅","http://tb.91kds.cn/tb1/zyxy-fxzl.jpg","央视"],["cetv1hd","中国教育1HD","http://tb.91kds.cn/tb1/cctv-zgjy.jpg","央视"],["cetv1","中国教育1","http://tb.91kds.cn/tb1/cctv-zgjy.jpg","央视"],["cetv2","中国教育2","http://tb.91kds.cn/tb1/cctv-zgjy.jpg","央视"],["cetv3","中国教育3","http://tb.91kds.cn/tb1/cctv-zgjy.jpg","央视"],["cetv4","中国教育4","http://tb.91kds.cn/tb1/cctv-zgjy.jpg","央视"],["zqjy","早期教育","http://tb.91kds.cn/tb1/cctv-zgjy.jpg","央视"],["zgqx","中国天气","http://tb.91kds.cn/tb1/cctv-zgqx.jpg","央视"],["jcjj","睛彩竞技","http://tb.91kds.cn/tb1/jctv.jpg","央视"],["jclq","睛彩篮球","http://tb.91kds.cn/tb1/jctv.jpg","央视"],["jcqs","睛彩青少","http://tb.91kds.cn/tb1/jctv.jpg","央视"],["jcgcw","睛彩广场舞","http://tb.91kds.cn/tb1/jctv.jpg","央视"],["chcdz","CHC动作电影","http://tb.91kds.cn/tb1/bjchc.jpg","央视"],["chchd","CHC影迷电影","http://tb.91kds.cn/tb1/bjchc.jpg","央视"],["chcjt","CHC家庭影院","http://tb.91kds.cn/tb1/bjchc.jpg","央视"],["hnwshd","湖南卫视HD","http://tb.91kds.cn/tb1/hnws.jpg","卫视"],["jswshd","江苏卫视HD","http://tb.91kds.cn/tb1/jsws.jpg","卫视"],["zjwshd","浙江卫视HD","http://tb.91kds.cn/tb1/zjws.jpg","卫视"],["dfwshd","东方卫视HD","http://tb.91kds.cn/tb1/dfws.jpg","卫视"],["gdwshd","广东卫视HD","http://tb.91kds.cn/tb1/gdws.jpg","卫视"],["szwshd","深圳卫视HD","http://tb.91kds.cn/tb1/szws.jpg","卫视"],["bjwshd","北京卫视HD","http://tb.91kds.cn/tb1/bjws.jpg","卫视"],["tjwshd","天津卫视HD","http://tb.91kds.cn/tb1/tjws.jpg","卫视"],["sdwshd","山东卫视HD","http://tb.91kds.cn/tb1/sdws.jpg","卫视"],["hbwshd","湖北卫视HD","http://tb.91kds.cn/tb1/hbws.png","卫视"],["hljwshd","黑龙江卫视HD","http://tb.91kds.cn/tb1/hljws.jpg","卫视"],["hewshd","河北卫视HD","http://tb.91kds.cn/tb1/hews.png","卫视"],["ahwshd","安徽卫视HD","http://tb.91kds.cn/tb1/ahws.jpg","卫视"],["lnwshd","辽宁卫视HD","http://tb.91kds.cn/tb1/lnws.jpg","卫视"],["dnwshd","东南卫视HD","http://tb.91kds.cn/tb1/dnws.jpg","卫视"],["jxwshd","江西卫视HD","http://tb.91kds.cn/tb1/jxws.jpg","卫视"],["cqwshd","重庆卫视HD","http://tb.91kds.cn/tb1/cqws.jpg","卫视"],["scwshd","四川卫视HD","http://tb.91kds.cn/tb1/scws.png","卫视"],["gxwshd","广西卫视HD","http://tb.91kds.cn/tb1/gxws.png","卫视"],["ynwshd","云南卫视HD","http://tb.91kds.cn/tb1/ynws.jpg","卫视"],["hawshd","河南卫视HD","http://tb.91kds.cn/tb1/haws.jpg","卫视"],["snwshd","陕西卫视HD","http://tb.91kds.cn/tb1/snws.jpg","卫视"],["gzwshd","贵州卫视HD","http://tb.91kds.cn/tb1/gzws.jpg","卫视"],["jlwshd","吉林卫视HD","http://tb.91kds.cn/tb1/jlws.jpg","卫视"],["lywshd","海南卫视HD","http://tb.91kds.cn/tb1/hiws.jpg","卫视"],["gswshd","甘肃卫视HD","http://tb.91kds.cn/tb1/gsws.jpg","卫视"],["sxwshd","山西卫视HD","http://tb.91kds.cn/tb1/sxws.jpg","卫视"],["hnws","湖南卫视","http://tb.91kds.cn/tb1/hnws.jpg","卫视"],["jsws","江苏卫视","http://tb.91kds.cn/tb1/jsws.jpg","卫视"],["zjws","浙江卫视","http://tb.91kds.cn/tb1/zjws.jpg","卫视"],["dfws","东方卫视","http://tb.91kds.cn/tb1/dfws.jpg","卫视"],["gdws","广东卫视","http://tb.91kds.cn/tb1/gdws.jpg","卫视"],["szws","深圳卫视","http://tb.91kds.cn/tb1/szws.jpg","卫视"],["bjws","北京卫视","http://tb.91kds.cn/tb1/bjws.jpg","卫视"],["tjws","天津卫视","http://tb.91kds.cn/tb1/tjws.jpg","卫视"],["sdws","山东卫视","http://tb.91kds.cn/tb1/sdws.jpg","卫视"],["hbws","湖北卫视","http://tb.91kds.cn/tb1/hbws.png","卫视"],["hews","河北卫视","http://tb.91kds.cn/tb1/hews.png","卫视"],["gzws","贵州卫视","http://tb.91kds.cn/tb1/gzws.jpg","卫视"],["hljws","黑龙江卫视","http://tb.91kds.cn/tb1/hljws.jpg","卫视"],["nfws","大湾区卫视","http://tb.91kds.cn/tb1/gdws.jpg","卫视"],["sxws","山西卫视","http://tb.91kds.cn/tb1/sxws.jpg","卫视"],["lnws","辽宁卫视","http://tb.91kds.cn/tb1/lnws.jpg","卫视"],["ahws","安徽卫视","http://tb.91kds.cn/tb1/ahws.jpg","卫视"],["dnws","东南卫视","http://tb.91kds.cn/tb1/dnws.jpg","卫视"],["qhws","青海卫视","http://tb.91kds.cn/tb1/qhws.jpg","卫视"],["ynws","云南卫视","http://tb.91kds.cn/tb1/ynws.jpg","卫视"],["jxws","江西卫视","http://tb.91kds.cn/tb1/jxws.jpg","卫视"],["haws","河南卫视","http://tb.91kds.cn/tb1/haws.jpg","卫视"],["snws","陕西卫视","http://tb.91kds.cn/tb1/snws.jpg","卫视"],["jlws","吉林卫视","http://tb.91kds.cn/tb1/jlws.jpg","卫视"],["gxws","广西卫视","http://tb.91kds.cn/tb1/gxws.png","卫视"],["xzws","西藏卫视","http://tb.91kds.cn/tb1/xzws.png","卫视"],["nmgws","内蒙古卫视","http://tb.91kds.cn/tb1/nmgws.jpg","卫视"],["scws","四川卫视","http://tb.91kds.cn/tb1/scws.png","卫视"],["nxws","宁夏卫视","http://tb.91kds.cn/tb1/nxws.jpg","卫视"],["gsws","甘肃卫视","http://tb.91kds.cn/tb1/gsws.jpg","卫视"],["cqws","重庆卫视","http://tb.91kds.cn/tb1/cqws.jpg","卫视"],["xjws","新疆卫视","http://tb.91kds.cn/tb1/xjws.png","卫视"],["lyws","海南卫视","http://tb.91kds.cn/tb1/hiws.jpg","卫视"],["btws","兵团卫视","http://tb.91kds.cn/tb1/btws.jpg","卫视"],["xmws","厦门卫视","http://tb.91kds.cn/tb1/xmws.jpg","卫视"],["hxws","海峡卫视","http://tb.91kds.cn/tb1/hxws.jpg","卫视"],["ssws","三沙卫视","http://tb.91kds.cn/tb1/hissws.jpg","卫视"],["ybws","延边卫视","http://tb.91kds.cn/tb1/ybws.jpg","卫视"],["kbws","康巴卫视","http://tb.91kds.cn/tb1/scws.png","卫视"],["nmmy","内蒙古蒙语","http://tb.91kds.cn/tb1/nmgws.jpg","卫视"],["qhzy","安多卫视","http://tb.91kds.cn/tb1/qhws.jpg","卫视"],["snnl","农林卫视","http://tb.91kds.cn/tb1/snnl.jpg","卫视"],["xzzy","西藏藏语","http://tb.91kds.cn/tb1/xzws.png","卫视"],["cctv1hd","CCTV-1HD","http://tb.91kds.cn/tb1/cctv.png","高清"],["cctv2hd","CCTV-2HD","http://tb.91kds.cn/tb1/cctv.png","高清"],["cctv3hd","CCTV-3HD","http://tb.91kds.cn/tb1/cctv.png","高清"],["cctv4hd","CCTV-4HD","http://tb.91kds.cn/tb1/cctv.png","高清"],["cctv5hd","CCTV-5HD","http://tb.91kds.cn/tb1/cctv.png","高清"],["cctv6hd","CCTV-6HD","http://tb.91kds.cn/tb1/cctv.png","高清"],["cctv7hd","CCTV-7HD","http://tb.91kds.cn/tb1/cctv.png","高清"],["cctv8hd","CCTV-8HD","http://tb.91kds.cn/tb1/cctv.png","高清"],["cctv9hd","CCTV-9HD","http://tb.91kds.cn/tb1/cctv.png","高清"],["cctv10hd","CCTV-10HD","http://tb.91kds.cn/tb1/cctv.png","高清"],["cctv11hd","CCTV-11HD","http://tb.91kds.cn/tb1/cctv.png","高清"],["cctv12hd","CCTV-12HD","http://tb.91kds.cn/tb1/cctv.png","高清"],["cctv13hd","CCTV-13HD","http://tb.91kds.cn/tb1/cctv.png","高清"],["cctv14hd","CCTV-14HD","http://tb.91kds.cn/tb1/cctv.png","高清"],["cctv15hd","CCTV-15HD","http://tb.91kds.cn/tb1/cctv.png","高清"],["cctv16hd","CCTV-16HD","http://tb.91kds.cn/tb1/cctv.png","高清"],["cctv17hd","CCTV-17HD","http://tb.91kds.cn/tb1/cctv.png","高清"],["cctv5p","CCTV-5+HD","http://tb.91kds.cn/tb1/cctv.png","高清"],["cetv1hd","中国教育1HD","http://tb.91kds.cn/tb1/cctv-zgjy.jpg","高清"],["hnwshd","湖南卫视HD","http://tb.91kds.cn/tb1/hnws.jpg","高清"],["jswshd","江苏卫视HD","http://tb.91kds.cn/tb1/jsws.jpg","高清"],["zjwshd","浙江卫视HD","http://tb.91kds.cn/tb1/zjws.jpg","高清"],["dfwshd","东方卫视HD","http://tb.91kds.cn/tb1/dfws.jpg","高清"],["gdwshd","广东卫视HD","http://tb.91kds.cn/tb1/gdws.jpg","高清"],["szwshd","深圳卫视HD","http://tb.91kds.cn/tb1/szws.jpg","高清"],["bjwshd","北京卫视HD","http://tb.91kds.cn/tb1/bjws.jpg","高清"],["tjwshd","天津卫视HD","http://tb.91kds.cn/tb1/tjws.jpg","高清"],["sdwshd","山东卫视HD","http://tb.91kds.cn/tb1/sdws.jpg","高清"],["hbwshd","湖北卫视HD","http://tb.91kds.cn/tb1/hbws.png","高清"],["hljwshd","黑龙江卫视HD","http://tb.91kds.cn/tb1/hljws.jpg","高清"],["hewshd","河北卫视HD","http://tb.91kds.cn/tb1/hews.png","高清"],["ahwshd","安徽卫视HD","http://tb.91kds.cn/tb1/ahws.jpg","高清"],["lnwshd","辽宁卫视HD","http://tb.91kds.cn/tb1/lnws.jpg","高清"],["dnwshd","东南卫视HD","http://tb.91kds.cn/tb1/dnws.jpg","高清"],["jxwshd","江西卫视HD","http://tb.91kds.cn/tb1/jxws.jpg","高清"],["cqwshd","重庆卫视HD","http://tb.91kds.cn/tb1/cqws.jpg","高清"],["scwshd","四川卫视HD","http://tb.91kds.cn/tb1/scws.png","高清"],["gxwshd","广西卫视HD","http://tb.91kds.cn/tb1/gxws.png","高清"],["ynwshd","云南卫视HD","http://tb.91kds.cn/tb1/ynws.jpg","高清"],["hawshd","河南卫视HD","http://tb.91kds.cn/tb1/haws.jpg","高清"],["snwshd","陕西卫视HD","http://tb.91kds.cn/tb1/snws.jpg","高清"],["gzwshd","贵州卫视HD","http://tb.91kds.cn/tb1/gzws.jpg","高清"],["jlwshd","吉林卫视HD","http://tb.91kds.cn/tb1/jlws.jpg","高清"],["lywshd","海南卫视HD","http://tb.91kds.cn/tb1/hiws.jpg","高清"],["gswshd","甘肃卫视HD","http://tb.91kds.cn/tb1/gsws.jpg","高清"],["sxwshd","山西卫视HD","http://tb.91kds.cn/tb1/sxws.jpg","高清"],["shxwhd","上海新闻HD","http://tb.91kds.cn/tb1/shtv.jpg","高清"],["shdsjhd","东方影视HD","http://tb.91kds.cn/tb1/shtv.jpg","高清"],["shylhd","上海都市HD","http://tb.91kds.cn/tb1/shyl.png","高清"],["wxtyhd","五星体育HD","http://tb.91kds.cn/tb1/shtv.jpg","高清"],["yxfyhd","游戏风云HD","http://tb.91kds.cn/tb1/shyxfy.jpg","高清"],["shsshd","生活时尚HD","http://tb.91kds.cn/tb1/shss.jpg","高清"],["jbtyhd","劲爆体育HD","http://tb.91kds.cn/tb1/shjbty.jpg","高清"],["dycjhd","第一财经HD","http://tb.91kds.cn/tb1/shdycj.jpg","高清"],["dsjchd","都市剧场HD","http://tb.91kds.cn/tb1/shdsjc.jpg","高清"],["hxjchd","多彩文体HD","http://tb.91kds.cn/tb1/shhxjc.jpg","高清"],["dmxchd","动漫秀场HD","http://tb.91kds.cn/tb1/shdmxc.jpg","高清"],["qjshd","乐游频道HD","http://tb.91kds.cn/tb1/shqjs.jpg","高清"],["xsj","新视觉HD","http://tb.91kds.cn/tb1/shxsj.jpg","高清"],["xdkthd","哈哈炫动HD","http://tb.91kds.cn/tb1/shxdkt.jpg","高清"],["scemdy4k","四川峨眉电影HD","http://tb.91kds.cn/tb1/scws.png","高清"],["cctv164k","CCTV16-4K超高清","http://tb.91kds.cn/tb1/cctv.png","4K"],["cctv4k","CCTV-4K超高清","http://tb.91kds.cn/tb1/cctv.png","4K"],["bjws4k","北京卫视4K","http://tb.91kds.cn/tb1/bjws.jpg","4K"],["gdws4k","广东卫视4K","http://tb.91kds.cn/tb1/gdws.jpg","4K"],["szws4k","深圳卫视4K","http://tb.91kds.cn/tb1/szws.jpg","4K"],["hnws4k","湖南卫视4K","http://tb.91kds.cn/tb1/hnws.jpg","4K"],["zjws4k","浙江卫视4K","http://tb.91kds.cn/tb1/zjws.jpg","4K"],["jsws4k","江苏卫视4K","http://tb.91kds.cn/tb1/jsws.jpg","4K"],["dfws4k","东方卫视4K","http://tb.91kds.cn/tb1/dfws.jpg","4K"],["sdws4k","山东卫视4K","http://tb.91kds.cn/tb1/sdws.jpg","4K"],["scws4k","四川卫视4K","http://tb.91kds.cn/tb1/scws.jpg","4K"],["gdtvs3","广东4K超高清","http://tb.91kds.cn/tb1/gdws.jpg","4K"],["gdgzsh","广州南国都市4K","http://tb.91kds.cn/tb1/gdgztv.png","4K"],["cctv6hd","CCTV-6HD","http://tb.91kds.cn/tb1/cctv.png","影视"],["cctv8hd","CCTV-8HD","http://tb.91kds.cn/tb1/cctv.png","影视"],["lbcl","成龙电影","http://tb.91kds.cn/tb1/1905.jpg","影视"],["lblzy","林正英影院","http://tb.91kds.cn/tb1/1905.jpg","影视"],["lbzrf","周润发电影","http://tb.91kds.cn/tb1/1905.jpg","影视"],["lbzxc","周星驰电影","http://tb.91kds.cn/tb1/1905.jpg","影视"],["lbssdy","邵氏电影","http://tb.91kds.cn/tb1/1905.jpg","影视"],["lbssdz","邵氏动作","http://tb.91kds.cn/tb1/1905.jpg","影视"],["lbsswx","邵氏武侠","http://tb.91kds.cn/tb1/1905.jpg","影视"],["lbssxj","邵氏喜剧","http://tb.91kds.cn/tb1/1905.jpg","影视"],["hyzxc","周星驰","http://tb.91kds.cn/tb1/1905.jpg","影视"],["hylzy","林正英","http://tb.91kds.cn/tb1/1905.jpg","影视"],["hjjc","CCTV-怀旧剧场","http://tb.91kds.cn/tb1/cctv.png","影视"],["dyjc","CCTV-第一剧场","http://tb.91kds.cn/tb1/cctv.png","影视"],["fyjc","CCTV-风云剧场","http://tb.91kds.cn/tb1/cctv.png","影视"],["cctv6","CCTV-6电影","http://tb.91kds.cn/tb1/cctv.png","影视"],["cctv8","CCTV-8电视剧","http://tb.91kds.cn/tb1/cctv.png","影视"],["cctv11","CCTV-11戏曲","http://tb.91kds.cn/tb1/cctv.png","影视"],["chcdz","CHC动作电影","http://tb.91kds.cn/tb1/bjchc.jpg","影视"],["chchd","CHC影迷电影","http://tb.91kds.cn/tb1/bjchc.jpg","影视"],["chcjt","CHC家庭影院","http://tb.91kds.cn/tb1/bjchc.jpg","影视"],["gdlnxq","岭南戏曲","http://tb.91kds.cn/tb1/gdws.jpg","影视"],["hndsj","湖南电视剧","http://tb.91kds.cn/tb1/hnws.jpg","影视"],["hndy","湖南电影","http://tb.91kds.cn/tb1/hnws.jpg","影视"],["dsjchd","都市剧场HD","http://tb.91kds.cn/tb1/shdsjc.jpg","影视"],["hxjchd","多彩文体HD","http://tb.91kds.cn/tb1/shhxjc.jpg","影视"],["shdsj","东方影视","http://tb.91kds.cn/tb1/shtv.jpg","影视"],["hxjc","多彩文体","http://tb.91kds.cn/tb1/shhxjc.jpg","影视"],["scemdy","四川峨眉电影","http://tb.91kds.cn/tb1/scws.png","影视"],["mg265218862","高清大片","http://tb.91kds.cn/tb1/migu.jpg","影视"],["mg265218878","追剧少女","http://tb.91kds.cn/tb1/migu.jpg","影视"],["mg265218930","新片放映厅","http://tb.91kds.cn/tb1/migu.jpg","影视"],["mg265218955","热剧联播","http://tb.91kds.cn/tb1/migu.jpg","影视"],["mg265219029","云上电影院","http://tb.91kds.cn/tb1/migu.jpg","影视"],["mg265667449","TVB剧场","http://tb.91kds.cn/tb1/migu.jpg","影视"],["mg265667553","成龙作品集","http://tb.91kds.cn/tb1/migu.jpg","影视"],["cctv5hd","CCTV-5HD","http://tb.91kds.cn/tb1/cctv.png","体育"],["cctv5p","CCTV-5+HD","http://tb.91kds.cn/tb1/cctv.png","体育"],["fyzq","CCTV-风云足球","http://tb.91kds.cn/tb1/cctv.png","体育"],["ystq","CCTV-央视台球","http://tb.91kds.cn/tb1/cctv.png","体育"],["gefwq","CCTV-高尔夫网球","http://tb.91kds.cn/tb1/cctv.png","体育"],["cctv5","CCTV-5体育","http://tb.91kds.cn/tb1/cctv.png","体育"],["cctv17","CCTV-17农业农村","http://tb.91kds.cn/tb1/cctv.png","体育"],["jcjj","睛彩竞技","http://tb.91kds.cn/tb1/jctv.jpg","体育"],["jclq","睛彩篮球","http://tb.91kds.cn/tb1/jctv.jpg","体育"],["jcqs","睛彩青少","http://tb.91kds.cn/tb1/jctv.jpg","体育"],["jcgcw","睛彩广场舞","http://tb.91kds.cn/tb1/jctv.jpg","体育"],["btv6","北京体育休闲","http://tb.91kds.cn/tb1/bjws.jpg","体育"],["shdy","四海钓鱼","http://tb.91kds.cn/tb1/bjshdy.jpg","体育"],["gdty","广东体育","http://tb.91kds.cn/tb1/gdws.jpg","体育"],["gztywq","天元围棋","http://tb.91kds.cn/tb1/gztywq.jpg","体育"],["hnklcd","快乐垂钓","http://tb.91kds.cn/tb1/hnws.jpg","体育"],["jsty","江苏体育休闲","http://tb.91kds.cn/tb1/jsws.jpg","体育"],["lnty","辽宁体育","http://tb.91kds.cn/tb1/lnws.jpg","体育"],["sntv7","陕西体育休闲","http://tb.91kds.cn/tb1/snws.jpg","体育"],["sdty","山东体育休闲","http://tb.91kds.cn/tb1/sdws.jpg","体育"],["wxtyhd","五星体育HD","http://tb.91kds.cn/tb1/shtv.jpg","体育"],["yxfyhd","游戏风云HD","http://tb.91kds.cn/tb1/shyxfy.jpg","体育"],["jbtyhd","劲爆体育HD","http://tb.91kds.cn/tb1/shjbty.jpg","体育"],["xsj","新视觉HD","http://tb.91kds.cn/tb1/shxsj.jpg","体育"],["jbty","劲爆体育","http://tb.91kds.cn/tb1/shjbty.jpg","体育"],["yxfy","游戏风云","http://tb.91kds.cn/tb1/shyxfy.jpg","体育"],["tjtv5","天津体育","http://tb.91kds.cn/tb1/tjws.jpg","体育"],["mg265218759","体坛名栏汇","http://tb.91kds.cn/tb1/migu.jpg","体育"],["mg265218921","赛事最经典","http://tb.91kds.cn/tb1/migu.jpg","体育"],["mg291879018","足球频道","http://tb.91kds.cn/tb1/migu.jpg","体育"],["cctv14hd","CCTV-14HD","http://tb.91kds.cn/tb1/cctv.png","动漫"],["cctv14","CCTV-14少儿","http://tb.91kds.cn/tb1/cctv.png","动漫"],["btvkk","北京卡酷少儿","http://tb.91kds.cn/tb1/bjws.jpg","动漫"],["cqse","重庆少儿","http://tb.91kds.cn/tb1/cqws.jpg","动漫"],["fjse","福建少儿","http://tb.91kds.cn/tb1/dnws.jpg","动漫"],["fjfztv4","福州少儿","http://tb.91kds.cn/tb1/fjfztv.jpg","动漫"],["gsse","甘肃少儿频道","http://tb.91kds.cn/tb1/gsws.jpg","动漫"],["gdjjkt","嘉佳卡通","http://tb.91kds.cn/tb1/gdws.jpg","动漫"],["gdtvs5","广东少儿","http://tb.91kds.cn/tb1/gdws.jpg","动漫"],["gdszse","深圳少儿","http://tb.91kds.cn/tb1/szws.jpg","动漫"],["hiqs","海南少儿","http://tb.91kds.cn/tb1/hiws.jpg","动漫"],["hese","河北少儿科教","http://tb.91kds.cn/tb1/hews.png","动漫"],["hljse","黑龙江少儿","http://tb.91kds.cn/tb1/hljws.jpg","动漫"],["ymkt","优漫卡通","http://tb.91kds.cn/tb1/jsymkt.jpg","动漫"],["jsnjse","南京少儿","http://tb.91kds.cn/tb1/jsnjtv.jpg","动漫"],["jxtv6","江西少儿家庭","http://tb.91kds.cn/tb1/jxws.jpg","动漫"],["nmse","内蒙古少儿频道","http://tb.91kds.cn/tb1/nmgws.jpg","动漫"],["sdse","山东少儿","http://tb.91kds.cn/tb1/sdws.jpg","动漫"],["dmxchd","动漫秀场HD","http://tb.91kds.cn/tb1/shdmxc.jpg","动漫"],["sccdtv6","成都少儿","http://tb.91kds.cn/tb1/sccdtv.png","动漫"],["zjtv8","浙江少儿","http://tb.91kds.cn/tb1/zjws.jpg","动漫"],["zjhztv5","杭州青少体育","http://tb.91kds.cn/tb1/zjhztv.jpg","动漫"],["cctv2hd","CCTV-2HD","http://tb.91kds.cn/tb1/cctv.png","财经"],["cctv2","CCTV-2财经","http://tb.91kds.cn/tb1/cctv.png","财经"],["ahhftv3","合肥科创","http://tb.91kds.cn/tb1/ahhftv.jpg","财经"],["btv5","北京财经","http://tb.91kds.cn/tb1/bjws.jpg","财经"],["hejj","河北经济生活","http://tb.91kds.cn/tb1/hews.png","财经"],["jscftx","财富天下","http://tb.91kds.cn/tb1/jsws.jpg","财经"],["jswxtv5","无锡经济","http://tb.91kds.cn/tb1/jswxtv.jpg","财经"],["lnjj","辽宁经济","http://tb.91kds.cn/tb1/lnws.jpg","财经"],["jtlc","家庭理财","http://tb.91kds.cn/tb1/lnjtlc.jpg","财经"],["sdlytv2","临沂经济频道","http://tb.91kds.cn/tb1/sdlytv.jpg","财经"],["dycjhd","第一财经HD","http://tb.91kds.cn/tb1/shdycj.jpg","财经"],["dfcj","东方财经","http://tb.91kds.cn/tb1/shdfcj.jpg","财经"],["dycj","第一财经","http://tb.91kds.cn/tb1/shdycj.jpg","财经"],["cctv3hd","CCTV-3HD","http://tb.91kds.cn/tb1/cctv.png","综艺"],["fyyy","CCTV-风云音乐","http://tb.91kds.cn/tb1/cctv.png","综艺"],["cctv3","CCTV-3综艺","http://tb.91kds.cn/tb1/cctv.png","综艺"],["cctv15","CCTV-15音乐","http://tb.91kds.cn/tb1/cctv.png","综艺"],["ahzy","安徽综艺体育","http://tb.91kds.cn/tb1/ahws.jpg","综艺"],["cqyl","重庆文体娱乐","http://tb.91kds.cn/tb1/cqws.jpg","综艺"],["gxzy","广西综艺旅游","http://tb.91kds.cn/tb1/gxws.png","综艺"],["hesjz2","石家庄文化娱乐","http://tb.91kds.cn/tb1/hesjztv.jpg","综艺"],["hbestv2","恩施文旅","http://tb.91kds.cn/tb1/hbestv.jpg","综艺"],["hnyl","湖南娱乐","http://tb.91kds.cn/tb1/hnws.jpg","综艺"],["jszy","江苏综艺","http://tb.91kds.cn/tb1/jsws.jpg","综艺"],["jsnjyl","南京文旅纪录","http://tb.91kds.cn/tb1/jsnjtv.jpg","综艺"],["jswxtv2","无锡娱乐","http://tb.91kds.cn/tb1/jswxtv.jpg","综艺"],["jlfz","吉林综艺文化","http://tb.91kds.cn/tb1/jlws.jpg","综艺"],["jlcctv2","长春文旅体育","http://tb.91kds.cn/tb1/jlcctv.jpg","综艺"],["sdzy","山东综艺","http://tb.91kds.cn/tb1/sdws.jpg","综艺"],["shylhd","上海都市HD","http://tb.91kds.cn/tb1/shyl.png","综艺"],["shsshd","生活时尚HD","http://tb.91kds.cn/tb1/shss.jpg","综艺"],["mg625133682","相声小品精选","http://tb.91kds.cn/tb1/migu.jpg","综艺"],["mg629942228","最强综艺趴","http://tb.91kds.cn/tb1/migu.jpg","综艺"],["mg654102378","24小时体育台","http://tb.91kds.cn/tb1/migu.jpg","综艺"],["mg713600957","排球频道","http://tb.91kds.cn/tb1/migu.jpg","综艺"],["cctv10hd","CCTV-10HD","http://tb.91kds.cn/tb1/cctv.png","教育"],["cctv10","CCTV-10科教","http://tb.91kds.cn/tb1/cctv.png","教育"],["zxs","中央新影-中学生","http://tb.91kds.cn/tb1/zyxy-zxs.jpg","教育"],["cetv1hd","中国教育1HD","http://tb.91kds.cn/tb1/cctv-zgjy.jpg","教育"],["cetv1","中国教育1","http://tb.91kds.cn/tb1/cctv-zgjy.jpg","教育"],["cetv2","中国教育2","http://tb.91kds.cn/tb1/cctv-zgjy.jpg","教育"],["cetv3","中国教育3","http://tb.91kds.cn/tb1/cctv-zgjy.jpg","教育"],["cetv4","中国教育4","http://tb.91kds.cn/tb1/cctv-zgjy.jpg","教育"],["zqjy","早期教育","http://tb.91kds.cn/tb1/cctv-zgjy.jpg","教育"],["ahkj","安徽农业科教","http://tb.91kds.cn/tb1/ahws.jpg","教育"],["ahhftv4","合肥教育法制","http://tb.91kds.cn/tb1/ahhftv.jpg","教育"],["btv3","北京纪实科教","http://tb.91kds.cn/tb1/bjws.jpg","教育"],["cqkj","重庆红叶","http://tb.91kds.cn/tb1/cqws.jpg","教育"],["fjjy","福建教育","http://tb.91kds.cn/tb1/fjjy.jpg","教育"],["gxlztv3","柳州科教","http://tb.91kds.cn/tb1/gxlztv.png","教育"],["gxpd","国学频道","http://tb.91kds.cn/tb1/bjswjz.jpg","教育"],["hazzjy","郑州教育频道","http://tb.91kds.cn/tb1/hazzjy.jpg","教育"],["haaytv3","安阳文旅频道","http://tb.91kds.cn/tb1/haaytv.jpg","教育"],["hanytv3","南阳科教频道","http://tb.91kds.cn/tb1/hanytv.jpg","教育"],["halytv2","洛阳科教频道","http://tb.91kds.cn/tb1/halytv.jpg","教育"],["hapdsjy","平顶山教育","http://tb.91kds.cn/tb1/hapdsjy.jpg","教育"],["hbjy","湖北教育","http://tb.91kds.cn/tb1/hbws.png","教育"],["hbwhjy","武汉教育频道","http://tb.91kds.cn/tb1/hbwhjy.jpg","教育"],["hnjy","湖南教育","http://tb.91kds.cn/tb1/hnjy.jpg","教育"],["jsjy","江苏教育","http://tb.91kds.cn/tb1/jsws.jpg","教育"],["jsnjkj","南京教科","http://tb.91kds.cn/tb1/jsnjtv.jpg","教育"],["jswxjy","无锡教育频道","http://tb.91kds.cn/tb1/jswxjy.jpg","教育"],["jxjy","江西教育频道","http://tb.91kds.cn/tb1/jxjy.jpg","教育"],["lnjy","辽宁教育青少","http://tb.91kds.cn/tb1/lnws.jpg","教育"],["sdjy","山东教育卫视","http://tb.91kds.cn/tb1/sdjy.jpg","教育"],["sdrztv2","日照公共频道","http://tb.91kds.cn/tb1/sdrztv.jpg","教育"],["sdzztv2","枣庄经济生活","http://tb.91kds.cn/tb1/sdzztv.jpg","教育"],["sdwftv4","潍坊科教文旅","http://tb.91kds.cn/tb1/sdwftv.jpg","教育"],["shjy","上海教育","http://tb.91kds.cn/tb1/shjy.jpg","教育"],["sxkj","山西社会与法治","http://tb.91kds.cn/tb1/sxws.jpg","教育"],["sxyqkj","阳泉科教","http://tb.91kds.cn/tb1/sxyqtv.jpg","教育"],["sctv8","四川科教频道","http://tb.91kds.cn/tb1/scws.png","教育"],["ynkmjy","昆明教育","http://tb.91kds.cn/tb1/ynkmjy.jpg","教育"],["zjtv4","浙江教科影视","http://tb.91kds.cn/tb1/zjws.jpg","教育"],["cctv13hd","CCTV-13HD","http://tb.91kds.cn/tb1/cctv.png","新闻"],["cctv13","CCTV-13新闻","http://tb.91kds.cn/tb1/cctv.png","新闻"],["cctvnews","CGTN","http://tb.91kds.cn/tb1/cgtn.jpg","新闻"],["btv9","北京新闻","http://tb.91kds.cn/tb1/bjws.jpg","新闻"],["cqxw","重庆新闻","http://tb.91kds.cn/tb1/cqws.jpg","新闻"],["fjxw","福建新闻","http://tb.91kds.cn/tb1/dnws.jpg","新闻"],["gdxw","广东新闻","http://tb.91kds.cn/tb1/gdws.jpg","新闻"],["gdgzxw","广州新闻","http://tb.91kds.cn/tb1/gdgztv.png","新闻"],["gxxw","广西新闻","http://tb.91kds.cn/tb1/gxws.png","新闻"],["hixw","海南新闻","http://tb.91kds.cn/tb1/hiws.jpg","新闻"],["hljxw","黑龙江新闻法治","http://tb.91kds.cn/tb1/hljws.jpg","新闻"],["hatv6","河南新闻","http://tb.91kds.cn/tb1/haws.jpg","新闻"],["sntv1","陕西新闻资讯","http://tb.91kds.cn/tb1/snws.jpg","新闻"],["shxwhd","上海新闻HD","http://tb.91kds.cn/tb1/shtv.jpg","新闻"],["sctv4","四川新闻频道","http://tb.91kds.cn/tb1/scws.png","新闻"],["cctv9hd","CCTV-9HD","http://tb.91kds.cn/tb1/cctv.png","纪录"],["hycxldb","陈翔六点半","http://tb.91kds.cn/tb1/1905.jpg","纪录"],["gfjs","CCTV-兵器科技","http://tb.91kds.cn/tb1/cctv.png","纪录"],["sjdl","CCTV-世界地理","http://tb.91kds.cn/tb1/cctv.png","纪录"],["cctv9","CCTV-9纪录","http://tb.91kds.cn/tb1/cctv.png","纪录"],["cctv9y","CGTN纪录","http://tb.91kds.cn/tb1/cgtn.jpg","纪录"],["lgs","中央新影-老故事","http://tb.91kds.cn/tb1/zyxy-lgs.jpg","纪录"],["fxzl","中央新影-发现之旅","http://tb.91kds.cn/tb1/zyxy-fxzl.jpg","纪录"],["hawwbk","文物宝库","http://tb.91kds.cn/tb1/haws.jpg","纪录"],["hnjyjs","金鹰纪实","http://tb.91kds.cn/tb1/hnws.jpg","纪录"],["qjshd","乐游频道HD","http://tb.91kds.cn/tb1/shqjs.jpg","纪录"],["shmdy","魔都眼","http://tb.91kds.cn/tb1/shjs.jpg","纪录"],["xjspd","新纪实","http://tb.91kds.cn/tb1/shjs.jpg","纪录"],["qjs","乐游频道","http://tb.91kds.cn/tb1/shqjs.jpg","纪录"],["qsdw","求索动物","http://tb.91kds.cn/tb1/twtspd.jpg","纪录"],["qsjl","求索纪录","http://tb.91kds.cn/tb1/twtspd.jpg","纪录"],["qskx","求索科学","http://tb.91kds.cn/tb1/twtspd.jpg","纪录"],["qssh","求索生活","http://tb.91kds.cn/tb1/twtspd.jpg","纪录"],["zjhztv6","杭州导视纪录","http://tb.91kds.cn/tb1/zjhztv.jpg","纪录"],["cctvf","CGTN法语","http://tb.91kds.cn/tb1/cgtn.jpg","国际"],["cctve","CGTN西班牙语","http://tb.91kds.cn/tb1/cgtn.jpg","国际"],["cctva","CGTN阿拉伯语","http://tb.91kds.cn/tb1/cgtn.jpg","国际"],["cctvr","CGTN俄罗斯语","http://tb.91kds.cn/tb1/cgtn.jpg","国际"],["ahgj","安徽国际","http://tb.91kds.cn/tb1/ahws.jpg","国际"],["gdgj","大湾区卫视(国际版)","http://tb.91kds.cn/tb1/gdws.jpg","国际"],["gdszgj","深圳国际","http://tb.91kds.cn/tb1/szws.jpg","国际"],["gxgj","广西国际","http://tb.91kds.cn/tb1/gxws.png","国际"],["hngj","湖南国际","http://tb.91kds.cn/tb1/hnws.jpg","国际"],["jsgj","江苏国际","http://tb.91kds.cn/tb1/jsws.jpg","国际"],["yngj","云南澜湄国际","http://tb.91kds.cn/tb1/ynws.jpg","国际"],["zjtv10","浙江国际","http://tb.91kds.cn/tb1/zjws.jpg","国际"],["ajgw","爱家购物","http://tb.91kds.cn/tb1/bjws.jpg","购物"],["gdnfgw","南方购物","http://tb.91kds.cn/tb1/gdws.jpg","购物"],["gxgw","广西乐思购","http://tb.91kds.cn/tb1/gxws.png","购物"],["gzjygw","家有购物","http://tb.91kds.cn/tb1/gzjygw.jpg","购物"],["hegw","河北三佳购物","http://tb.91kds.cn/tb1/hews.png","购物"],["hatv7","河南欢腾购物","http://tb.91kds.cn/tb1/haws.jpg","购物"],["hnklg","快乐购","http://tb.91kds.cn/tb1/hnws.jpg","购物"],["jlgw","家有购物","http://tb.91kds.cn/tb1/jlws.jpg","购物"],["lngw","辽宁宜佳购物","http://tb.91kds.cn/tb1/lnws.jpg","购物"],["sdgw","山东居家购物","http://tb.91kds.cn/tb1/sdws.jpg","购物"],["dfgw","东方购物","http://tb.91kds.cn/tb1/shdfgw.jpg","购物"],["sxgw","优购物","http://tb.91kds.cn/tb1/sxygw.jpg","购物"],["sccdtv8","成都每日购物","http://tb.91kds.cn/tb1/sccdtv.png","购物"],["zjhyg","好易购","http://tb.91kds.cn/tb1/zjws.jpg","购物"]];
+
+async function buildM3u(extraGroups) {
+  const rows = ['#EXTM3U'];
+  for (const it of L91_LIST) {
+    const en = it[0], name = it[1], logo = it[2], group = it[3];
+    if (!en) continue;
+    rows.push('#EXTINF:-1 tvg-id="' + en + '" tvg-name="' + name + '" tvg-logo="' + logo + '" group-title="' + group + '",' + name);
+    rows.push('https://cfg.m2027.icu/live91/s/' + encodeURIComponent(en));
+  }
+  return rows.join('\n') + '\n';
+}
+
+async function liveM3u(extra) {
+  const cache = caches.default;
+  const key = new Request('https://cfg.m2027.icu/__lm3u/v2/' + (extra ? 'all' : 'core'));
+  try { const hit = await cache.match(key); if (hit) return await hit.text(); } catch (e) {}
+  const body = await buildM3u();
+  try { await cache.put(key, new Response(body, { headers: { 'cache-control': 'max-age=1800' } })); } catch (e) {}
+  return body;
+}
+async function liveTxt(extra) {
+  const m3u = await liveM3u(extra);
+  const out = [];
+  let group = '';
+  let name = '';
+  for (const line of m3u.split('\n')) {
+    if (line.indexOf('#EXTINF') === 0) {
+      const g = /group-title="([^"]*)"/.exec(line);
+      const gv = g ? g[1] : '其他';
+      const i = line.lastIndexOf(',');
+      name = i >= 0 ? line.slice(i + 1).trim() : '';
+      if (gv !== group) { if (out.length) out.push(''); out.push(gv + ',#genre#'); group = gv; }
+    } else if (/^https?:/.test(line)) {
+      out.push(name + ',' + line);
+    }
+  }
+  return out.join('\n') + '\n';
+}
+
 export default {
   async scheduled(event, env, ctx) {
     try {
@@ -98,6 +612,21 @@ export default {
       let sites = 0, updated = '';
       try { const j = JSON.parse(c.text); sites = (j.sites || []).length; updated = j.updateTime || ''; } catch (e) {}
       return Response.json({ ok: true, sites, updated, source: c.source });
+    }
+    if (url.pathname === '/live91.m3u' || url.pathname === '/live91-all.m3u') {
+      const body = await liveM3u(url.pathname.endsWith('all.m3u'));
+      return new Response(body, { headers: { 'content-type': 'audio/x-mpegurl; charset=utf-8', 'cache-control': 'public, max-age=600', 'access-control-allow-origin': '*' } });
+    }
+    if (url.pathname === '/live91.txt' || url.pathname === '/live91-all.txt') {
+      const body = await liveTxt(url.pathname.endsWith('all.txt'));
+      return new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=600', 'access-control-allow-origin': '*' } });
+    }
+    if (url.pathname.indexOf('/live91/s/') === 0) {
+      const ename = decodeURIComponent(url.pathname.slice(10));
+      if (!/^[A-Za-z0-9_-]+$/.test(ename)) return new Response('bad', { status: 400 });
+      const target = await pickLine(ename, caches.default);
+      if (!target) return new Response('no line', { status: 404 });
+      return new Response(null, { status: 302, headers: { location: target, 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' } });
     }
     if (url.pathname.startsWith('/py/') || url.pathname.startsWith('/data/files/py/')) {
       const name = url.pathname.replace(/^\/data\/files\/py\//, '').replace(/^\/py\//, '');
