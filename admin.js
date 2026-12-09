@@ -120,6 +120,7 @@ export default {
           if (p === '/card/black') { c.ban = true; c.on = false; c.lockWhy = '手工禁卡'; }
           if (p === '/card/unbind') { c.bindIp = ''; c.seen = []; }
           if (p === '/card/did') c.did = '';
+          if (p === '/card/dev') { c.dev = String(q.get('dev') || '').slice(0, 40); }
           await save(env, c);
           return Response.json({ ok: true, on: c.on });
         }

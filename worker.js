@@ -35,6 +35,40 @@ function stampLogo(text) {
   } catch (e) { return text; }
 }
 
+
+function devName(ua, req) {
+  const h = (req.headers.get('x-device-model') || req.headers.get('x-device') || '').trim();
+  if (h) return h.slice(0, 40);
+  if (!ua) return '';
+  let m = ua.match(/;\s*([A-Za-z0-9 _\-\.\(\),+\/]{2,40}?)\s+Build\//);
+  if (m) return m[1].trim().slice(0, 40);
+  m = ua.match(/\(Linux;\s*(?:U;\s*)?Android[^;]*;\s*([^;)]{2,40})\)/);
+  if (m) return m[1].trim().slice(0, 40);
+  if (/okhttp|tvbox|影视仓|exoplayer|dalvik/i.test(ua)) return '播放器（型号未知）';
+  return '';
+}
+
+async function trackCard(env, request, url) {
+  try {
+    const code = String(url.searchParams.get('t') || url.searchParams.get('code') || '').toUpperCase();
+    if (!/^HY-[A-Z0-9-]{8,}$/.test(code)) return;
+    const row = await env.DB.prepare('SELECT data FROM cards WHERE code = ?').bind(code).first();
+    if (!row) return;
+    const card = JSON.parse(row.data);
+    const ua = request.headers.get('user-agent') || '';
+    const ip = request.headers.get('cf-connecting-ip') || '';
+    const dev = devName(ua, request) || card.dev || '';
+    card.lastAt = Date.now();
+    card.lastIp = ip;
+    card.lastUa = ua.slice(0, 200);
+    if (dev) card.dev = dev;
+    const seg = (ip.split('.')[1] || '') ? ip.split('.').slice(0, 2).join('.') : ip.slice(0, 10);
+    card.seen = card.seen || [];
+    if (seg && !card.seen.some((x) => x.k === seg)) { card.seen.push({ k: seg, t: Date.now() }); card.seen = card.seen.slice(-6); }
+    await env.DB.prepare('UPDATE cards SET data = ? WHERE code = ?').bind(JSON.stringify(card), code).run();
+  } catch (e) {}
+}
+
 async function loadConfig() {
   for (const u of MIRRORS) {
     try {
@@ -713,6 +747,7 @@ export default {
       return new Response(logoBytes(), { headers: { 'content-type': 'image/png', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*' } });
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method Not Allowed', { status: 405 });
+    if (ctx && ctx.waitUntil) ctx.waitUntil(trackCard(env, request, url));
     const c = await loadConfig();
     const body = stampLogo(c.text);
     let updated = FALLBACK_UPDATED;
