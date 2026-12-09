@@ -12,6 +12,9 @@ function html(body, title) {
 :root{--bg:#02171c;--card:#06252c;--line:#0d4149;--text:#e3fbff;--dim:#8fc8d2;--cyan:#00e5f0}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .wrap{max-width:1100px;margin:0 auto;padding:16px}
+.brand{display:flex;align-items:center;gap:10px;margin:2px 0 14px}
+.brand img{width:34px;height:34px;border-radius:9px;object-fit:cover}
+.brand span{font-size:16px;font-weight:600;letter-spacing:.5px}
 h1{font-size:18px;margin:0 0 12px}
 .tabs{display:flex;gap:8px;overflow:auto;padding-bottom:10px}
 .tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--dim);text-decoration:none;white-space:nowrap}
@@ -28,12 +31,12 @@ button.danger{background:#3a1216;color:#ff9a9a;border:1px solid #5a1c22}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .hint{color:var(--dim);font-size:12px}
 .code{word-break:break-all;font-size:12px;color:#9fe9f2}
-</style></head><body><div class="wrap">${body}</div></body></html>`;
+</style></head><body><div class="wrap"><div class="brand"><img src="/logo.png" alt="logo"><span>多仓管理台</span></div>${body}</div></body></html>`;
 }
 
 function loginPage(msg) {
   return html(`<div class="card" style="max-width:340px;margin:18vh auto">
-<h1>多仓管理台</h1>
+<div class="brand" style="justify-content:center"><img src="/logo.png" alt="logo"><span>多仓管理台</span></div>
 <p class="hint">后台密钥（可带当天月日四位），登录一次一年免输</p>
 <form method="post" action="/admin/login"><div class="row"><input name="key" type="password" placeholder="后台密钥" autofocus style="flex:1"></div>
 <div class="row"><button type="submit" style="width:100%">进入后台</button></div>

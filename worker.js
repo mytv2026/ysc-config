@@ -646,8 +646,8 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {
-      // 后台仍用原来那一套，这里只做跳转
-      return Response.redirect('https://cfg2.img27.icu' + url.pathname + url.search, 302);
+      // 日常后台：新版（源码在 mytv2026/ysc-admin），配色和图标沿用老后台
+      return adminWorker.fetch(request, env, ctx);
     }
     if (url.pathname === '/admin2' || url.pathname.startsWith('/admin2/')) {
       // 新版管理台（试跑用，别给日常入口）：源码在 mytv2026/ysc-admin
