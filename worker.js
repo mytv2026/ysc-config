@@ -1,3 +1,4 @@
+import adminWorker from './admin.js';
 const REMOTE = 'https://raw.githubusercontent.com/mytv2026/ysc-config/main/doubao.json';
 const MIRRORS = [
   REMOTE,
@@ -645,8 +646,8 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {
-      // 管理台在 cfg2.img27.icu，这里只做跳转，别把配置原文糊到脸上
-      return Response.redirect('https://cfg2.img27.icu' + url.pathname + url.search, 302);
+      // 新版管理台直接跑在这个 worker 上，源码在 mytv2026/ysc-admin 仓库
+      return adminWorker.fetch(request, env, ctx);
     }
     if (url.pathname === '/health') {
       const c = await loadConfig();
