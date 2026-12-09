@@ -23,6 +23,23 @@ function logoBytes() {
   return out;
 }
 
+function landingHtml(url) {
+  const sub = url.origin + url.pathname + url.search;
+  const admin = 'https://cfg2.img27.icu/admin';
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多仓影视 · 配置</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#02171c;color:#e3fbff;font:14px/1.7 -apple-system,Segoe UI,sans-serif}
+.card{background:#06252c;border:1px solid #0d4149;border-radius:14px;padding:24px 20px;width:min(88vw,360px)}
+h1{font-size:18px;margin:0 0 4px}p{color:#8fc8d2;font-size:12px;margin:0 0 14px}
+.code{background:#041e24;border:1px solid #11464f;border-radius:9px;padding:10px;font-size:11px;word-break:break-all;color:#9fe9f2;line-height:1.5}
+a.btn{display:block;text-align:center;text-decoration:none;margin-top:12px;padding:11px;border-radius:9px;font-weight:600;font-size:14px}
+a.main{background:#00e5f0;color:#002027}a.ghost{background:#062f37;color:#9fe9f2;border:1px solid #11464f}</style></head><body>
+<div class="card"><h1>多仓影视 · 配置地址</h1><p>这是给播放器用的订阅地址，不是后台。复制下面这条，粘到播放器的配置里就行。</p>
+<div class="code">${sub}</div>
+<a class="btn main" href="${admin}">进入管理台</a>
+<a class="btn ghost" href="${sub}&raw=1">查看配置原文</a>
+</div></body></html>`;
+}
+
 function stampLogo(text) {
   try {
     const d = JSON.parse(text);
@@ -644,6 +661,10 @@ export default {
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {
+      // 管理台在 cfg2.img27.icu，这里只做跳转，别把配置原文糊到脸上
+      return Response.redirect('https://cfg2.img27.icu' + url.pathname + url.search, 302);
+    }
     if (url.pathname === '/health') {
       const c = await loadConfig();
       let sites = 0, updated = '';
@@ -704,6 +725,11 @@ export default {
       return new Response(logoBytes(), { headers: { 'content-type': 'image/png', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*' } });
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method Not Allowed', { status: 405 });
+    const ua = request.headers.get('user-agent') || '';
+    const browser = /Mozilla|Chrome|Safari|Firefox|Edg/i.test(ua) && !/okhttp|dalvik|exoplayer|tvbox|oktv/i.test(ua);
+    if (url.pathname === '/' && browser && !url.searchParams.get('raw')) {
+      return new Response(landingHtml(url), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store, max-age=0' } });
+    }
     const c = await loadConfig();
     const body = stampLogo(c.text);
     let updated = FALLBACK_UPDATED;
