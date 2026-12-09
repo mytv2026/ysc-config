@@ -77,7 +77,8 @@ async function cardGate(env, request, url) {
     card.lastAt = Date.now();
     card.lastIp = ip;
     card.lastUa = ua.slice(0, 200);
-    if (dev) card.dev = dev;
+    if (dev && dev !== '播放器') card.dev = dev;
+    else if (!card.dev) card.dev = '播放器';
     if (ip) card.bindIp = card.bindIp || ip;
     const seg = ip.includes('.') ? ip.split('.').slice(0, 2).join('.') : ip.slice(0, 10);
     card.seen = card.seen || [];
