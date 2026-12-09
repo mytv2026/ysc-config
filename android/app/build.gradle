@@ -1,0 +1,15 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'icu.m2027.duocang'
+    compileSdk 34
+    defaultConfig {
+        applicationId "icu.m2027.duocang"
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    buildTypes {
+        release { minifyEnabled false }
+    }
+}
