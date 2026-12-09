@@ -587,6 +587,53 @@ async function liveTxt(extra) {
   return out.join('\n') + '\n';
 }
 
+
+/* ================= 1080P 精选（源自 suxuang 高清分组，实时拉取） ================= */
+const L1080_SRC = 'https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u';
+const L1080_GROUPS = ['央视高清', '卫视频道', '咪咕央视'];
+async function live1080(reqUrl) {
+  const cache = caches.default;
+  const key = new Request('https://cfg.m2027.icu/__l1080/v1');
+  let text = '';
+  try { const hit = await cache.match(key); if (hit) text = await hit.text(); } catch (e) {}
+  if (!text) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+    try {
+      const r = await fetch(L1080_SRC, { headers: { 'user-agent': 'okhttp/5.4.0' }, signal: ctrl.signal });
+      if (r.ok) text = await r.text();
+    } catch (e) {}
+    clearTimeout(timer);
+    if (text && text.indexOf('#EXTM3U') === 0) {
+      try { await cache.put(key, new Response(text, { headers: { 'cache-control': 'max-age=3600' } })); } catch (e) {}
+    }
+  }
+  if (!text) return '#EXTM3U\n';
+  const lines = text.split('\n');
+  const out = ['#EXTM3U'];
+  let cur = '';
+  let keep = false;
+  const seen = new Set();
+  for (const raw of lines) {
+    const l = raw.trim();
+    if (l.indexOf('#EXTINF') === 0) {
+      cur = l;
+      const g = /group-title="([^"]*)"/.exec(l);
+      keep = !!(g && L1080_GROUPS.indexOf(g[1]) >= 0);
+      continue;
+    }
+    if (!keep || !cur) continue;
+    if (!/^https?:/.test(l)) continue;
+    if (seen.has(l)) continue;
+    seen.add(l);
+    const nm = (cur.slice(cur.lastIndexOf(',') + 1) || '').trim();
+    out.push('#EXTINF:-1 tvg-name="' + nm + '" group-title="1080P精选",' + nm);
+    out.push(l);
+    cur = ''; keep = false;
+  }
+  return out.join('\n') + '\n';
+}
+
 export default {
   async scheduled(event, env, ctx) {
     try {
@@ -612,6 +659,10 @@ export default {
       let sites = 0, updated = '';
       try { const j = JSON.parse(c.text); sites = (j.sites || []).length; updated = j.updateTime || ''; } catch (e) {}
       return Response.json({ ok: true, sites, updated, source: c.source });
+    }
+    if (url.pathname === '/live1080.m3u') {
+      const body = await live1080();
+      return new Response(body, { headers: { 'content-type': 'audio/x-mpegurl; charset=utf-8', 'cache-control': 'public, max-age=600', 'access-control-allow-origin': '*' } });
     }
     if (url.pathname === '/live91.m3u' || url.pathname === '/live91-all.m3u') {
       const body = await liveM3u(url.pathname.endsWith('all.m3u'));
