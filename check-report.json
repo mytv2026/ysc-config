@@ -1,24 +1,44 @@
 {
-  "updateTime": "2026-12-08 12:34 (北京时间)",
-  "checkedAt": "2026-12-08 12:32 (北京时间)",
+  "updateTime": "2026-12-09 09:39 (北京时间)",
+  "checkedAt": "2026-12-09 09:39 (北京时间)",
   "total": 156,
-  "directOk": 88,
-  "cspCount": 68,
+  "directOk": 68,
+  "cspCount": 87,
   "failedPriority": [],
-  "failedOther": [],
+  "failedOther": [
+    {
+      "name": "👾免扫4K ⑨",
+      "api": "https://fastlink.cokey.xyz/f/5lO2Fd/%E6%9E%81%E5%BD%B1.js",
+      "reason": "HTTP 567"
+    }
+  ],
   "jars": [
     {
       "owner": "全局spider",
-      "url": "http://oss4liview.moji.com/thd_file/2026/12/07/e86021110203ef4722d600b5fec2678d.jpg",
+      "url": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_main.jpg",
       "ok": true,
       "size": 1065502,
       "md5ok": true
     },
     {
-      "owner": "🧩🌐WWE┃体育🌐",
-      "url": "https://cfg.m2027.icu/pkg/jar.jpg",
+      "owner": "🐈免扫2K ⑥",
+      "url": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_ge.jpg",
       "ok": true,
       "size": 1070203,
+      "md5ok": true
+    },
+    {
+      "owner": "🪑 免扫4K ⑥",
+      "url": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_a7a.jpg",
+      "ok": true,
+      "size": 4047326,
+      "md5ok": true
+    },
+    {
+      "owner": "🖤欧歌4K ⑫",
+      "url": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_a7b.jpg",
+      "ok": true,
+      "size": 657304,
       "md5ok": true
     },
     {
@@ -29,7 +49,7 @@
       "md5ok": true
     },
     {
-      "owner": "📢手机｜推送",
+      "owner": "⚽️球星┃合集",
       "url": "https://ncstatic-file.clewm.net/rsrc/2026/1122/22/d095937888fa4f15887302c42bb4d0c4.png",
       "ok": true,
       "size": 1126692,
@@ -43,13 +63,6 @@
       "md5ok": true
     },
     {
-      "owner": "🧩轱辘 | 免扫4K",
-      "url": "https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261207/GX0h/0X0/easy12.07-1.png",
-      "ok": true,
-      "size": 1830146,
-      "md5ok": true
-    },
-    {
       "owner": "💡柠檬｜影视",
       "url": "https://ncstatic.clewm.net/rsrc/2025/0915/15/e210975c2c794cbc8bb1839b54ac213e.png",
       "ok": true,
@@ -57,10 +70,17 @@
       "md5ok": true
     },
     {
-      "owner": "🧩我的媒体库",
-      "url": "https://qiniu.gongxueyun.com/upload/4919333/2026-11-29/report/905948676_2_1795953602223.jar",
+      "owner": "🧩轱辘 | 免扫4K",
+      "url": "https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261207/GX0h/0X0/easy12.07-1.png",
       "ok": true,
-      "size": 4047326,
+      "size": 1830146,
+      "md5ok": true
+    },
+    {
+      "owner": "emby🎉Boot",
+      "url": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_a7d.jpg",
+      "ok": true,
+      "size": 672014,
       "md5ok": true
     }
   ],
