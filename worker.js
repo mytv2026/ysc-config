@@ -44,7 +44,7 @@ function devName(ua, req) {
   if (m) return m[1].trim().slice(0, 40);
   m = ua.match(/\(Linux;\s*(?:U;\s*)?Android[^;]*;\s*([^;)]{2,40})\)/);
   if (m) return m[1].trim().slice(0, 40);
-  if (/okhttp|tvbox|影视仓|exoplayer|dalvik/i.test(ua)) return '播放器（型号未知）';
+  if (/okhttp|tvbox|影视仓|exoplayer|dalvik/i.test(ua)) return '播放器';
   return '';
 }
 
