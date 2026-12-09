@@ -646,8 +646,12 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {
-      // 新版管理台直接跑在这个 worker 上，源码在 mytv2026/ysc-admin 仓库
-      return adminWorker.fetch(request, env, ctx);
+      // 后台仍用原来那一套，这里只做跳转
+      return Response.redirect('https://cfg2.img27.icu' + url.pathname + url.search, 302);
+    }
+    if (url.pathname === '/admin2' || url.pathname.startsWith('/admin2/')) {
+      // 新版管理台（试跑用，别给日常入口）：源码在 mytv2026/ysc-admin
+      return adminWorker.fetch(new Request(request.url.replace('/admin2', '/admin'), request), env, ctx);
     }
     if (url.pathname === '/health') {
       const c = await loadConfig();
