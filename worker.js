@@ -48,25 +48,43 @@ function devName(ua, req) {
   return '';
 }
 
-async function trackCard(env, request, url) {
+async function cardGate(env, request, url) {
+  // 卡密模式：没卡 / 卡不对 / 卡失效 → 拦住
+  let mode = 'card';
+  try { const r = await env.DB.prepare("SELECT v FROM meta WHERE k = 'mode'").first(); if (r && r.v) mode = r.v; } catch (e) {}
+  if (mode !== 'card') return null;
+
+  const code = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
+  const deny = (txt, err) => new Response(err ? JSON.stringify({ status: 'error', error: err, msg: txt }) : txt, {
+    status: err ? 403 : 503,
+    headers: { 'content-type': err ? 'application/json; charset=utf-8' : 'text/plain; charset=utf-8', 'cache-control': 'no-store' }
+  });
+  if (!code) return deny('你好哥，惊不惊喜？意不意外？');
+  let row = null;
+  try { row = await env.DB.prepare('SELECT data FROM cards WHERE code = ?').bind(code).first(); } catch (e) {}
+  if (!row) return deny('卡号不存在，或已经失效', 'token_rejected');
+  let card;
+  try { card = JSON.parse(row.data); } catch (e) { return deny('卡号数据坏了', 'token_rejected'); }
+  if (card.on === false) return deny('这张卡已经作废', 'token_rejected');
+  if (card.ban) return deny('这张卡被拉黑了', 'token_rejected');
+  if (card.exp && card.exp < Date.now()) return deny('这张卡到期了，续一张吧', 'token_expired');
+
   try {
-    const code = String(url.searchParams.get('t') || url.searchParams.get('code') || '').toUpperCase();
-    if (!/^HY-[A-Z0-9-]{8,}$/.test(code)) return;
-    const row = await env.DB.prepare('SELECT data FROM cards WHERE code = ?').bind(code).first();
-    if (!row) return;
-    const card = JSON.parse(row.data);
     const ua = request.headers.get('user-agent') || '';
     const ip = request.headers.get('cf-connecting-ip') || '';
-    const dev = devName(ua, request) || card.dev || '';
+    const dev = devName(ua, request);
+    card.uses = (card.uses || 0) + 1;
     card.lastAt = Date.now();
     card.lastIp = ip;
     card.lastUa = ua.slice(0, 200);
     if (dev) card.dev = dev;
-    const seg = (ip.split('.')[1] || '') ? ip.split('.').slice(0, 2).join('.') : ip.slice(0, 10);
+    if (ip) card.bindIp = card.bindIp || ip;
+    const seg = ip.includes('.') ? ip.split('.').slice(0, 2).join('.') : ip.slice(0, 10);
     card.seen = card.seen || [];
     if (seg && !card.seen.some((x) => x.k === seg)) { card.seen.push({ k: seg, t: Date.now() }); card.seen = card.seen.slice(-6); }
     await env.DB.prepare('UPDATE cards SET data = ? WHERE code = ?').bind(JSON.stringify(card), code).run();
   } catch (e) {}
+  return null;
 }
 
 async function loadConfig() {
@@ -747,7 +765,8 @@ export default {
       return new Response(logoBytes(), { headers: { 'content-type': 'image/png', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*' } });
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method Not Allowed', { status: 405 });
-    if (ctx && ctx.waitUntil) ctx.waitUntil(trackCard(env, request, url));
+    const gate = await cardGate(env, request, url);
+    if (gate) return gate;
     const c = await loadConfig();
     const body = stampLogo(c.text);
     let updated = FALLBACK_UPDATED;

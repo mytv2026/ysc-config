@@ -214,6 +214,13 @@ export default {
         }
         if (p === '/ai/apply') return Response.json({ ok: false, err: '没有待执行的方案' });
 
+        if (p === '/reqlog') {
+          let arr = [];
+          try { arr = JSON.parse(await env.CFGLOG.get('reqlog') || '[]'); } catch (e) { arr = []; }
+          const stat = {};
+          arr.forEach((x) => { const h = x.h || '?'; stat[h] = stat[h] || { h, n: 0, last: 0, lastPath: '' }; stat[h].n++; if ((x.t || 0) > stat[h].last) { stat[h].last = x.t; stat[h].lastPath = (x.p || '') + (x.q ? '?' + x.q : ''); } });
+          return Response.json({ ok: true, hosts: Object.values(stat).sort((a, b) => b.last - a.last), total: arr.length });
+        }
         if (p === '/export') {
           return new Response(JSON.stringify(await cfg()), { headers: { 'content-type': 'application/json; charset=utf-8', 'content-disposition': 'attachment; filename=doubao.json' } });
         }
