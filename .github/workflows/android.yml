@@ -16,13 +16,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - name: Use preinstalled Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls $ANDROID_HOME/platforms | tail -5
+          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
       - name: Build apks
         working-directory: android
-        run: gradle assemblePhoneDebug assembleTvDebug --no-daemon
+        run: gradle assemblePhoneDebug assembleTvDebug --no-daemon --stacktrace
       - name: Collect
         run: |
           mkdir -p out
@@ -33,7 +37,7 @@ jobs:
         with:
           tag_name: app-v1
           name: 多仓台 APK（手机版 + TV 遥控版）
-          body: 手机版打开即进 cfg.m2027.icu/admin；TV 版支持方向键移动光标、确认键点击。
+          body: 手机版打开即进 cfg.m2027.icu/admin；TV 版方向键移动光标、确认键点击。
           files: |
             out/duocang-phone.apk
             out/duocang-tv.apk
