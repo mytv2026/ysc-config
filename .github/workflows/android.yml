@@ -35,7 +35,7 @@ jobs:
           ls -lh out
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: app-v1
+          tag_name: app-v2
           name: 多仓台 APK（手机版 + TV 遥控版）
           body: 手机版打开即进 cfg.m2027.icu/admin；TV 版方向键移动光标、确认键点击。
           files: |
