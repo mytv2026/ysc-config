@@ -1645,19 +1645,36 @@ def _unknown_line_alive(line_name, sample_url):
     return ok
 
 _GL_FAIL_UNTIL = 0.0   # 握手失败后的冷却截止时间（秒）：坏源不再每次点击都重试拖慢界面
+_GL_LOCK = threading.RLock()   # 后台预热线程与前台点击共用同一个客户端，必须串行
+_GL_COOLDOWN = 8.0     # 一次失败只冷却 8 秒，不再把整个源锁死 2 分钟
+
+def _gl_reset():
+    """丢掉当前会话，下一次调用重新握手（服务器踢会话/版本闸门抖动时用）"""
+    global _GL_CLIENT, _GL_FAIL_UNTIL
+    with _GL_LOCK:
+        _GL_CLIENT = None
+        _GL_FAIL_UNTIL = 0.0
 
 def _gl_get(client):
-    """获取(或重建)客户端单例；整体连不上时 2 分钟内不再重试"""
+    """获取(或重建)客户端单例；加锁 + 只做短冷却，避免预热线程握手到一半被前台调用打断"""
     global _GL_CLIENT, _GL_FAIL_UNTIL
-    if time.time() < _GL_FAIL_UNTIL:
-        return None
-    if _GL_CLIENT is None:
-        _GL_CLIENT = GuluClient()
-    if not _GL_CLIENT.ensure():
+    with _GL_LOCK:
+        if _GL_CLIENT is not None and _GL_CLIENT.key is not None and _GL_CLIENT._booted:
+            return _GL_CLIENT
+        if time.time() < _GL_FAIL_UNTIL:
+            return None
+        if _GL_CLIENT is None:
+            _GL_CLIENT = GuluClient()
+        try:
+            ok = _GL_CLIENT.ensure()
+        except Exception:
+            ok = False
+        if ok:
+            _GL_FAIL_UNTIL = 0.0
+            return _GL_CLIENT
         _GL_CLIENT = None
-        _GL_FAIL_UNTIL = time.time() + 120
+        _GL_FAIL_UNTIL = time.time() + _GL_COOLDOWN
         return None
-    return _GL_CLIENT
 
 _GL_CLIENT = None
 
@@ -6719,8 +6736,8 @@ class Spider(_Base):
                     continue
                 seen.add(tid)
                 cats.append({'type_id': tid, 'type_name': name})
-        # 咕噜分类：零网络。上次确认连不上就不挂，连上后自动恢复
-        gl_on = self._gl_on and self._disk.get('gl_ok') is not False
+        # 咕噜分类：零网络。只要源没被 extend 关掉就挂上；连不上时点进去会自动重建会话重试
+        gl_on = self._gl_on
         if gl_on:
             for c in GL_CATS:
                 cats.append({'type_id': 'gl:' + c['type_id'],
@@ -6822,11 +6839,11 @@ class Spider(_Base):
         """首页推荐：命中磁盘缓存立刻返回；没缓存时最多等 1.5 秒预热，
         等不到就先给空列表，界面不再被 4 次握手拖住。"""
         cached = self._cache_get(self._cache, 'home', 1800)
-        if cached:
+        if cached and len(cached) > 0:
             return {'list': self._vod_only(self._ext_home(cached))}
 
         disk_home = self._disk.get('home')
-        if disk_home and time.time() - (self._disk.get('home_ts') or 0) < 1800:
+        if disk_home and len(disk_home) > 0 and time.time() - (self._disk.get('home_ts') or 0) < 1800:
             self._cache_put(self._cache, 'home', disk_home)
             return {'list': self._vod_only(self._ext_home(disk_home))}
 
@@ -7752,22 +7769,39 @@ class Spider(_Base):
         if hit is not None:
             return hit
         c = self._gl()
-        if not c:
-            return {'list': [], 'page': pg, 'pagecount': pg, 'limit': 5, 'total': 0}
         body = _m66_body(feed_id, pg)
         items, pcount, total = [], 0, 0
-        for attempt in range(2):
-            r = c.api(3, 66, body)
-            p = (r or {}).get('payload') or b''
-            if p and len(p) > 100:
-                items = [self._gl_item(d) for d in _vod_list_from_payload(p)]
-                for f, w, v in pb_decode(p):
-                    if f == 65 and w == 2:
-                        m = {sf: sv for sf, sw, sv in pb_decode(v) if sw == 0}
-                        pcount, total = int(m.get(3) or 0), int(m.get(4) or 0)
+        for round_ in range(2):
+            if not c:
+                # 第一轮没拿到客户端：可能预热线程刚失败进入短冷却，丢掉会话再来一次
+                if round_ == 0:
+                    _gl_reset()
+                    time.sleep(0.6)
+                    c = self._gl()
+                    continue
+                return {'list': [], 'page': pg, 'pagecount': pg, 'limit': 5, 'total': 0}
+            for attempt in range(2):
+                try:
+                    r = c.api(3, 66, body)
+                except Exception:
+                    r = None
+                p = (r or {}).get('payload') or b''
+                if p and len(p) > 100:
+                    items = [self._gl_item(d) for d in _vod_list_from_payload(p)]
+                    for f, w, v in pb_decode(p):
+                        if f == 65 and w == 2:
+                            m = {sf: sv for sf, sw, sv in pb_decode(v) if sw == 0}
+                            pcount, total = int(m.get(3) or 0), int(m.get(4) or 0)
+                    break
+                if attempt == 0:
+                    time.sleep(0.8)
+            if items:
                 break
-            if attempt == 0:
-                time.sleep(1.2)
+            if round_ == 0:
+                # 空表：换新会话再试一次（服务器踢掉旧 session 时 payload 会变空）
+                _gl_reset()
+                time.sleep(0.6)
+                c = self._gl()
         pagecount = pcount if pcount > 0 else (pg + 1 if len(items) >= 2 else pg)
         out = {'list': items, 'page': pg, 'pagecount': pagecount,
                'limit': max(len(items), 1), 'total': total or len(items)}
@@ -7781,7 +7815,7 @@ class Spider(_Base):
 
     def _gl_home_merge(self, items):
         """首页推荐并入咕噜榜单（今日热门 + 豆瓣Top250），只读缓存，没缓存就后台取"""
-        if not self._gl_on or self._disk.get('gl_ok') is False or not items:
+        if not self._gl_on or not items:
             return items
         hit = self._cache_get(self._cache, 'gl_home', 900)
         if hit is None:
