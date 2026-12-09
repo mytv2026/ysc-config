@@ -135,6 +135,12 @@ export default {
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method Not Allowed', { status: 405 });
     const c = await loadConfig();
     const body = stampLogo(c.text);
+    let updated = FALLBACK_UPDATED;
+    try {
+      const j = JSON.parse(body);
+      const m = String(j.updateTime || '').match(/\d{4}-\d{2}-\d{2} \d{2}:\d{2}/);
+      if (m) updated = m[0] + ' (北京时间)';
+    } catch (e) {}
     if (ctx && ctx.waitUntil) ctx.waitUntil(selfHeal(c.text, env));
     return new Response(body, {
       headers: {
@@ -142,7 +148,7 @@ export default {
         'cache-control': 'no-store, max-age=0',
         'access-control-allow-origin': '*',
         'x-config-source': c.source,
-        'x-config-updated': FALLBACK_UPDATED
+        'x-config-updated': updated
       }
     });
   }

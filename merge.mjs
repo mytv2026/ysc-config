@@ -79,6 +79,11 @@ if (changed || appended) {
   const stamp = `${g('year')}-${g('month')}-${g('day')} ${g('hour')}:${g('minute')}`;
   cfg.updateTime = stamp + ' (北京时间)';
   cfg.version = 'auto' + stamp.replace(/[-: ]/g, '').slice(0, 12);
+  // 站点目录里那个带日期的站名，跟着上游变化一起走，别停在旧日子
+  const day = stamp.slice(0, 10).replace(/-/g, '');
+  for (const s of cfg.sites) {
+    if (/更新日期/.test(String(s.name || ''))) s.name = '🧩🐮【更新日期:' + day + '】🐮';
+  }
   writeFileSync('doubao.json', JSON.stringify(cfg));
   console.log(`缝合完成：更新字段 ${changed} 处，新增站点 ${appended} 个，现共 ${cfg.sites.length} 站`);
 } else {
