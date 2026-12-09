@@ -44,7 +44,7 @@ function loginPage(msg) {
 }
 
 function nav(active) {
-  const items = [['home', '总览'], ['cards', '卡密'], ['sites', '站点'], ['bans', '黑名单']];
+  const items = [['home', '总览'], ['cards', '卡密'], ['issue', '发卡'], ['sites', '站点'], ['bans', '黑名单']];
   return '<div class="tabs">' + items.map(([k, t]) => `<a href="/admin?p=${k}" class="${k === active ? 'on' : ''}">${t}</a>`).join('') + '</div>';
 }
 
@@ -81,6 +81,33 @@ async function pageHome(env) {
 <div class="card"><h1>最近使用</h1><table><tr><th>卡密</th><th>备注</th><th>次数</th><th>最近</th><th>IP</th></tr>
 ${cards.slice(0, 8).map((c) => `<tr><td>${c.code}</td><td>${c.note || ''}</td><td>${c.uses || 0}</td><td>${fmt(c.lastAt)}</td><td>${c.lastIp || ''}</td></tr>`).join('')}
 </table></div>`;
+}
+
+async function pageIssue(env) {
+  return nav('issue') + `<div class="card"><h1>发卡</h1>
+<p class="hint">卡号形如 HY-XXXX-XXXX-XXXX</p>
+<div class="row"><div style="flex:1"><div class="hint" style="margin:0 0 6px">数量（1-200）</div><input id="cnt" type="number" value="1" min="1" max="200"></div>
+<div style="flex:1"><div class="hint" style="margin:0 0 6px">有效天数（0=永久）</div><input id="days" type="number" value="0" min="0"></div></div>
+<div class="row"><div style="flex:1"><div class="hint" style="margin:0 0 6px">备注</div><input id="note" placeholder="如 手机、电视（客厅）"></div>
+<button onclick="gen()" style="align-self:flex-end">生成卡密</button></div>
+<div id="out"></div></div>
+<script>
+async function api(act, body){const r=await fetch('/admin/api?act='+act,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body||{})});return r.json();}
+function row(c){return '<div class="row" id="r-'+c+'" style="align-items:center"><div class="code" style="flex:1">'+c+'</div>'+
+'<button class="ghost" onclick="cp(\''+c+'\')">复制</button>'+
+'<button class="danger" onclick="rm(\''+c+'\')">删除</button></div>'}
+async function gen(){const n=Math.min(200,Math.max(1,+document.getElementById('cnt').value||1)),d=+document.getElementById('days').value||0,
+t=document.getElementById('note').value;const r=await api('card_new',{count:n,days:d,note:t});
+if(!r.ok){alert(r.error||'失败');return}
+const box=document.getElementById('out');
+box.innerHTML='<p class="hint">刚生成的卡（点一下复制单张，或复制全部）</p><div id="list">'+r.codes.map(row).join('')+'</div>'+
+'<div class="row"><button class="ghost" onclick="cpAll()">复制全部</button></div>';}
+function cp(c){navigator.clipboard&&navigator.clipboard.writeText(c);alert('已复制：'+c)}
+function cpAll(){const a=[...document.querySelectorAll('#list .code')].map(x=>x.textContent).join('\\n');
+navigator.clipboard&&navigator.clipboard.writeText(a);alert('已复制 '+a.split('\\n').length+' 张')}
+async function rm(c){if(!confirm('删除 '+c+' ？删了就作废'))return;const r=await api('card_del',{code:c});
+if(r.ok){const e=document.getElementById('r-'+c);if(e)e.remove()}else alert(r.error||'失败')}
+</script>`;
 }
 
 async function pageCards(env) {
@@ -162,12 +189,18 @@ export default {
           if (act === 'card_new') {
             const A = 'ABCDEFGHJKLMNPQRSTUVWXY23456789';
             const g = (n) => Array.from({ length: n }, () => A[Math.floor(Math.random() * A.length)]).join('');
-            const code = `HY-${g(4)}-${g(4)}-${g(4)}`;
             const days = Math.max(0, parseInt(body.days || 0, 10) || 0);
-            const ts = Date.now();
-            const card = { code, days, note: String(body.note || '').slice(0, 40), on: true, created: ts, exp: days ? ts + days * 86400000 : 0, uses: 0, lastAt: 0, lastIp: '', lastUa: '', bindIp: '', seen: [], lockWhy: '' };
-            await env.DB.prepare('INSERT INTO cards(code,data,created) VALUES(?,?,?)').bind(code, JSON.stringify(card), ts).run();
-            return Response.json({ ok: true, code });
+            const note = String(body.note || '').slice(0, 40);
+            const cnt = Math.min(200, Math.max(1, parseInt(body.count || 1, 10) || 1));
+            const codes = [];
+            for (let i = 0; i < cnt; i++) {
+              const code = `HY-${g(4)}-${g(4)}-${g(4)}`;
+              const ts = Date.now() + i;
+              const card = { code, days, note, on: true, created: ts, exp: days ? ts + days * 86400000 : 0, uses: 0, lastAt: 0, lastIp: '', lastUa: '', bindIp: '', seen: [], lockWhy: '' };
+              await env.DB.prepare('INSERT INTO cards(code,data,created) VALUES(?,?,?)').bind(code, JSON.stringify(card), ts).run();
+              codes.push(code);
+            }
+            return Response.json({ ok: true, code: codes[0], codes });
           }
           const cards = await listCards(env);
           const find = (code) => cards.find((c) => c.code === String(code || '').toUpperCase());
@@ -184,6 +217,7 @@ export default {
       const p = url.searchParams.get('p') || 'home';
       let body;
       if (p === 'cards') body = await pageCards(env);
+      else if (p === 'issue') body = await pageIssue(env);
       else if (p === 'sites') body = await pageSites(env);
       else if (p === 'bans') body = await pageBans(env);
       else body = await pageHome(env);
