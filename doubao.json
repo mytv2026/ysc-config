@@ -183,7 +183,7 @@
  "name": "豆包配置",
  "logo": "https://cfg.m2027.icu/logo.png?v=f2edf6ec",
  "version": "auto202612081406",
- "updateTime": "2026-12-09 10:20 (北京时间)",
+ "updateTime": "2026-12-09 10:50 (北京时间)",
  "lives": [
   {
    "name": "直播｜全频道（央视卫视+轮播）",
@@ -493,26 +493,6 @@
    "jar": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_a7b.jpg;md5;988a1eebf3179083265c3698474ceb32"
   },
   {
-   "key": "ge_MGtv",
-   "name": "📺免扫4K-1",
-   "type": 3,
-   "api": "http://139.155.143.79:33332/zy/芒果TV.py",
-   "searchable": 1,
-   "quickSearch": 0,
-   "filterable": 1,
-   "playUrl": "json:http://38.95.74.59:468/box/parse.php/2184a588ab443cb7545ee7a5/eyJ2IjoxLCJpZCI6ImNhcmRfMWFjZDg1ZTcwMjA4NjZjYSIsImlhdCI6MTc4NTU1NDM0OCwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiIzX3pHcWtzR3E5WDFlOUV2OVp4eWRvdkgifQ.9uJUEIu-fk7dDJsG1xD4YlSGg6AFCM35FvdMbZgSakY?url="
-  },
-  {
-   "key": "ge_bilibili1",
-   "name": "📺免扫4K-2",
-   "type": 3,
-   "api": "http://139.155.143.79:33332/zy/哔哩视频.py",
-   "searchable": 1,
-   "quickSearch": 0,
-   "filterable": 1,
-   "playUrl": "json:http://38.95.74.59:468/box/parse.php/2184a588ab443cb7545ee7a5/eyJ2IjoxLCJpZCI6ImNhcmRfMWFjZDg1ZTcwMjA4NjZjYSIsImlhdCI6MTc4NTU1NDM0OCwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiIzX3pHcWtzR3E5WDFlOUV2OVp4eWRvdkgifQ.9uJUEIu-fk7dDJsG1xD4YlSGg6AFCM35FvdMbZgSakY?url="
-  },
-  {
    "key": "ge_tengxun",
    "name": "📺免扫4K-3",
    "type": 3,
@@ -561,13 +541,6 @@
    "jar": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_ge.jpg;md5;c46facad4c413b8e959aeedb1413e1ba"
   },
   {
-   "key": "4kav",
-   "name": "👹免扫4K ④",
-   "type": 3,
-   "api": "https://pan.szfx.top/down.php/1fa2308fcccbbd9d125344104d9ca158.py",
-   "jar": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_ge.jpg;md5;c46facad4c413b8e959aeedb1413e1ba"
-  },
-  {
    "key": "bandeng",
    "name": "🪑 免扫4K ⑥",
    "type": 3,
@@ -579,13 +552,6 @@
    "jar": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_a7a.jpg;md5;2060e2de432396fb0244d0f0f4f56702"
   },
   {
-   "key": "SZ",
-   "name": "🍒免扫4K ⑧",
-   "type": 3,
-   "api": "https://mpimg.cn/down.php/e02034214f0705bfe1e5f4d936f0925f.py",
-   "jar": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_ge.jpg;md5;c46facad4c413b8e959aeedb1413e1ba"
-  },
-  {
    "key": "极影",
    "name": "👾免扫4K ⑨",
    "type": 3,
@@ -595,79 +561,6 @@
    "filterable": 1,
    "ext": "https://hhzyapi.com/api.php/provide/vod/",
    "jar": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_ge.jpg;md5;c46facad4c413b8e959aeedb1413e1ba"
-  },
-  {
-   "key": "py_4355dc8b7f",
-   "name": "🥇多多免扫4K🥇",
-   "type": 3,
-   "api": "http://47.94.247.112:2468/box/tenants/a7/py/py-7e1fc2f24ee0a664.py?v=7e1fc2f2",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "changeable": 1,
-   "jar": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_ge.jpg;md5;c46facad4c413b8e959aeedb1413e1ba"
-  },
-  {
-   "key": "py_ea94993af8",
-   "name": "🥇花卷免扫4K🥇",
-   "type": 3,
-   "api": "http://47.94.247.112:2468/box/tenants/a7/py/py-eb046cc4bb9d3538.py?v=eb046cc4",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "changeable": 1,
-   "jar": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_ge.jpg;md5;c46facad4c413b8e959aeedb1413e1ba"
-  },
-  {
-   "key": "py_0eaa5187b6",
-   "name": "🥇快映免扫4K🥇",
-   "type": 3,
-   "api": "http://47.94.247.112:2468/box/tenants/a7/py/py-8bb6498cbf8fff73.py?v=8bb6498c",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "changeable": 1,
-   "jar": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_ge.jpg;md5;c46facad4c413b8e959aeedb1413e1ba"
-  },
-  {
-   "key": "py_946d302f8b",
-   "name": "🥇木偶免扫4K🥇",
-   "type": 3,
-   "api": "http://47.94.247.112:2468/box/tenants/a7/py/py-ff679e983458f810.py?v=ff679e98",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "changeable": 1,
-   "jar": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_ge.jpg;md5;c46facad4c413b8e959aeedb1413e1ba"
-  },
-  {
-   "key": "py_3efab88130",
-   "name": "🥇欧歌免扫4K🥇",
-   "type": 3,
-   "api": "http://47.94.247.112:2468/box/tenants/a7/py/py-4f4db101ae7dfd39.py?v=4f4db101",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "changeable": 1,
-   "jar": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_ge.jpg;md5;c46facad4c413b8e959aeedb1413e1ba"
-  },
-  {
-   "key": "py_b847ae48dc",
-   "name": "🥇玩偶免扫4K🥇",
-   "type": 3,
-   "api": "http://47.94.247.112:2468/box/tenants/a7/py/py-ed68ac6829ec7a98.py?v=ed68ac68",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "changeable": 1,
-   "jar": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_ge.jpg;md5;c46facad4c413b8e959aeedb1413e1ba"
-  },
-  {
-   "key": "瓜子影视",
-   "name": "🥇瓜子｜影视",
-   "type": 3,
-   "api": "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/py/GZYS.py",
-   "changeable": 1
   },
   {
    "key": "独播影视",
@@ -716,15 +609,6 @@
    "api": "csp_XBPQ",
    "ext": "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/json/韩剧看看.json",
    "jar": "https://ncstatic-file.clewm.net/rsrc/2026/1122/22/2062a4fae276455781c8fecdc35bb5c1.png;md5;1c9f4de0a26ff7ebe4cfc4b2217a7c01"
-  },
-  {
-   "key": "袋鼠影视初忆",
-   "name": "袋鼠影视｜初忆",
-   "type": 3,
-   "api": "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/py/dsystv.py",
-   "ext": {
-    "host": "https://dsystv.com"
-   }
   },
   {
    "key": "ge_biliys",
@@ -979,14 +863,6 @@
    "name": "[影]糖豆",
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_304.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_303",
-   "name": "[影]移动4K",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_303.py",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -1367,74 +1243,10 @@
    "jar": "https://ncstatic-file.clewm.net/rsrc/2026/1122/22/d095937888fa4f15887302c42bb4d0c4.png;md5;e46c1929e35b2d71a2156fdc5f720ec9"
   },
   {
-   "key": "py_012",
-   "name": "[影]1234影视",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_012.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_013",
-   "name": "[影]37电影网",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_013.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "py_014",
    "name": "[影]4K影视",
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_014.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_016",
-   "name": "[影]55影院",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_016.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_017",
-   "name": "[影]6080影视",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_017.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_018",
-   "name": "[影]6080新视觉",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_018.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_019",
-   "name": "[影]66大片网",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_019.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_020",
-   "name": "[影]808影院",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_020.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_021",
-   "name": "[影]CNFLIX",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_021.py",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -1455,90 +1267,10 @@
    "quickSearch": 1
   },
   {
-   "key": "py_024",
-   "name": "[影]LIBVIO",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_024.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_026",
-   "name": "[影]ZIP0影视",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_026.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_029",
-   "name": "[影]pomo",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_029.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_030",
-   "name": "[影]vidhub",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_030.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "py_031",
    "name": "[影]一席",
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_031.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_032",
-   "name": "[影]一起刷",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_032.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_033",
-   "name": "[影]一起影视",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_033.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_034",
-   "name": "[影]云朵视频",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_034.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_036",
-   "name": "[影]优酷",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_036.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_037",
-   "name": "[影]低端影视",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_037.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_040",
-   "name": "[影]兔岛影院",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_040.py",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -1551,26 +1283,10 @@
    "quickSearch": 1
   },
   {
-   "key": "py_043",
-   "name": "[影]共青春",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_043.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "py_044",
    "name": "[影]农民影视",
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_044.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_045",
-   "name": "[影]初见影视",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_045.py",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -1583,90 +1299,10 @@
    "quickSearch": 1
   },
   {
-   "key": "py_048",
-   "name": "[影]努努影院",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_048.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_049",
-   "name": "[影]华数TV",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_049.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_054",
-   "name": "[影]周六影库",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_054.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_055",
-   "name": "[影]咕噜",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_055.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_057",
-   "name": "[影]咸鱼影视",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_057.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "py_058",
    "name": "[影]嗷呜",
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_058.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_059",
-   "name": "[影]嘀嗒影视",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_059.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_061",
-   "name": "[影]多多影视",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_061.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_062",
-   "name": "[影]多瑙影院",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_062.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_067",
-   "name": "[影]奇点影视",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_067.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_068",
-   "name": "[影]威视TV",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_068.py",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -1683,14 +1319,6 @@
    "name": "[影]小鸡暴走",
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_071.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_072",
-   "name": "[影]山水影视",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_072.py",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -1891,14 +1519,6 @@
    "name": "[瑟]星梦Asmr",
    "type": 3,
    "api": "https://cfg.m2027.icu/py/py_163.py",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "py_025",
-   "name": "[影]VS影院",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/py_025.py",
    "searchable": 1,
    "quickSearch": 1
   },
