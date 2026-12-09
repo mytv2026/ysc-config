@@ -183,7 +183,7 @@
  "name": "豆包配置",
  "logo": "https://cfg.m2027.icu/logo.png?v=f2edf6ec",
  "version": "auto202612081406",
- "updateTime": "2026-12-09 12:10 (北京时间)",
+ "updateTime": "2026-12-09 12:40 (北京时间)",
  "lives": [
   {
    "name": "直播｜全频道（央视卫视+轮播）",
@@ -386,7 +386,7 @@
    "key": "multi_agg",
    "name": "🎒综合聚合",
    "type": 3,
-   "api": "https://cfg.m2027.icu/py/fy_agg5.py",
+   "api": "https://cfg.m2027.icu/py/fy_agg6.py",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
