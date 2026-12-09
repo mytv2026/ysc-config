@@ -1,151 +1,11 @@
-// 多仓管理台（重写版）
+// 多仓管理台 · 新版后台（整页沿用老后台界面）
 // 源码仓库：mytv2026/ysc-admin
-// 数据：D1(cards/bans/logs/meta)、KV(CFGLOG)
-// 部署脚本名：ysc-admin-new（先试跑，稳定后接管 cfg2.img27.icu/admin）
+// 数据：D1(cards/bans/logs/rl/ai/meta/adm)、KV(CFGLOG)
+
+import OLDU from './oldui.js';
 
 const REMOTE = 'https://raw.githubusercontent.com/mytv2026/ysc-config/main/doubao.json';
 const YEAR = 31536000;
-
-function html(body, title) {
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
-<style>
-:root{--bg:#02171c;--card:#06252c;--line:#0d4149;--text:#e3fbff;--dim:#8fc8d2;--cyan:#00e5f0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.wrap{max-width:1100px;margin:0 auto;padding:16px}
-.brand{display:flex;align-items:center;gap:10px;margin:2px 0 14px}
-.brand img{width:34px;height:34px;border-radius:9px;object-fit:cover}
-.brand span{font-size:16px;font-weight:600;letter-spacing:.5px}
-h1{font-size:18px;margin:0 0 12px}
-.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:10px}
-.tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--dim);text-decoration:none;white-space:nowrap}
-.tabs a.on{background:var(--cyan);color:#002027;border-color:var(--cyan);font-weight:600}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-.kv{display:flex;gap:18px;flex-wrap:wrap}.kv div{min-width:120px}.kv b{display:block;font-size:20px;color:var(--cyan)}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #0a3038}
-th{color:var(--dim);font-weight:500}
-input,select,button{font:inherit}
-input{padding:9px 10px;border-radius:9px;border:1px solid #11464f;background:#041e24;color:var(--text)}
-button{padding:9px 14px;border-radius:9px;border:0;background:var(--cyan);color:#002027;font-weight:600;cursor:pointer}
-button.ghost{background:#062f37;color:#9fe9f2;border:1px solid #11464f}
-button.danger{background:#3a1216;color:#ff9a9a;border:1px solid #5a1c22}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
-.hint{color:var(--dim);font-size:12px}
-.code{word-break:break-all;font-size:12px;color:#9fe9f2}
-</style></head><body><div class="wrap"><div class="brand"><img src="/logo.png" alt="logo"><span>多仓管理台</span></div>${body}</div></body></html>`;
-}
-
-function loginPage(msg) {
-  return html(`<div class="card" style="max-width:340px;margin:18vh auto">
-<div class="brand" style="justify-content:center"><img src="/logo.png" alt="logo"><span>多仓管理台</span></div>
-<p class="hint">后台密钥（可带当天月日四位），登录一次一年免输</p>
-<form method="post" action="/admin/login"><div class="row"><input name="key" type="password" placeholder="后台密钥" autofocus style="flex:1"></div>
-<div class="row"><button type="submit" style="width:100%">进入后台</button></div>
-<p class="hint" style="color:#ff9a9a">${msg || ''}</p></form></div>`, '多仓管理台 · 登录');
-}
-
-function nav(active) {
-  const items = [['home', '总览'], ['cards', '卡密'], ['issue', '发卡'], ['sites', '站点'], ['bans', '黑名单']];
-  return '<div class="tabs">' + items.map(([k, t]) => `<a href="/admin?p=${k}" class="${k === active ? 'on' : ''}">${t}</a>`).join('') + '</div>';
-}
-
-async function listCards(env) {
-  const r = await env.DB.prepare('SELECT code,data,created FROM cards').all();
-  return (r.results || []).map((x) => {
-    try { return JSON.parse(x.data); } catch (e) { return { code: x.code, note: '', on: true, created: x.created, days: 0, exp: 0, uses: 0 }; }
-  }).sort((a, b) => (b.created || 0) - (a.created || 0));
-}
-
-async function saveCard(env, card) {
-  await env.DB.prepare('UPDATE cards SET data = ? WHERE code = ?').bind(JSON.stringify(card), card.code).run();
-}
-
-function fmt(ts) {
-  if (!ts) return '—';
-  const d = new Date(ts + 8 * 3600 * 1000);
-  return d.toISOString().slice(0, 16).replace('T', ' ');
-}
-
-async function pageHome(env) {
-  const cards = await listCards(env);
-  let sites = 0;
-  try { const t = await (await fetch(REMOTE)).text(); sites = (JSON.parse(t).sites || []).length; } catch (e) {}
-  let bans = 0;
-  try { bans = (await env.DB.prepare('SELECT COUNT(*) c FROM bans').all()).results[0].c; } catch (e) {}
-  const on = cards.filter((c) => c.on).length;
-  return nav('home') + `<div class="card"><div class="kv">
-<div><span class="hint">站点</span><b>${sites}</b></div>
-<div><span class="hint">卡密</span><b>${cards.length}</b></div>
-<div><span class="hint">启用中</span><b>${on}</b></div>
-<div><span class="hint">黑名单</span><b>${bans}</b></div>
-</div></div>
-<div class="card"><h1>最近使用</h1><table><tr><th>卡密</th><th>备注</th><th>次数</th><th>最近</th><th>IP</th></tr>
-${cards.slice(0, 8).map((c) => `<tr><td>${c.code}</td><td>${c.note || ''}</td><td>${c.uses || 0}</td><td>${fmt(c.lastAt)}</td><td>${c.lastIp || ''}</td></tr>`).join('')}
-</table></div>`;
-}
-
-async function pageIssue(env) {
-  return nav('issue') + `<div class="card"><h1>发卡</h1>
-<p class="hint">卡号形如 HY-XXXX-XXXX-XXXX</p>
-<div class="row"><div style="flex:1"><div class="hint" style="margin:0 0 6px">数量（1-200）</div><input id="cnt" type="number" value="1" min="1" max="200"></div>
-<div style="flex:1"><div class="hint" style="margin:0 0 6px">有效天数（0=永久）</div><input id="days" type="number" value="0" min="0"></div></div>
-<div class="row"><div style="flex:1"><div class="hint" style="margin:0 0 6px">备注</div><input id="note" placeholder="如 手机、电视（客厅）"></div>
-<button onclick="gen()" style="align-self:flex-end">生成卡密</button></div>
-<div id="out"></div></div>
-<script>
-async function api(act, body){const r=await fetch('/admin/api?act='+act,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body||{})});return r.json();}
-function row(c){return '<div class="row" id="r-'+c+'" style="align-items:center"><div class="code" style="flex:1">'+c+'</div>'+
-'<button class="ghost" onclick="cp(\''+c+'\')">复制</button>'+
-'<button class="danger" onclick="rm(\''+c+'\')">删除</button></div>'}
-async function gen(){const n=Math.min(200,Math.max(1,+document.getElementById('cnt').value||1)),d=+document.getElementById('days').value||0,
-t=document.getElementById('note').value;const r=await api('card_new',{count:n,days:d,note:t});
-if(!r.ok){alert(r.error||'失败');return}
-const box=document.getElementById('out');
-box.innerHTML='<p class="hint">刚生成的卡（点一下复制单张，或复制全部）</p><div id="list">'+r.codes.map(row).join('')+'</div>'+
-'<div class="row"><button class="ghost" onclick="cpAll()">复制全部</button></div>';}
-function cp(c){navigator.clipboard&&navigator.clipboard.writeText(c);alert('已复制：'+c)}
-function cpAll(){const a=[...document.querySelectorAll('#list .code')].map(x=>x.textContent).join('\\n');
-navigator.clipboard&&navigator.clipboard.writeText(a);alert('已复制 '+a.split('\\n').length+' 张')}
-async function rm(c){if(!confirm('删除 '+c+' ？删了就作废'))return;const r=await api('card_del',{code:c});
-if(r.ok){const e=document.getElementById('r-'+c);if(e)e.remove()}else alert(r.error||'失败')}
-</script>`;
-}
-
-async function pageCards(env) {
-  const cards = await listCards(env);
-  return nav('cards') + `<div class="card"><h1>卡密</h1>
-<div class="row"><input id="note" placeholder="备注，如 电视（客厅）"><input id="days" type="number" placeholder="天数，0=永久" style="width:130px"><button onclick="add()">新建</button></div>
-<table><tr><th>卡密</th><th>备注</th><th>剩余</th><th>状态</th><th>次数</th><th>最近</th><th></th></tr>
-${cards.map((c) => `<tr><td class="code">${c.code}</td><td>${c.note || ''}</td><td>${c.days ? '有期限' : '永久'}</td>
-<td>${c.on ? '启用' : '停用'}</td><td>${c.uses || 0}</td><td>${fmt(c.lastAt)}</td>
-<td><button class="ghost" onclick="tog('${c.code}')">${c.on ? '停用' : '启用'}</button>
-<button class="danger" onclick="del('${c.code}')">删</button></td></tr>`).join('')}
-</table><p class="hint">带卡地址：https://cfg.m2027.icu?t=卡密</p></div>
-<script>
-async function api(act, body){const r=await fetch('/admin/api?act='+act,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body||{})});return r.json();}
-async function add(){const note=document.getElementById('note').value,days=+document.getElementById('days').value||0;const r=await api('card_new',{note,days});if(r.ok){location.reload()}else alert(r.error||'失败')}
-async function del(code){if(!confirm('删除 '+code+' ？'))return;const r=await api('card_del',{code});if(r.ok)location.reload();else alert(r.error||'失败')}
-async function tog(code){const r=await api('card_toggle',{code});if(r.ok)location.reload();else alert(r.error||'失败')}
-</script>`;
-}
-
-async function pageSites(env) {
-  let data = { sites: [], lives: [] };
-  try { data = JSON.parse(await (await fetch(REMOTE)).text()); } catch (e) {}
-  const groups = [...new Set((data.sites || []).map((s) => s.group || '未分组'))];
-  return nav('sites') + `<div class="card"><h1>站点 ${ (data.sites || []).length } 个</h1>
-<p class="hint">更新时间：${data.updateTime || '—'}　版本：${data.version || '—'}</p>
-<p class="hint">分组：${groups.join(' / ')}</p>
-<table><tr><th>名称</th><th>键</th><th>类型</th></tr>
-${(data.sites || []).slice(0, 200).map((s) => `<tr><td>${s.name}</td><td class="code">${s.key}</td><td>${s.type}</td></tr>`).join('')}
-</table></div>`;
-}
-
-async function pageBans(env) {
-  let rows = [];
-  try { rows = (await env.DB.prepare('SELECT * FROM bans LIMIT 200').all()).results || []; } catch (e) {}
-  return nav('bans') + `<div class="card"><h1>黑名单 ${rows.length}</h1><table><tr><th>IP</th><th>原因</th></tr>
-${rows.map((r) => `<tr><td class="code">${r.ip || r.IP || ''}</td><td>${r.why || r.reason || ''}</td></tr>`).join('')}</table></div>`;
-}
 
 function parseCookie(req) {
   const c = req.headers.get('cookie') || '';
@@ -153,10 +13,56 @@ function parseCookie(req) {
   return m ? decodeURIComponent(m[1]) : '';
 }
 
+function loginPage(msg) {
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多仓管理台 · 登录</title>
+<style>
+:root{--bg:#02171c;--card:#06252c;--line:#0d4149;--text:#e3fbff;--dim:#8fc8d2;--cyan:#00e5f0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#06323a,#02171c 60%);color:var(--text);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.box{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand span{font-size:16px;font-weight:600}
+h1{font-size:17px;margin:0 0 4px;text-align:center}
+.hint{color:var(--dim);font-size:12px;margin:6px 0 12px}
+input{width:100%;background:#03202a;border:1px solid #14545f;color:var(--text);border-radius:9px;padding:11px 12px;font-size:15px;outline:none}
+input:focus{border-color:var(--cyan)}
+button{width:100%;margin-top:12px;background:var(--cyan);color:#002b2f;border:0;border-radius:9px;padding:11px;font-size:15px;font-weight:600}
+</style></head><body><div class="box">
+<div class="brand"><img src="/logo.png" alt="logo"><span>多仓管理台</span></div>
+<h1>后台登录</h1>
+<p class="hint">后台密钥（可带当天月日四位），登录一次一年免输</p>
+<form method="post" action="/admin/login"><input name="key" type="password" placeholder="后台密钥" autofocus>
+<button type="submit">进入后台</button>
+<p class="hint" style="color:#ff9a9a">${msg || ''}</p></form></div></body></html>`;
+}
+
+async function cards(env) {
+  const r = await env.DB.prepare('SELECT code,data,created FROM cards').all();
+  return (r.results || []).map((x) => {
+    try { return JSON.parse(x.data); } catch (e) { return { code: x.code, note: '', on: true, created: x.created, days: 0, exp: 0, uses: 0 }; }
+  }).sort((a, b) => (b.created || 0) - (a.created || 0));
+}
+
+async function save(env, card) {
+  await env.DB.prepare('UPDATE cards SET data = ? WHERE code = ?').bind(JSON.stringify(card), card.code).run();
+}
+
+async function cfg() {
+  try { return JSON.parse(await (await fetch(REMOTE)).text()); } catch (e) { return { sites: [], lives: [] }; }
+}
+
+async function metaGet(env, k, d) {
+  try { const r = await env.DB.prepare('SELECT v FROM meta WHERE k = ?').bind(k).first(); return r ? r.v : d; } catch (e) { return d; }
+}
+async function metaSet(env, k, v) {
+  try { await env.DB.prepare('INSERT INTO meta(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v = excluded.v').bind(k, String(v)).run(); } catch (e) {}
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const secret = env.ADMIN_SECRET || '';
+    const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(5, 10).replace('-', '');
 
     if (url.pathname === '/admin/logout') {
       return new Response('', { status: 302, headers: { location: '/admin/login', 'set-cookie': 'ak=; Path=/; Max-Age=0; HttpOnly; Secure' } });
@@ -166,62 +72,160 @@ export default {
       if (request.method === 'POST') {
         const form = await request.formData();
         const key = String(form.get('key') || '').trim();
-        const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(5, 10).replace('-', '');
         const ok = secret && (key === secret || key === secret + today);
-        if (!ok) return new Response(loginPage('密钥不对，再试一次'), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8' } });
+        if (!ok) return new Response(loginPage('密钥不对，再试一次'), { headers: { 'content-type': 'text/html; charset=utf-8' } });
         return new Response('', { status: 302, headers: { location: '/admin', 'set-cookie': `ak=${encodeURIComponent(secret)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${YEAR}` } });
       }
       return new Response(loginPage(''), { headers: { 'content-type': 'text/html; charset=utf-8' } });
     }
 
     if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {
-      const cookie = parseCookie(request);
-      const k = url.searchParams.get('key') || '';
-      if (cookie !== secret && k !== secret) {
+      const k = url.searchParams.get('key') || request.headers.get('x-admin-key') || parseCookie(request);
+      if (!secret || (k !== secret && k !== secret + today)) {
         return new Response('', { status: 302, headers: { location: '/admin/login' } });
       }
 
-      if (url.pathname === '/admin/api') {
-        const act = url.searchParams.get('act') || '';
-        let body = {};
-        try { body = await request.json(); } catch (e) {}
-        try {
-          if (act === 'card_new') {
-            const A = 'ABCDEFGHJKLMNPQRSTUVWXY23456789';
-            const g = (n) => Array.from({ length: n }, () => A[Math.floor(Math.random() * A.length)]).join('');
-            const days = Math.max(0, parseInt(body.days || 0, 10) || 0);
-            const note = String(body.note || '').slice(0, 40);
-            const cnt = Math.min(200, Math.max(1, parseInt(body.count || 1, 10) || 1));
-            const codes = [];
-            for (let i = 0; i < cnt; i++) {
-              const code = `HY-${g(4)}-${g(4)}-${g(4)}`;
-              const ts = Date.now() + i;
-              const card = { code, days, note, on: true, created: ts, exp: days ? ts + days * 86400000 : 0, uses: 0, lastAt: 0, lastIp: '', lastUa: '', bindIp: '', seen: [], lockWhy: '' };
-              await env.DB.prepare('INSERT INTO cards(code,data,created) VALUES(?,?,?)').bind(code, JSON.stringify(card), ts).run();
-              codes.push(code);
-            }
-            return Response.json({ ok: true, code: codes[0], codes });
-          }
-          const cards = await listCards(env);
-          const find = (code) => cards.find((c) => c.code === String(code || '').toUpperCase());
-          if (act === 'card_del') { await env.DB.prepare('DELETE FROM cards WHERE code = ?').bind(find(body.code).code).run(); return Response.json({ ok: true }); }
-          if (act === 'card_toggle') { const c = find(body.code); c.on = !c.on; await saveCard(env, c); return Response.json({ ok: true }); }
-          if (act === 'card_rename') { const c = find(body.code); c.note = String(body.note || '').slice(0, 40); await saveCard(env, c); return Response.json({ ok: true }); }
-          if (act === 'card_list') return Response.json({ ok: true, cards });
-          return Response.json({ ok: false, error: 'unknown action' });
-        } catch (e) {
-          return Response.json({ ok: false, error: String(e) });
+      const p = url.pathname.replace('/admin', '') || '/';
+      const q = url.searchParams;
+      try {
+        if (p === '/card/list') {
+          const mode = await metaGet(env, 'mode', 'card');
+          return Response.json({ mode, cards: await cards(env) });
         }
-      }
+        if (p === '/card/new') {
+          const A = 'ABCDEFGHJKLMNPQRSTUVWXY23456789';
+          const g = (n) => Array.from({ length: n }, () => A[Math.floor(Math.random() * A.length)]).join('');
+          const n = Math.min(200, Math.max(1, parseInt(q.get('n') || '1', 10) || 1));
+          const days = Math.max(0, parseInt(q.get('days') || '0', 10) || 0);
+          const note = String(q.get('note') || '').slice(0, 40);
+          const out = [];
+          for (let i = 0; i < n; i++) {
+            const code = `HY-${g(4)}-${g(4)}-${g(4)}`;
+            const ts = Date.now() + i;
+            const card = { code, days, note, on: true, created: ts, exp: days ? ts + days * 86400000 : 0, uses: 0, lastAt: 0, lastIp: '', lastUa: '', bindIp: '', seen: [], lockWhy: '' };
+            await env.DB.prepare('INSERT INTO cards(code,data,created) VALUES(?,?,?)').bind(code, JSON.stringify(card), ts).run();
+            out.push(code);
+          }
+          const list = [];
+          for (const code of out) list.push((await cards(env)).find((x) => x.code === code));
+          return Response.json({ ok: true, codes: out, cards: list.filter(Boolean) });
+        }
+        if (p.startsWith('/card/')) {
+          const code = String(q.get('code') || '').toUpperCase();
+          const c = (await cards(env)).find((x) => x.code === code);
+          if (!c) return Response.json({ ok: false, err: 'card not found' });
+          if (p === '/card/del') { await env.DB.prepare('DELETE FROM cards WHERE code = ?').bind(code).run(); return Response.json({ ok: true }); }
+          if (p === '/card/toggle') c.on = !c.on;
+          if (p === '/card/rename') c.note = String(q.get('note') || q.get('v') || '').slice(0, 40);
+          if (p === '/card/black') { c.ban = true; c.on = false; c.lockWhy = '手工禁卡'; }
+          if (p === '/card/unbind') { c.bindIp = ''; c.seen = []; }
+          if (p === '/card/did') c.did = '';
+          await save(env, c);
+          return Response.json({ ok: true, on: c.on });
+        }
 
-      const p = url.searchParams.get('p') || 'home';
-      let body;
-      if (p === 'cards') body = await pageCards(env);
-      else if (p === 'issue') body = await pageIssue(env);
-      else if (p === 'sites') body = await pageSites(env);
-      else if (p === 'bans') body = await pageBans(env);
-      else body = await pageHome(env);
-      return new Response(html(body, '多仓管理台'), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+        if (p === '/banlist') {
+          const rows = (await env.DB.prepare('SELECT ip,at FROM bans ORDER BY at DESC').all()).results || [];
+          return Response.json({ ok: true, list: rows.map((x) => ({ ip: x.ip, at: x.at })) });
+        }
+        if (p === '/ban') {
+          const ip = String(q.get('ip') || '').trim();
+          if (!ip) { const rows = (await env.DB.prepare('SELECT ip,at FROM bans').all()).results || []; return Response.json({ ok: true, list: rows }); }
+          await env.DB.prepare('INSERT INTO bans(ip,at) VALUES(?,?) ON CONFLICT(ip) DO UPDATE SET at = excluded.at').bind(ip, Date.now()).run();
+          return Response.json({ ok: true });
+        }
+        if (p === '/unban') {
+          await env.DB.prepare('DELETE FROM bans WHERE ip = ?').bind(String(q.get('ip') || '').trim()).run();
+          return Response.json({ ok: true });
+        }
+
+        if (p === '/logs') {
+          const rows = (await env.DB.prepare('SELECT t,ip,ua,type,detail,at FROM logs ORDER BY at DESC LIMIT 200').all()).results || [];
+          const agg = {};
+          rows.forEach((r) => { const kk = String(r.ua || '未知').slice(0, 60); agg[kk] = agg[kk] || { ua: kk, n: 0, ips: [] }; agg[kk].n++; if (r.ip && agg[kk].ips.indexOf(r.ip) < 0) agg[kk].ips.push(r.ip); });
+          const clients = Object.values(agg).sort((a, b) => b.n - a.n).slice(0, 20).map((x) => ({ ua: x.ua, n: x.n, ips: x.ips.slice(0, 6).join(', ') }));
+          return Response.json({ ok: true, logs: rows, clients });
+        }
+        if (p === '/clear') { await env.DB.prepare('DELETE FROM logs').run(); return Response.json({ ok: true }); }
+
+        if (p === '/mode') {
+          if (q.get('m')) await metaSet(env, 'mode', q.get('m'));
+          return Response.json({ ok: true, mode: await metaGet(env, 'mode', 'card') });
+        }
+
+        if (p === '/check') {
+          const data = await cfg();
+          const i = parseInt(q.get('i') || '0', 10) || 0;
+          const s = (data.sites || [])[i] || {};
+          let u = '';
+          if (typeof s.api === 'string' && /^http/i.test(s.api)) u = s.api;
+          else if (typeof s.url === 'string' && /^http/i.test(s.url)) u = s.url;
+          else if (typeof s.ext === 'string' && /^http/i.test(s.ext)) u = s.ext;
+          else if (s.ext && typeof s.ext === 'object') {
+            if (Array.isArray(s.ext.site) && s.ext.site[0]) u = String(s.ext.site[0]);
+            else if (typeof s.ext.site === 'string') u = s.ext.site;
+          }
+          if (!u) return Response.json({ ok: true, name: s.name || '', state: 'skip', detail: '内置 CSP 站，无需外链检测', ms: 0 });
+          const t0 = Date.now();
+          try {
+            const r = await fetch(u, { method: 'GET', redirect: 'follow' });
+            const ms = Date.now() - t0;
+            return Response.json({ ok: true, name: s.name || '', state: r.ok ? 'ok' : 'warn', detail: `HTTP ${r.status}`, ms });
+          } catch (e) {
+            return Response.json({ ok: true, name: s.name || '', state: 'bad', detail: String(e).slice(0, 60), ms: Date.now() - t0 });
+          }
+        }
+
+        if (p === '/up/state') {
+          const last = JSON.parse(await metaGet(env, 'up_last', '{}'));
+          const hist = JSON.parse(await metaGet(env, 'up_hist', '[]'));
+          return Response.json({ ok: true, t: new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 19).replace('T', ' '), auto: (await metaGet(env, 'up_auto', '1')) === '1', last, hist: hist.slice(0, 30) });
+        }
+        if (p === '/up/sync') {
+          if (q.get('auto') !== null) await metaSet(env, 'up_auto', q.get('auto'));
+          const data = await cfg();
+          const t = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 19).replace('T', ' ');
+          await metaSet(env, 'up_last', JSON.stringify({ t, sources: {}, changed: 0, applied: 0 }));
+          const hist = JSON.parse(await metaGet(env, 'up_hist', '[]'));
+          hist.unshift({ t, changed: 0, applied: 0 });
+          await metaSet(env, 'up_hist', JSON.stringify(hist.slice(0, 30)));
+          return Response.json({ ok: true, sites: (data.sites || []).length });
+        }
+
+        if (p === '/ai/key') {
+          const sk = q.get('sk');
+          if (sk === '-') { await env.DB.prepare("DELETE FROM ai WHERE k = 'deepseek'").run(); return Response.json({ ok: true, has: false, mask: '' }); }
+          if (sk) await env.DB.prepare("INSERT INTO ai(k,v) VALUES('deepseek',?) ON CONFLICT(k) DO UPDATE SET v = excluded.v").bind(sk).run();
+          const row = await env.DB.prepare("SELECT v FROM ai WHERE k = 'deepseek'").first();
+          const v = row ? row.v : '';
+          return Response.json({ ok: true, has: !!v, mask: v ? v.slice(0, 6) + '****' + v.slice(-4) : '' });
+        }
+        if (p === '/ai/ops') {
+          if (q.get('reset')) await env.DB.prepare("DELETE FROM ai WHERE k IN ('ops','plan')").run();
+          return Response.json({ ok: true, del: [], rename: {} });
+        }
+        if (p === '/ai/plan') {
+          const qq = String(q.get('q') || '').trim();
+          if (!qq) return Response.json({ ok: false, err: '先说一句要做什么' });
+          const row = await env.DB.prepare("SELECT v FROM ai WHERE k = 'deepseek'").first();
+          if (!row) return Response.json({ ok: false, err: '还没配 DeepSeek Key' });
+          return Response.json({ ok: false, err: 'AI 指令台还没接进新版后台' });
+        }
+        if (p === '/ai/apply') return Response.json({ ok: false, err: '没有待执行的方案' });
+
+        if (p === '/export') {
+          return new Response(JSON.stringify(await cfg()), { headers: { 'content-type': 'application/json; charset=utf-8', 'content-disposition': 'attachment; filename=doubao.json' } });
+        }
+
+        if (p === '/') {
+          const mode = await metaGet(env, 'mode', 'card');
+          const body = OLDU.replace('__ADMIN_KEY__', secret).replace('__ADMIN_MODE__', mode);
+          return new Response(body, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+        }
+      } catch (e) {
+        return Response.json({ ok: false, err: String(e) });
+      }
+      return Response.json({ ok: false, err: 'unknown' });
     }
 
     return new Response('Not Found', { status: 404 });
