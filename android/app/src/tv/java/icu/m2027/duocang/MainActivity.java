@@ -15,7 +15,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private static final String HOME = "https://cfg.m2027.icu/admin";
     private static final String JS_INIT =
-        "(function(){ if(window.__tvInit) return;"
+        "(function(){ if(window.__tvInit) return; window.__tvInit=1;"
         + "var d=document.createElement('div');"
         + "d.style.cssText='position:fixed;z-index:2147483647;width:30px;height:30px;border:3px solid #22f5ff;border-radius:50%;background:rgba(34,245,255,.35);box-shadow:0 0 12px #22f5ff;pointer-events:none;transition:left .06s,top .06s;left:0;top:0';"
         + "document.documentElement.appendChild(d);"
