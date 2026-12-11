@@ -1,6 +1,6 @@
 {
   "updateTime": "2026-12-10 09:37 (北京时间)",
-  "checkedAt": "2026-12-11 15:55 (北京时间)",
+  "checkedAt": "2026-12-11 17:10 (北京时间)",
   "total": 154,
   "directOk": 66,
   "cspCount": 87,
@@ -72,9 +72,9 @@
     {
       "owner": "🧩轱辘 | 免扫4K",
       "url": "https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261207/GX0h/0X0/easy12.07-1.png",
-      "ok": true,
-      "size": 1830146,
-      "md5ok": true
+      "ok": false,
+      "size": 470,
+      "reason": "HTTP 404"
     },
     {
       "owner": "emby🎉Boot",
@@ -84,5 +84,5 @@
       "md5ok": true
     }
   ],
-  "badJars": 0
+  "badJars": 1
 }
