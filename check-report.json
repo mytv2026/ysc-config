@@ -1,11 +1,16 @@
 {
   "updateTime": "2026-12-10 09:37 (北京时间)",
-  "checkedAt": "2026-12-12 08:41 (北京时间)",
+  "checkedAt": "2026-12-12 13:27 (北京时间)",
   "total": 154,
-  "directOk": 66,
+  "directOk": 65,
   "cspCount": 87,
   "failedPriority": [],
   "failedOther": [
+    {
+      "name": "🐯免扫4K ①",
+      "api": "https://meow.668yun.top/api/s/ZYpfL0zwfl8JPrvmGZiFxSbVo2T83fWN/懂片.py",
+      "reason": "HTTP 0 fetch failed"
+    },
     {
       "name": "👾免扫4K ⑨",
       "api": "https://fastlink.cokey.xyz/f/5lO2Fd/%E6%9E%81%E5%BD%B1.js",
