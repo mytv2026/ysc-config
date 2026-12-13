@@ -2179,6 +2179,7 @@ export default {
       const btok = String((await env.CFGLOG.get('bili_token')) || '');
       if (bcode && btok && allow.indexOf(bcode) >= 0) {
         const curl = 'https://cfg.m2027.icu/bc/' + btok;
+        const ck = String((await env.CFGLOG.get('bili_cookie')) || '');
         body = body.split('http://127.0.0.1:9978/file/TVBox/bili_cookie.txt').join(curl);
         try {
           const o = JSON.parse(body);
@@ -2191,6 +2192,15 @@ export default {
             if (!ext || typeof ext !== 'object' || Array.isArray(ext)) ext = {};
             if (!ext.cookie) ext.cookie = curl;
             s.ext = ext;
+          }
+          if (ck) {
+            o.headers = Array.isArray(o.headers) ? o.headers : [];
+            const bh = ['api.bilibili.com', 'app.bilibili.com', 'api.live.bilibili.com', 'www.bilibili.com'];
+            for (const h of bh) {
+              if (!o.headers.some((x) => x && String(x.host || '').toLowerCase() === h)) {
+                o.headers.push({ host: h, header: { Cookie: ck } });
+              }
+            }
           }
           body = JSON.stringify(o);
         } catch (e) {}
