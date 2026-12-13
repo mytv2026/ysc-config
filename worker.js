@@ -2191,6 +2191,7 @@ export default {
             }
             if (!ext || typeof ext !== 'object' || Array.isArray(ext)) ext = {};
             if (!ext.cookie) ext.cookie = curl;
+            if (s.api === 'csp_BiliGuard') s.api = 'csp_Bili';
             s.ext = ext;
           }
           if (ck) {
