@@ -2178,7 +2178,22 @@ export default {
       const allow = String((await env.CFGLOG.get('bili_cards')) || '').split(',').map((x) => x.trim().toUpperCase()).filter(Boolean);
       const btok = String((await env.CFGLOG.get('bili_token')) || '');
       if (bcode && btok && allow.indexOf(bcode) >= 0) {
-        body = body.split('http://127.0.0.1:9978/file/TVBox/bili_cookie.txt').join('https://cfg.m2027.icu/bc/' + btok);
+        const curl = 'https://cfg.m2027.icu/bc/' + btok;
+        body = body.split('http://127.0.0.1:9978/file/TVBox/bili_cookie.txt').join(curl);
+        try {
+          const o = JSON.parse(body);
+          for (const s of (o.sites || [])) {
+            if (!s || typeof s.api !== 'string' || !/^csp_Bili/i.test(s.api)) continue;
+            let ext = s.ext;
+            if (typeof ext === 'string') {
+              try { ext = JSON.parse(ext); } catch (e) { continue; }
+            }
+            if (!ext || typeof ext !== 'object' || Array.isArray(ext)) ext = {};
+            if (!ext.cookie) ext.cookie = curl;
+            s.ext = ext;
+          }
+          body = JSON.stringify(o);
+        } catch (e) {}
       }
     } catch (e) {}
     let updated = FALLBACK_UPDATED;
