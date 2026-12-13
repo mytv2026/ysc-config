@@ -73,12 +73,14 @@ for (const s of cfg.sites) {
 // 不新增站点：只维护已有站，避免打乱已有顺序与删站结果
 const appended = 0;
 
+// 每次运行都刷新 version / updateTime，避免上游不变时配置日期一直停在旧时间
+const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+const g = (t) => (parts.find((p) => p.type === t) || {}).value;
+const stamp = `${g('year')}-${g('month')}-${g('day')} ${g('hour')}:${g('minute')}`;
+cfg.updateTime = stamp + ' (北京时间)';
+cfg.version = 'auto' + stamp.replace(/[-: ]/g, '').slice(0, 12);
+
 if (changed || appended) {
-  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
-  const g = (t) => (parts.find((p) => p.type === t) || {}).value;
-  const stamp = `${g('year')}-${g('month')}-${g('day')} ${g('hour')}:${g('minute')}`;
-  cfg.updateTime = stamp + ' (北京时间)';
-  cfg.version = 'auto' + stamp.replace(/[-: ]/g, '').slice(0, 12);
   // 站点目录里那个带日期的站名，跟着上游变化一起走，别停在旧日子
   const day = stamp.slice(0, 10).replace(/-/g, '');
   for (const s of cfg.sites) {
@@ -87,5 +89,6 @@ if (changed || appended) {
   writeFileSync('doubao.json', JSON.stringify(cfg));
   console.log(`缝合完成：更新字段 ${changed} 处，新增站点 ${appended} 个，现共 ${cfg.sites.length} 站`);
 } else {
-  console.log(`上游无变化，保持 ${cfg.sites.length} 站不变`);
+  writeFileSync('doubao.json', JSON.stringify(cfg));
+  console.log(`上游无变化，保持 ${cfg.sites.length} 站不变，已刷新 updateTime/version`);
 }
