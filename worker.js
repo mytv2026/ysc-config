@@ -103,17 +103,14 @@ async function cardGate(env, request, url) {
     const dev = devName(ua, request);
     const segKey = ipSegKey(ip);
     const maxDev = Number(card.maxDev || 0);
-    const robot = /curl|wget|python|ysc-config-worker|headless|postman|scrapy|httpie/i.test(ua);
+    const robot = /curl|wget|python|ysc-config-worker|headless|postman|scrapy|httpie|fiddler|charles|mitmproxy|httpcanary|reqable|insomnia/i.test(ua);
     if (robot) return deny('请用播放器打开', 'token_rejected');
     if (maxDev > 0 && segKey && DEV_SKIP.indexOf(segKey) < 0) {
       card.ips = Array.isArray(card.ips) ? card.ips : [];
       if (card.ips.indexOf(segKey) < 0) {
         if (card.ips.length >= maxDev) {
-          card.on = false;
-          card.lockWhy = '设备超限 ' + (card.ips.length + 1) + '/' + maxDev;
-          card.lockAt = Date.now();
-          try { await env.DB.prepare('UPDATE cards SET data = ? WHERE code = ?').bind(JSON.stringify(card), code).run(); } catch (e) {}
-          return deny('设备已停用，请联系管理员', 'token_rejected');
+          // 只拒绝这台新设备，不把整张卡锁死，避免陌生 IP 恶意占满把你自己的盒子也锁掉
+          return deny('设备数已满，请联系管理员', 'token_rejected');
         }
         card.ips.push(segKey);
       }
