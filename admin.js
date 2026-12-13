@@ -47,8 +47,71 @@ async function save(env, card) {
   await env.DB.prepare('UPDATE cards SET data = ? WHERE code = ?').bind(JSON.stringify(card), card.code).run();
 }
 
+let _cfgCache = { t: 0, d: null };
 async function cfg() {
-  try { return JSON.parse(await (await fetch(REMOTE)).text()); } catch (e) { return { sites: [], lives: [] }; }
+  if (_cfgCache.d && Date.now() - _cfgCache.t < 300000) return _cfgCache.d;
+  try {
+    const d = JSON.parse(await (await fetch(REMOTE)).text());
+    _cfgCache = { t: Date.now(), d };
+    return d;
+  } catch (e) {
+    return _cfgCache.d || { sites: [], lives: [] };
+  }
+}
+
+async function stampNameDates(env, sites) {
+  try {
+    const on = await metaGet(env, 'site_date_on', '1');
+    if (on === '0') return sites;
+    const dates = JSON.parse(await metaGet(env, 'site_dates', '{}'));
+    for (const s of sites) {
+      if (!s || !s.name) continue;
+      if (/\s[·・]\s(\d{2}-\d{2}|内置|外部)$/.test(s.name)) continue;
+      const blob = [s.api, s.ext, s.jar].join(' ');
+      let f = null;
+      const m1 = blob.match(/\/py\/([A-Za-z0-9_.\-]+\.py)/);
+      if (m1) f = 'py/' + m1[1];
+      else { const m2 = blob.match(/main\/((?:pkg|js)\/[A-Za-z0-9_.\-]+\.(?:py|js|json|m3u))/); if (m2) f = m2[1]; }
+      const dt = f && dates[f];
+      if (dt) { s.name = s.name + ' · ' + dt.slice(5); continue; }
+      const m3 = blob.match(/(?:^|[^0-9])(20[2-3][0-9])(0[1-9]|1[0-2])([0-2][0-9])/);
+      if (m3) { s.name = s.name + ' · ' + m3[2] + '-' + m3[3]; continue; }
+      if (String(s.api || '').indexOf('csp_') === 0) { s.name = s.name + ' · 内置'; continue; }
+      if (String(s.api || '').indexOf('http') === 0) { s.name = s.name + ' · 外部'; }
+    }
+  } catch (e) {}
+  return sites;
+}
+
+async function sitesMerged(env) {
+  const d = await cfg();
+  let sites = Array.isArray(d.sites) ? d.sites.slice() : [];
+  try {
+    const ex = JSON.parse(await metaGet(env, 'extra_sites', '[]'));
+    if (Array.isArray(ex)) {
+      for (let i = ex.length - 1; i >= 0; i--) {
+        const it = ex[i];
+        if (!it || !it.key) continue;
+        if (it.__del) { sites = sites.filter((x) => x && x.key !== it.key); continue; }
+        const idx = sites.findIndex((x) => x && x.key === it.key);
+        if (idx >= 0) sites[idx] = Object.assign({}, sites[idx], it);
+        else sites.unshift(it);
+      }
+    }
+  } catch (e) {}
+  try {
+    const ord = JSON.parse(await metaGet(env, 'site_order', '[]'));
+    if (Array.isArray(ord) && ord.length) {
+      const map = {};
+      for (const s of sites) if (s && s.key) map[s.key] = s;
+      const out = [];
+      const used = {};
+      for (const k of ord) { const s = map[k]; if (s && !used[k]) { out.push(s); used[k] = 1; } }
+      for (const s of sites) if (!s || !s.key || !used[s.key]) out.push(s);
+      sites = out;
+    }
+  } catch (e) {}
+  return sites;
 }
 
 async function metaGet(env, k, d) {
@@ -98,11 +161,22 @@ export default {
           const n = Math.min(200, Math.max(1, parseInt(q.get('n') || '1', 10) || 1));
           const days = Math.max(0, parseInt(q.get('days') || '0', 10) || 0);
           const note = String(q.get('note') || '').slice(0, 40);
+          const forceCode = String(q.get('code') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+          const maxDev = parseInt(q.get('maxdev') || '0', 10) || 0;
+          const did = String(q.get('did') || '').slice(0, 40);
+          const cname = String(q.get('cname') || '').slice(0, 40);
+          const filter = String(q.get('filter') || '').trim();
           const out = [];
           for (let i = 0; i < n; i++) {
-            const code = `HY-${g(4)}-${g(4)}-${g(4)}`;
+            const code = forceCode || `HY-${g(4)}-${g(4)}-${g(4)}`;
             const ts = Date.now() + i;
             const card = { code, days, note, on: true, created: ts, exp: days ? ts + days * 86400000 : 0, uses: 0, lastAt: 0, lastIp: '', lastUa: '', bindIp: '', seen: [], lockWhy: '' };
+            if (maxDev) card.maxDev = maxDev;
+            if (did) card.did = did;
+            if (cname) card.cfgName = cname;
+            if (filter) card.siteFilter = filter.split(/[|,]/).map((x) => x.trim()).filter(Boolean).slice(0, 200);
+            const exist = (await cards(env)).find((x) => x.code === code);
+            if (exist) { out.push(code); continue; }
             await env.DB.prepare('INSERT INTO cards(code,data,created) VALUES(?,?,?)').bind(code, JSON.stringify(card), ts).run();
             out.push(code);
           }
@@ -118,9 +192,31 @@ export default {
           if (p === '/card/toggle') c.on = !c.on;
           if (p === '/card/rename') c.note = String(q.get('note') || q.get('v') || '').slice(0, 40);
           if (p === '/card/black') { c.ban = true; c.on = false; c.lockWhy = '手工禁卡'; }
-          if (p === '/card/unbind') { c.bindIp = ''; c.seen = []; }
-          if (p === '/card/did') c.did = '';
+          if (p === '/card/unbind') { c.bindIp = ''; c.seen = []; c.ips = []; c.lockWhy = ''; }
+          if (p === '/card/did') c.did = String(q.get('did') || '').slice(0, 40);
+          if (p === '/card/cname') c.cfgName = String(q.get('v') || q.get('cname') || '').slice(0, 40);
+          if (p === '/card/filter') {
+            const raw = String(q.get('v') || '').trim();
+            c.siteFilter = raw ? raw.split(/[|,]/).map((x) => x.trim()).filter(Boolean).slice(0, 200) : [];
+          }
           if (p === '/card/dev') { c.dev = String(q.get('dev') || '').slice(0, 40); }
+          if (p === '/card/days') {
+            const n = Math.max(0, parseInt(q.get('days') || '0', 10) || 0);
+            c.days = n;
+            c.exp = n ? Date.now() + n * 86400000 : 0;
+          }
+          if (p === '/card/maxdev') {
+            const n = parseInt(q.get('n') || '0', 10);
+            c.maxDev = isNaN(n) || n < 0 ? 0 : n;
+            if (q.get('reset') === '1') {
+              c.ips = [];
+              const SK = ['47.93', '60.205', '101.201', '123.58'];
+              c.seen = (Array.isArray(c.seen) ? c.seen : []).filter((x) => x && SK.indexOf(String(x.k)) < 0);
+              if (q.get('hard') === '1' || /curl|wget|python|headless/i.test(String(c.lastUa || ''))) { c.lastIp = ''; c.lastUa = ''; }
+              if (SK.some((x) => String(c.lastIp || '').indexOf(x) === 0)) { c.lastIp = ''; c.lastUa = ''; }
+              if (SK.some((x) => String(c.bindIp || '').indexOf(x) === 0)) c.bindIp = '';
+            }
+          }
           await save(env, c);
           return Response.json({ ok: true, on: c.on });
         }
@@ -155,9 +251,9 @@ export default {
         }
 
         if (p === '/check') {
-          const data = await cfg();
+          const sites = await sitesMerged(env);
           const i = parseInt(q.get('i') || '0', 10) || 0;
-          const s = (data.sites || [])[i] || {};
+          const s = sites[i] || {};
           let u = '';
           if (typeof s.api === 'string' && /^http/i.test(s.api)) u = s.api;
           else if (typeof s.url === 'string' && /^http/i.test(s.url)) u = s.url;
@@ -220,6 +316,199 @@ export default {
           const stat = {};
           arr.forEach((x) => { const h = x.h || '?'; stat[h] = stat[h] || { h, n: 0, last: 0, lastPath: '' }; stat[h].n++; if ((x.t || 0) > stat[h].last) { stat[h].last = x.t; stat[h].lastPath = (x.p || '') + (x.q ? '?' + x.q : ''); } });
           return Response.json({ ok: true, hosts: Object.values(stat).sort((a, b) => b.last - a.last), total: arr.length });
+        }
+        if (p === '/logo/url') {
+          if (request.method !== 'POST') return Response.json({ ok: false, err: 'POST only' });
+          let body = null;
+          try { body = await request.json(); } catch (e) { body = null; }
+          let u = body && body.u ? String(body.u).trim() : String(q.get('u') || '').trim();
+          if (!/^https?:\/\//i.test(u)) return Response.json({ ok: false, err: '网址要以 http 开头' });
+          let r = null;
+          try { r = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0 ysc-config' } }); }
+          catch (e) { return Response.json({ ok: false, err: '下载失败：' + (e && e.message || '网络不通') }); }
+          if (!r.ok) return Response.json({ ok: false, err: '下载失败，对方返回 ' + r.status });
+          let type = String(r.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+          if (!/^image\/(png|jpeg|jpg|webp|gif)/.test(type)) type = 'image/png';
+          const ab = await r.arrayBuffer();
+          if (ab.byteLength > 2097152) return Response.json({ ok: false, err: '这张图超过 2MB，换小一点的' });
+          const bytes = new Uint8Array(ab);
+          let bin = '';
+          for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+          const b64 = btoa(bin);
+          const ver = Date.now().toString(36);
+          await env.CFGLOG.put('logo_img', b64);
+          await env.CFGLOG.put('logo_type', type);
+          await env.CFGLOG.put('logo_ver', ver);
+          return Response.json({ ok: true, ver: ver, type: type, size: b64.length });
+        }
+        if (p === '/logo/upload') {
+          if (request.method !== 'POST') return Response.json({ ok: false, err: 'POST only' });
+          let body = null;
+          try { body = await request.json(); } catch (e) { body = null; }
+          let img = body && body.img ? String(body.img) : '';
+          if (!img) return Response.json({ ok: false, err: '没有图片' });
+          const mt = img.match(/^data:(image\/(png|jpeg|jpg|webp|gif));base64,/i);
+          let type = 'image/png';
+          if (mt) { type = mt[1].toLowerCase().replace('image/jpg', 'image/jpeg'); img = img.slice(mt[0].length); }
+          img = img.replace(/\s/g, '');
+          if (!/^[A-Za-z0-9+/=]+$/.test(img)) return Response.json({ ok: false, err: '图片格式不对' });
+          if (img.length > 3800000) return Response.json({ ok: false, err: '图片太大，压到 2MB 以内' });
+          const ver = Date.now().toString(36);
+          await env.CFGLOG.put('logo_img', img);
+          await env.CFGLOG.put('logo_type', type);
+          await env.CFGLOG.put('logo_ver', ver);
+          return Response.json({ ok: true, ver: ver, type: type, size: img.length });
+        }
+        if (p === '/logo/del') {
+          try { await env.CFGLOG.delete('logo_img'); await env.CFGLOG.delete('logo_type'); } catch (e) {}
+          await env.CFGLOG.put('logo_ver', Date.now().toString(36));
+          return Response.json({ ok: true });
+        }
+        if (p === '/logo/info') {
+          let has = false, type = '', size = 0, ver = '';
+          try {
+            const v = await env.CFGLOG.get('logo_img');
+            has = !!v; size = v ? v.length : 0;
+            type = (await env.CFGLOG.get('logo_type')) || '';
+            ver = (await env.CFGLOG.get('logo_ver')) || '';
+          } catch (e) {}
+          return Response.json({ ok: true, has: has, type: type, size: size, ver: ver });
+        }
+        if (p === '/live/scan') {
+          if (request.method === 'POST') {
+            let b = null;
+            try { b = await request.json(); } catch (e) { b = null; }
+            const on = b && b.on ? '1' : '0';
+            await metaSet(env, 'scan_on', on);
+            try { await env.CFGLOG.put('scan_on', on); } catch (e) {}
+            return Response.json({ ok: true, on: on === '1' });
+          }
+          let on = '0';
+          try { on = await metaGet(env, 'scan_on', '0'); } catch (e) {}
+          let last = '';
+          try { last = (await env.CFGLOG.get('scan_last')) || ''; } catch (e) {}
+          return Response.json({ ok: true, on: on === '1', last: last });
+        }
+        if (p === '/live/list') {
+          let arr = [];
+          try { arr = JSON.parse(await metaGet(env, 'extra_lives', '[]')); } catch (e) { arr = []; }
+          return Response.json({ ok: true, lives: Array.isArray(arr) ? arr : [] });
+        }
+        if (p === '/kv/set') {
+          if (request.method !== 'POST') return Response.json({ ok: false, err: 'POST only' });
+          const k = String(q.get('k') || '').trim();
+          if (!/^[a-z0-9_]{1,40}$/i.test(k)) return Response.json({ ok: false, err: 'bad key' });
+          const v = await request.text();
+          if (!v) return Response.json({ ok: false, err: 'empty body' });
+          await env.CFGLOG.put(k, v);
+          return Response.json({ ok: true, k: k, size: v.length });
+        }
+        if (p === '/live/add') {
+          if (request.method !== 'POST') return Response.json({ ok: false, err: 'POST only' });
+          let b = null;
+          try { b = await request.json(); } catch (e) { b = null; }
+          let name = b && b.name ? String(b.name).trim() : String(q.get('name') || '').trim();
+          let lu = b && b.url ? String(b.url).trim() : String(q.get('url') || '').trim();
+          if (!/^https?:\/\//i.test(lu)) return Response.json({ ok: false, err: '直播地址要以 http 开头' });
+          if (!name) name = '直播｜' + lu.split('/').pop().slice(0, 20);
+          let arr = [];
+          try { arr = JSON.parse(await metaGet(env, 'extra_lives', '[]')); } catch (e) { arr = []; }
+          if (!Array.isArray(arr)) arr = [];
+          const t = parseInt((b && b.timeout) || q.get('timeout') || '20', 10);
+          const pt = parseInt((b && b.playerType) || q.get('playerType') || '2', 10);
+          const item = { name: name, type: 0, url: lu, playerType: [0, 1, 2].includes(pt) ? pt : 2, timeout: isNaN(t) ? 20 : t };
+          const i = arr.findIndex((x) => x && x.url === lu);
+          if (i >= 0) arr[i] = Object.assign({}, arr[i], item); else arr.push(item);
+          await metaSet(env, 'extra_lives', JSON.stringify(arr));
+          return Response.json({ ok: true, lives: arr });
+        }
+        if (p === '/live/del') {
+          let lu = String(q.get('url') || '').trim();
+          if (request.method === 'POST') { try { const b = await request.json(); if (b && b.url) lu = String(b.url).trim(); } catch (e) {} }
+          if (!lu) return Response.json({ ok: false, err: '缺 url' });
+          let arr = [];
+          try { arr = JSON.parse(await metaGet(env, 'extra_lives', '[]')); } catch (e) { arr = []; }
+          if (!Array.isArray(arr)) arr = [];
+          arr = arr.filter((x) => x && x.url !== lu);
+          if (q.get('hide') === '1') arr.push({ url: lu, __del: true });
+          await metaSet(env, 'extra_lives', JSON.stringify(arr));
+          return Response.json({ ok: true, lives: arr.filter((x) => !x.__del) });
+        }
+        if (p === '/site/add') {
+          let list = [];
+          try { list = JSON.parse(await metaGet(env, 'extra_sites', '[]')); } catch (e) { list = []; }
+          if (!Array.isArray(list)) list = [];
+          let j = null;
+          try { j = JSON.parse(q.get('j') || ''); } catch (e) { j = null; }
+          if (!j || !j.key || (!j.api && !j.__del)) return Response.json({ ok: false, err: '缺 key 或 api' });
+          list = list.filter((x) => x && x.key !== j.key);
+          list.unshift(j);
+          await metaSet(env, 'extra_sites', JSON.stringify(list.slice(0, 50)));
+          return Response.json({ ok: true, n: list.length, name: j.name || '' });
+        }
+        if (p === '/site/list') {
+          let list = [];
+          try { list = JSON.parse(await metaGet(env, 'extra_sites', '[]')); } catch (e) { list = []; }
+          return Response.json({ ok: true, list: Array.isArray(list) ? list : [] });
+        }
+        if (p === '/site/del') {
+          let list = [];
+          try { list = JSON.parse(await metaGet(env, 'extra_sites', '[]')); } catch (e) { list = []; }
+          const k2 = q.get('k') || '';
+          list = (Array.isArray(list) ? list : []).filter((x) => x && x.key !== k2);
+          await metaSet(env, 'extra_sites', JSON.stringify(list));
+          return Response.json({ ok: true, n: list.length });
+        }
+        if (p === '/site/order') {
+          const sites = await stampNameDates(env, await sitesMerged(env));
+          return Response.json({ ok: true, n: sites.length, sites: sites.map((x) => ({ key: (x && x.key) || '', name: (x && x.name) || '', type: x && x.type != null ? x.type : '', api: (x && (x.api || x.ext || '')) || '' })) });
+        }
+        if (p === '/site/move') {
+          const sites = await sitesMerged(env);
+          const k3 = q.get('k') || '';
+          const dir = q.get('dir') || 'up';
+          const idx = sites.findIndex((x) => x && x.key === k3);
+          if (idx < 0) return Response.json({ ok: false, err: '站点不存在' });
+          let to = idx;
+          if (dir === 'up') to = Math.max(0, idx - 1);
+          else if (dir === 'down') to = Math.min(sites.length - 1, idx + 1);
+          else if (dir === 'top') to = 0;
+          else if (dir === 'bottom') to = sites.length - 1;
+          if (to === idx) return Response.json({ ok: true, from: idx, to: to });
+          const arr = sites.slice();
+          const it = arr.splice(idx, 1)[0];
+          arr.splice(to, 0, it);
+          await metaSet(env, 'site_order', JSON.stringify(arr.map((x) => x && x.key).filter(Boolean)));
+          return Response.json({ ok: true, from: idx, to: to });
+        }
+        if (p === '/site/order/reset') {
+          await metaSet(env, 'site_order', '[]');
+          return Response.json({ ok: true });
+        }
+        if (p === '/site/dates') {
+          if (request.method === 'POST') {
+            try {
+              const b = await request.json();
+              const obj = b && b.dates ? b.dates : b;
+              if (!obj || typeof obj !== 'object') return Response.json({ ok: false, err: 'bad json' });
+              const out = {};
+              for (const k of Object.keys(obj).slice(0, 800)) {
+                const v = String(obj[k] || '');
+                if (/^\d{4}-\d{2}-\d{2}$/.test(v)) out[k] = v;
+              }
+              await metaSet(env, 'site_dates', JSON.stringify(out));
+              return Response.json({ ok: true, n: Object.keys(out).length });
+            } catch (e) { return Response.json({ ok: false, err: String(e) }); }
+          }
+          const raw = await metaGet(env, 'site_dates', '{}');
+          let n = 0;
+          try { n = Object.keys(JSON.parse(raw)).length; } catch (e) {}
+          return Response.json({ ok: true, n, on: (await metaGet(env, 'site_date_on', '1')) !== '0' });
+        }
+        if (p === '/site/dates/on') {
+          const v = q.get('v') === '0' ? '0' : '1';
+          await metaSet(env, 'site_date_on', v);
+          return Response.json({ ok: true, on: v === '1' });
         }
         if (p === '/export') {
           return new Response(JSON.stringify(await cfg()), { headers: { 'content-type': 'application/json; charset=utf-8', 'content-disposition': 'attachment; filename=doubao.json' } });
