@@ -1,4 +1,6 @@
 import adminWorker from './admin.js';
+
+const BROWSER_PAGE = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>影视仓</title></head><body style="margin:0;background:#0f1115;color:#e8eaf0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center"><div style="max-width:430px;padding:32px 24px;text-align:center"><div style="width:66px;height:66px;line-height:66px;border-radius:18px;background:#1c2230;font-size:30px;margin:0 auto 18px">&#127916;</div><h1 style="font-size:20px;font-weight:600;margin:0 0 12px">影视仓配置地址</h1><p style="font-size:14px;line-height:1.9;color:#9aa3b2;margin:0">这个地址只给影视仓 / TVBox 播放器用，浏览器里不显示配置内容。<br>请在盒子的配置里粘贴带卡地址。</p></div></body></html>`;
 const REMOTE = 'https://raw.githubusercontent.com/mytv2026/ysc-config/main/doubao.json';
 const MIRRORS = [
   REMOTE,
@@ -2059,6 +2061,20 @@ export default {
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method Not Allowed', { status: 405 });
     if (url.pathname === '/total' || url.pathname === '/total/') {
       return new Response('Not Found', { status: 404, headers: { 'cache-control': 'no-store, max-age=0' } });
+    }
+    const __ua = request.headers.get('user-agent') || '';
+    const __browser = /Mozilla\//i.test(__ua)
+      && /(Chrome\/|Safari\/|Firefox\/|Edg\/|OPR\/|MiuiBrowser|UCBrowser|Quark|MicroMessenger|HuaweiBrowser|HeyTapBrowser)/i.test(__ua)
+      && !/(okhttp|dalvik|exoplayer|mediaplayer|tvbox|vlc|lavf|mxplayer|ijkplayer)/i.test(__ua);
+    if (__browser && (url.pathname === '/' || url.pathname === '/index.html' || url.pathname.indexOf('/__cfgv4/') === 0)) {
+      return new Response(BROWSER_PAGE, {
+        status: 403,
+        headers: {
+          'content-type': 'text/html; charset=utf-8',
+          'cache-control': 'no-store, no-cache, must-revalidate',
+          'vary': 'User-Agent'
+        }
+      });
     }
     const gate = await cardGate(env, request, url);
     if (gate) return gate;
