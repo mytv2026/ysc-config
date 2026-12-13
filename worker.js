@@ -2059,6 +2059,26 @@ export default {
     if (url.pathname === '/total' || url.pathname === '/total/') {
       return new Response('Not Found', { status: 404, headers: { 'cache-control': 'no-store, max-age=0' } });
     }
+    if (url.pathname.indexOf('/bc/') === 0) {
+      const btok = url.pathname.slice(4).trim();
+      try {
+        const want = String((await env.CFGLOG.get('bili_token')) || '');
+        const ck = String((await env.CFGLOG.get('bili_cookie')) || '');
+        if (!btok || !want || !ck || btok !== want) {
+          return new Response('Not Found', { status: 404, headers: { 'cache-control': 'no-store, max-age=0' } });
+        }
+        return new Response(request.method === 'HEAD' ? null : ck, {
+          headers: {
+            'content-type': 'text/plain; charset=utf-8',
+            'cache-control': 'no-store, no-cache, must-revalidate, max-age=0',
+            'access-control-allow-origin': '*',
+            'x-robots-tag': 'noindex, nofollow'
+          }
+        });
+      } catch (e) {
+        return new Response('Not Found', { status: 404, headers: { 'cache-control': 'no-store, max-age=0' } });
+      }
+    }
     const __ua = request.headers.get('user-agent') || '';
     const __browser = /Mozilla\//i.test(__ua)
       && /(Chrome\/|Safari\/|Firefox\/|Edg\/|OPR\/|MiuiBrowser|UCBrowser|Quark|MicroMessenger|HuaweiBrowser|HeyTapBrowser)/i.test(__ua)
@@ -2151,6 +2171,14 @@ export default {
             body = JSON.stringify(o);
           }
         }
+      }
+    } catch (e) {}
+    try {
+      const bcode = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
+      const allow = String((await env.CFGLOG.get('bili_cards')) || '').split(',').map((x) => x.trim().toUpperCase()).filter(Boolean);
+      const btok = String((await env.CFGLOG.get('bili_token')) || '');
+      if (bcode && btok && allow.indexOf(bcode) >= 0) {
+        body = body.split('http://127.0.0.1:9978/file/TVBox/bili_cookie.txt').join('https://cfg.m2027.icu/bc/' + btok);
       }
     } catch (e) {}
     let updated = FALLBACK_UPDATED;

@@ -221,6 +221,43 @@ export default {
           return Response.json({ ok: true, on: c.on });
         }
 
+        if (p === '/bili/set') {
+          if (request.method !== 'POST') return Response.json({ ok: false, err: 'POST only' });
+          const ct = String(request.headers.get('content-type') || '');
+          let cookie = '';
+          let cards = String(q.get('cards') || '');
+          try {
+            if (ct.indexOf('application/json') >= 0) {
+              const j = await request.json();
+              cookie = String((j && j.cookie) || '');
+              if (j && j.cards) cards = Array.isArray(j.cards) ? j.cards.join(',') : String(j.cards);
+            } else {
+              cookie = await request.text();
+            }
+          } catch (e) {}
+          cookie = String(cookie || '').trim();
+          if (!cookie || cookie.length > 4096) return Response.json({ ok: false, err: 'cookie empty or too long' });
+          let token = String((await env.CFGLOG.get('bili_token')) || '');
+          if (!token || q.get('rotate') === '1') token = crypto.randomUUID().replace(/-/g, '');
+          await env.CFGLOG.put('bili_cookie', cookie);
+          await env.CFGLOG.put('bili_token', token);
+          cards = cards.split(',').map((x) => x.trim().toUpperCase()).filter(Boolean).join(',');
+          if (cards) await env.CFGLOG.put('bili_cards', cards);
+          return Response.json({ ok: true, token, cards, len: cookie.length });
+        }
+        if (p === '/bili/status') {
+          const token = String((await env.CFGLOG.get('bili_token')) || '');
+          const cards = String((await env.CFGLOG.get('bili_cards')) || '');
+          const cookie = String((await env.CFGLOG.get('bili_cookie')) || '');
+          return Response.json({ ok: true, set: !!cookie, len: cookie.length, token, cards, url: token ? 'https://cfg.m2027.icu/bc/' + token : '' });
+        }
+        if (p === '/bili/clear') {
+          await env.CFGLOG.delete('bili_cookie');
+          await env.CFGLOG.delete('bili_token');
+          await env.CFGLOG.delete('bili_cards');
+          return Response.json({ ok: true });
+        }
+
         if (p === '/banlist') {
           const rows = (await env.DB.prepare('SELECT ip,at FROM bans ORDER BY at DESC').all()).results || [];
           return Response.json({ ok: true, list: rows.map((x) => ({ ip: x.ip, at: x.at })) });
