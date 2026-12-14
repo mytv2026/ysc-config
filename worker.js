@@ -50,7 +50,12 @@ function trimJars(text) {
     if (!d || !Array.isArray(d.sites)) return text;
     // 通用单 jar 模式：站点全部从顶层通用包加载，禁止后台附加站再带 jar
     if (String(d.spider || '').indexOf('jar_universal') >= 0) {
-      for (const s of d.sites) { if (s) delete s.jar; }
+      for (const s of d.sites) {
+        if (!s) continue;
+        // 控制中心单独用欧歌官方 Config 包，其余站点仍走通用单 jar
+        if (s.key === 'config' && s.jar) continue;
+        delete s.jar;
+      }
       return JSON.stringify(d);
     }
     const D095 = 'https://ncstatic-file.clewm.net/rsrc/2026/1122/22/d095937888fa4f15887302c42bb4d0c4.png;md5;e46c1929e35b2d71a2156fdc5f720ec9';
