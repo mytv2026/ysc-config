@@ -1,6 +1,6 @@
 {
-  "updateTime": "2026-12-13 22:11 (北京时间)",
-  "checkedAt": "2026-12-13 22:11 (北京时间)",
+  "updateTime": "2026-12-14 10:15 (北京时间)",
+  "checkedAt": "2026-12-14 10:15 (北京时间)",
   "total": 154,
   "directOk": 66,
   "cspCount": 87,
@@ -15,16 +15,9 @@
   "jars": [
     {
       "owner": "全局spider",
-      "url": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_main.jpg",
+      "url": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_ge2.jpg",
       "ok": true,
-      "size": 1065502,
-      "md5ok": true
-    },
-    {
-      "owner": "🐈免扫2K ⑥",
-      "url": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_ge.jpg",
-      "ok": true,
-      "size": 1070203,
+      "size": 1070633,
       "md5ok": true
     },
     {
@@ -70,13 +63,6 @@
       "md5ok": true
     },
     {
-      "owner": "🧩轱辘 | 免扫4K",
-      "url": "https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261207/GX0h/0X0/easy12.07-1.png",
-      "ok": false,
-      "size": 470,
-      "reason": "HTTP 404"
-    },
-    {
       "owner": "emby🎉Boot",
       "url": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_a7d.jpg",
       "ok": true,
@@ -84,5 +70,5 @@
       "md5ok": true
     }
   ],
-  "badJars": 1
+  "badJars": 0
 }
