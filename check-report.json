@@ -1,72 +1,28 @@
 {
-  "updateTime": "2026-12-14 10:15 (北京时间)",
-  "checkedAt": "2026-12-14 10:15 (北京时间)",
+  "updateTime": "2026-12-14 13:27 (北京时间)",
+  "checkedAt": "2026-12-14 13:27 (北京时间)",
   "total": 154,
-  "directOk": 66,
+  "directOk": 65,
   "cspCount": 87,
   "failedPriority": [],
   "failedOther": [
     {
-      "name": "👾免扫4K ⑨",
-      "api": "https://fastlink.cokey.xyz/f/5lO2Fd/%E6%9E%81%E5%BD%B1.js",
-      "reason": "HTTP 567"
+      "name": "🐯免扫4K ①",
+      "api": "https://meow.668yun.top/api/s/ZYpfL0zwfl8JPrvmGZiFxSbVo2T83fWN/懂片.py",
+      "reason": "HTTP 0 fetch failed"
+    },
+    {
+      "name": "👽免扫4K ②",
+      "api": "https://meow.668yun.top/api/s/unDwdM3nZBachMqnrGmG3bQDcvsubkpb/哔哩影视.py",
+      "reason": "HTTP 0 fetch failed"
     }
   ],
   "jars": [
     {
       "owner": "全局spider",
-      "url": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_ge2.jpg",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal2.jpg",
       "ok": true,
-      "size": 1070633,
-      "md5ok": true
-    },
-    {
-      "owner": "🪑 免扫4K ⑥",
-      "url": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_a7a.jpg",
-      "ok": true,
-      "size": 4047326,
-      "md5ok": true
-    },
-    {
-      "owner": "🖤欧歌4K ⑫",
-      "url": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_a7b.jpg",
-      "ok": true,
-      "size": 657304,
-      "md5ok": true
-    },
-    {
-      "owner": "韩剧TV｜初忆",
-      "url": "https://ncstatic-file.clewm.net/rsrc/2026/1122/22/2062a4fae276455781c8fecdc35bb5c1.png",
-      "ok": true,
-      "size": 1126692,
-      "md5ok": true
-    },
-    {
-      "owner": "⚽️球星┃合集",
-      "url": "https://ncstatic-file.clewm.net/rsrc/2026/1122/22/d095937888fa4f15887302c42bb4d0c4.png",
-      "ok": true,
-      "size": 1126692,
-      "md5ok": true
-    },
-    {
-      "owner": "🐲玩偶｜4K弹幕",
-      "url": "https://ncstatic-file.clewm.net/rsrc/2026/1117/18/45678ed1358a44f98727c98d82eca819.jpg",
-      "ok": true,
-      "size": 262501,
-      "md5ok": true
-    },
-    {
-      "owner": "💡柠檬｜影视",
-      "url": "https://ncstatic.clewm.net/rsrc/2025/0915/15/e210975c2c794cbc8bb1839b54ac213e.png",
-      "ok": true,
-      "size": 385294,
-      "md5ok": true
-    },
-    {
-      "owner": "emby🎉Boot",
-      "url": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/jar_a7d.jpg",
-      "ok": true,
-      "size": 672014,
+      "size": 7556746,
       "md5ok": true
     }
   ],
