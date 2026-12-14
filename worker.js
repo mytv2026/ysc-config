@@ -48,8 +48,9 @@ function trimJars(text) {
   try {
     const d = JSON.parse(text);
     if (!d || !Array.isArray(d.sites)) return text;
+    const allow = ['d095937888fa4f15887302c42bb4d0c4', 'jar_a7a.jpg', '45678ed1358a44f98727c98d82eca819', 'e210975c2c794cbc8bb1839b54ac213e'];
     for (const s of d.sites) {
-      if (s && s.jar && String(s.jar).indexOf('d095937888fa4f15887302c42bb4d0c4') < 0) delete s.jar;
+      if (s && s.jar && !allow.some((x) => String(s.jar).indexOf(x) >= 0)) delete s.jar;
     }
     return JSON.stringify(d);
   } catch (e) { return text; }
