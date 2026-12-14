@@ -2293,6 +2293,12 @@ export default {
               o.sites = (o.sites || []).filter((x) => x && allow[x.key]);
               o.siteFilterApplied = before + '->' + o.sites.length;
             }
+            if (cc.siteOverrides && typeof cc.siteOverrides === 'object') {
+              for (const x of (o.sites || [])) {
+                const ov = cc.siteOverrides[x.key];
+                if (ov && typeof ov === 'object') Object.assign(x, ov);
+              }
+            }
             body = JSON.stringify(o);
           }
         }

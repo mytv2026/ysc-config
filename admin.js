@@ -199,6 +199,15 @@ export default {
             const raw = String(q.get('v') || '').trim();
             c.siteFilter = raw ? raw.split(/[|,]/).map((x) => x.trim()).filter(Boolean).slice(0, 200) : [];
           }
+          if (p === '/card/overrides') {
+            const raw = String(q.get('v') || '').trim();
+            if (!raw) c.siteOverrides = {};
+            else {
+              const ov = JSON.parse(raw);
+              if (!ov || typeof ov !== 'object' || Array.isArray(ov)) throw new Error('bad overrides');
+              c.siteOverrides = ov;
+            }
+          }
           if (p === '/card/dev') { c.dev = String(q.get('dev') || '').slice(0, 40); }
           if (p === '/card/days') {
             const n = Math.max(0, parseInt(q.get('days') || '0', 10) || 0);
