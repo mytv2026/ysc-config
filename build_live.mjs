@@ -1,5 +1,8 @@
 // 合并多路直播源为一个 m3u：央视/卫视打头，其余归"影视轮播"
 import fs from 'node:fs';
+// 已知坏源：dxhmt 的 9081 端口稳定 404，直接从合并结果里剔除
+const BAD_URL = /(^|\/\/)(tvpull\.dxhmt\.cn)(:|\/)/i;
+const isV6 = (u) => /^[a-z]+:\/\/\[[0-9a-f:]+\]/i.test(u);
 const SRC = [
   { url: 'https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u', group: '' },
   { url: 'https://down.nigx.cn/raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u', group: '其他频道' },
@@ -43,11 +46,13 @@ function parse(text, fallbackGroup) {
       if (!nl.startsWith('#')) { next = nl; break; }
     }
     if (!next || !/^(http|rtmp|rtsp)/.test(next)) continue;
+    if (BAD_URL.test(next)) continue;
     let info = l;
     if (fallbackGroup) {
       if (/group-title="[^"]*"/.test(info)) info = info.replace(/group-title="[^"]*"/, `group-title="${fallbackGroup}"`);
       else info = info.replace('#EXTINF:-1', `#EXTINF:-1 group-title="${fallbackGroup}"`);
     }
+    if (isV6(next)) info = info.replace(/,([^,]*)$/, ',（V6）$1');
     out.push({ info, url: next });
   }
   return out;
