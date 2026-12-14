@@ -1,13 +1,14 @@
 # coding=utf-8
-# 哔哩哔哩 自建源：wbi 签名搜索 + 视频详情 + 720P 直链
+# 哔哩哔哩 自建源：纯标准库，wbi 签名搜索 + 视频详情 + 720P 直链
 import json
 import time
 import random
 import string
 import hashlib
-from urllib.parse import urlencode, quote
+import ssl
+import urllib.request
+import urllib.parse
 
-import requests
 from base.spider import Spider
 
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36'
@@ -16,20 +17,20 @@ TAB = [46, 47, 18, 2, 53, 8, 23, 32, 15, 50, 10, 31, 58, 3, 45, 35, 27, 43, 5, 4
        38, 41, 13, 37, 48, 7, 16, 24, 55, 40, 61, 26, 17, 0, 1, 60, 51, 30, 4, 22, 25, 54, 21, 56, 59, 6, 63, 57, 62,
        11, 36, 20, 34, 44, 52]
 
+_CTX = ssl._create_unverified_context()
+_OPENER = urllib.request.build_opener(urllib.request.HTTPSHandler(context=_CTX))
+
+
+def _get(url, params=None, headers=None, timeout=15):
+    if params:
+        url += ('&' if '?' in url else '?') + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers=headers or {})
+    with _OPENER.open(req, timeout=timeout) as r:
+        return r.read().decode('utf-8', 'ignore')
+
 
 def _clean(s):
     return str(s or '').replace('<em class="keyword">', '').replace('</em>', '').replace('&quot;', '"').replace('&amp;', '&')
-
-
-def _dur(s):
-    try:
-        p = [int(x) for x in str(s).split(':')]
-        n = 0
-        for x in p:
-            n = n * 60 + x
-        return n
-    except Exception:
-        return 0
 
 
 class Spider(Spider):
@@ -39,27 +40,25 @@ class Spider(Spider):
     def init(self, extend=''):
         if extend:
             self.extend = extend
-        self.s = requests.Session()
-        self.s.headers.update({'User-Agent': UA, 'Referer': REF})
         self.cookie = self._buvid()
         self.wbi_key = ''
         self.wbi_ts = 0
 
+    def _hdr(self):
+        return {'User-Agent': UA, 'Referer': REF, 'Cookie': self.cookie}
+
     def _buvid(self):
         try:
-            d = self.s.get('https://api.bilibili.com/x/frontend/finger/spi', timeout=10).json()
+            d = json.loads(_get('https://api.bilibili.com/x/frontend/finger/spi',
+                                headers={'User-Agent': UA}))
             b3 = d['data']['b_3']
             b4 = d['data']['b_4']
             return 'buvid3=%s; buvid4=%s; b_nut=%d' % (b3, b4, int(time.time()))
         except Exception:
             return ''
 
-    def _hdr(self):
-        return {'User-Agent': UA, 'Referer': REF, 'Cookie': self.cookie}
-
     def _json(self, url, params=None):
-        r = self.s.get(url, params=params, headers=self._hdr(), timeout=15)
-        return r.json()
+        return json.loads(_get(url, params=params, headers=self._hdr()))
 
     def _key(self):
         if self.wbi_key and time.time() - self.wbi_ts < 3600:
@@ -78,9 +77,9 @@ class Spider(Spider):
     def _sign(self, params):
         p = dict(params)
         p['wts'] = str(int(time.time()))
-        q = '&'.join('%s=%s' % (k, quote(str(v), safe='')) for k, v in sorted(p.items()))
+        q = '&'.join('%s=%s' % (k, urllib.parse.quote(str(v), safe='')) for k, v in sorted(p.items()))
         p['w_rid'] = hashlib.md5((q + self._key()).encode()).hexdigest()
-        return urlencode(p)
+        return urllib.parse.urlencode(p)
 
     def _search(self, key, pg=1):
         try:
@@ -92,7 +91,7 @@ class Spider(Spider):
         q = self._sign({
             'search_type': 'video', 'keyword': key, 'page': pg, 'page_size': 20,
             'order': 'totalrank', 'duration': 0, 'web_location': 1430654,
-            'qv_id': ''.join(random.choices(string.ascii_letters + string.digits, k=32))
+            'qv_id': ''.join(random.choice(string.ascii_letters + string.digits) for _ in range(32))
         })
         d = self._json('https://api.bilibili.com/x/web-interface/wbi/search/type?' + q)
         if d.get('code') != 0:
@@ -108,6 +107,8 @@ class Spider(Spider):
             pic = x.get('pic') or ''
             if pic.startswith('//'):
                 pic = 'https:' + pic
+            if pic.startswith('http://'):
+                pic = 'https://' + pic[7:]
             out.append({
                 'vod_id': bv,
                 'vod_name': _clean(x.get('title')),
@@ -119,7 +120,7 @@ class Spider(Spider):
         return out
 
     def homeContent(self, filter):
-        ext = self.extend
+        ext = getattr(self, 'extend', '')
         cfg = {}
         if isinstance(ext, dict):
             cfg = ext
@@ -132,7 +133,7 @@ class Spider(Spider):
         j = cfg.get('json')
         if j:
             try:
-                d = self.s.get(j, headers={'User-Agent': UA}, timeout=15).json()
+                d = json.loads(_get(j, headers={'User-Agent': UA}))
                 classes = d.get('class') or []
             except Exception:
                 classes = []
@@ -148,11 +149,13 @@ class Spider(Spider):
                 pic = x.get('pic') or ''
                 if pic.startswith('//'):
                     pic = 'https:' + pic
+                if pic.startswith('http://'):
+                    pic = 'https://' + pic[7:]
                 out.append({
                     'vod_id': x.get('bvid'),
                     'vod_name': _clean(x.get('title')),
                     'vod_pic': pic,
-                    'vod_remarks': _clean(x.get('owner', {}).get('name')),
+                    'vod_remarks': _clean((x.get('owner') or {}).get('name')),
                     'vod_content': _clean(x.get('desc'))
                 })
             return {'list': out}
@@ -191,6 +194,8 @@ class Spider(Spider):
         pic = v.get('pic') or ''
         if pic.startswith('//'):
             pic = 'https:' + pic
+        if pic.startswith('http://'):
+            pic = 'https://' + pic[7:]
         year = ''
         try:
             year = time.strftime('%Y', time.localtime(v.get('pubdate') or 0))
@@ -214,7 +219,8 @@ class Spider(Spider):
         try:
             return self._player(id)
         except Exception:
-            return {'parse': 0, 'playUrl': '', 'url': '', 'header': {'User-Agent': UA, 'Referer': REF}}
+            return {'parse': 0, 'playUrl': '', 'url': '',
+                    'header': {'User-Agent': UA, 'Referer': REF}}
 
     def _player(self, id):
         parts = str(id).split('|')
