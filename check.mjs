@@ -7,9 +7,9 @@ const CONC = 8;
 
 function md5(buf) { return createHash('md5').update(Buffer.from(buf)).digest('hex'); }
 
-async function get(url, asText = false) {
+async function get(url, asText = false, timeout = TIMEOUT) {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), TIMEOUT);
+  const timer = setTimeout(() => ctrl.abort(), timeout);
   try {
     const r = await fetch(url, {
       signal: ctrl.signal,
@@ -52,7 +52,12 @@ for (const s of sites) {
 
 async function checkJar(spec) {
   const [url, md5part] = spec.split(';md5;');
-  const r = await get(url);
+  let r = null;
+  for (let i = 1; i <= 3; i++) {
+    r = await get(url, false, 60000);
+    if (r.ok) break;
+    if (i < 3) await new Promise((z) => setTimeout(z, 1500 * i));
+  }
   if (!r.ok) return { url, ok: false, reason: 'HTTP ' + r.status, size: r.size };
   let digest = null;
   let md5ok = null;

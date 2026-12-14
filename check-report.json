@@ -1,28 +1,45 @@
 {
-  "updateTime": "2026-12-14 13:27 (北京时间)",
-  "checkedAt": "2026-12-14 13:27 (北京时间)",
-  "total": 154,
-  "directOk": 65,
-  "cspCount": 87,
+  "source": "doubao.json",
+  "version": "auto202612141925",
+  "updateTime": "2026-12-14 19:25",
+  "checkedAt": "2026-12-14 19:29 (北京时间)",
+  "total": 156,
+  "directOk": 71,
+  "cspCount": 84,
   "failedPriority": [],
   "failedOther": [
     {
-      "name": "🐯免扫4K ①",
-      "api": "https://meow.668yun.top/api/s/ZYpfL0zwfl8JPrvmGZiFxSbVo2T83fWN/懂片.py",
-      "reason": "HTTP 0 fetch failed"
-    },
-    {
-      "name": "👽免扫4K ②",
-      "api": "https://meow.668yun.top/api/s/unDwdM3nZBachMqnrGmG3bQDcvsubkpb/哔哩影视.py",
-      "reason": "HTTP 0 fetch failed"
+      "name": "[Emby]免扫4K · 外部",
+      "api": "https://gh-proxy.com/https://cfg.m2027.icu/gh/EasyXC/EasyTVbox/main/js/Emby-Easy.js",
+      "reason": "HTTP 404",
+      "attempts": [
+        {
+          "try": 1,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        },
+        {
+          "try": 2,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        },
+        {
+          "try": 3,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        }
+      ]
     }
   ],
   "jars": [
     {
       "owner": "全局spider",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal2.jpg",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg",
       "ok": true,
-      "size": 7556746,
+      "size": 7581608,
       "md5ok": true
     }
   ],
