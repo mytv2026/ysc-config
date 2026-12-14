@@ -1111,8 +1111,12 @@ async function mergeExtras(env, text) {
               continue;
             }
             const idx = d.sites.findIndex((x) => x && x.key === it.key);
-            if (idx >= 0) d.sites[idx] = Object.assign({}, d.sites[idx], it);
-            else d.sites.unshift(it);
+            if (idx >= 0) {
+              const base = d.sites[idx];
+              const merged = Object.assign({}, base, it);
+              if (!merged.jar && base.jar) merged.jar = base.jar;
+              d.sites[idx] = merged;
+            } else d.sites.unshift(it);
           }
           changed = true;
         }
