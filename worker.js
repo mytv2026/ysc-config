@@ -44,6 +44,17 @@ function stampLogo(text, ver) {
   } catch (e) { return text; }
 }
 
+function trimJars(text) {
+  try {
+    const d = JSON.parse(text);
+    if (!d || !Array.isArray(d.sites)) return text;
+    for (const s of d.sites) {
+      if (s && s.jar && String(s.jar).indexOf('d095937888fa4f15887302c42bb4d0c4') < 0) delete s.jar;
+    }
+    return JSON.stringify(d);
+  } catch (e) { return text; }
+}
+
 async function logoVer(env) {
   try {
     const v = await env.CFGLOG.get('logo_ver');
@@ -2098,8 +2109,8 @@ export default {
     }
     const gate = await cardGate(env, request, url);
     if (gate) return gate;
-    const fullMode = url.pathname === '/full' || url.pathname === '/full/' || url.searchParams.get('full') === '1';
-    if (!fullMode) {
+    const liteMode = url.pathname === '/lite' || url.pathname === '/lite/' || url.searchParams.get('lite') === '1';
+    if (liteMode) {
       const lt = await loadLite();
       if (!lt) return new Response('lite config unavailable', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
       let lbody = stampLogo(lt, await logoVer(env));
@@ -2152,7 +2163,7 @@ export default {
     }
     let body;
     try {
-      body = await stampDates(env, stampLogo(await mergeExtras(env, c.text), await logoVer(env)));
+      body = trimJars(await stampDates(env, stampLogo(await mergeExtras(env, c.text), await logoVer(env))));
     } catch (e) {
       if (lastKey) {
         try {
