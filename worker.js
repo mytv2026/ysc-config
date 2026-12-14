@@ -166,7 +166,8 @@ async function cardGate(env, request, url) {
 async function loadConfig() {
   for (const u of MIRRORS) {
     try {
-      const r = await fetch(u, {
+      const uu = u + (u.indexOf('?') >= 0 ? '&' : '?') + 'v=' + Math.floor(Date.now() / 60000);
+      const r = await fetch(uu, {
         headers: { 'user-agent': 'ysc-config-worker' },
         cf: { cacheTtl: 60, cacheEverything: true },
         signal: AbortSignal.timeout(9000)
@@ -2150,7 +2151,7 @@ export default {
     const __browser = /Mozilla\//i.test(__ua)
       && /(Chrome\/|Safari\/|Firefox\/|Edg\/|OPR\/|MiuiBrowser|UCBrowser|Quark|MicroMessenger|HuaweiBrowser|HeyTapBrowser)/i.test(__ua)
       && !/(okhttp|dalvik|exoplayer|mediaplayer|tvbox|vlc|lavf|mxplayer|ijkplayer)/i.test(__ua);
-    if (__browser && (url.pathname === '/' || url.pathname === '/index.html' || url.pathname === '/full' || url.pathname === '/full/' || url.pathname === '/lite' || url.pathname === '/lite/' || url.pathname === '/test' || url.pathname === '/test/' || url.pathname.indexOf('/__cfgv7/') === 0)) {
+    if (__browser && (url.pathname === '/' || url.pathname === '/index.html' || url.pathname === '/full' || url.pathname === '/full/' || url.pathname === '/lite' || url.pathname === '/lite/' || url.pathname === '/test' || url.pathname === '/test/' || url.pathname.indexOf('/__cfgv8/') === 0)) {
       return new Response(BROWSER_PAGE, {
         status: 403,
         headers: {
@@ -2210,7 +2211,7 @@ export default {
     try {
       const cc0 = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
       if (cc0) {
-        cfgKey = new Request('https://cfg.m2027.icu/__cfgv7/' + cc0);
+        cfgKey = new Request('https://cfg.m2027.icu/__cfgv8/' + cc0);
         const h0 = await caches.default.match(cfgKey);
         if (h0) {
           const ua0 = request.headers.get('user-agent') || '';
