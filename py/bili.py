@@ -82,6 +82,12 @@ class Spider(Spider):
         return urlencode(p)
 
     def _search(self, key, pg=1):
+        try:
+            return self._search_inner(key, pg)
+        except Exception:
+            return []
+
+    def _search_inner(self, key, pg=1):
         q = self._sign({
             'search_type': 'video', 'keyword': key, 'page': pg, 'page_size': 20,
             'order': 'totalrank', 'duration': 0, 'web_location': 1430654,
@@ -162,6 +168,12 @@ class Spider(Spider):
         return {'list': self._search(key, pg), 'page': pg, 'pagecount': 9999, 'limit': 20, 'total': 999999}
 
     def detailContent(self, ids):
+        try:
+            return self._detail(ids)
+        except Exception:
+            return {'list': []}
+
+    def _detail(self, ids):
         bvid = str(ids[0]).split('|')[0]
         d = self._json('https://api.bilibili.com/x/web-interface/view', {'bvid': bvid})
         if d.get('code') != 0 or not d.get('data'):
@@ -173,7 +185,7 @@ class Spider(Spider):
             cid = p.get('cid')
             if not cid:
                 continue
-            nm = _clean(p.get('part') or ('P%d' % (i + 1)))
+            nm = _clean(p.get('part') or ('P%d' % (i + 1))).replace('$', ' ').replace('#', ' ')
             eps.append('%s$%s|%s' % (nm, bvid, cid))
         pic = v.get('pic') or ''
         if pic.startswith('//'):
@@ -198,6 +210,12 @@ class Spider(Spider):
         return {'list': [vod]}
 
     def playerContent(self, flag, id, vipFlags):
+        try:
+            return self._player(id)
+        except Exception:
+            return {'parse': 0, 'playUrl': '', 'url': '', 'header': {'User-Agent': UA, 'Referer': REF}}
+
+    def _player(self, id):
         parts = str(id).split('|')
         bvid, cid = parts[0], parts[1] if len(parts) > 1 else ''
         if not cid:
