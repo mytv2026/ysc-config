@@ -47,9 +47,61 @@ class Spider(_Spider):
     def init(self, extend=''):
         if extend:
             self.extend = extend
-        self.cookie = self._buvid()
+        self.cookie = self._cookie()
         self.wbi_key = ''
         self.wbi_ts = 0
+
+    def _cookie(self):
+        parts = []
+        try:
+            ext = getattr(self, 'extend', '')
+            cfg = json.loads(ext) if isinstance(ext, str) and ext.strip().startswith('{') else (ext if isinstance(ext, dict) else {})
+            c = str(cfg.get('cookie') or '')
+            if '=' in c:
+                parts.append(c.strip().strip(';'))
+        except Exception:
+            pass
+        for t in (self._local_cookie(), self._buvid()):
+            if t:
+                parts.append(t.strip().strip(';'))
+        out = []
+        seen = set()
+        for p in '; '.join(parts).split(';'):
+            p = p.strip()
+            if not p or '=' not in p:
+                continue
+            k = p.split('=', 1)[0].strip()
+            if k in seen:
+                continue
+            seen.add(k)
+            out.append(p)
+        return '; '.join(out)
+
+    def _local_cookie(self):
+        texts = []
+        for path in ('/sdcard/TVBox/bili_cookie.txt', '/storage/emulated/0/TVBox/bili_cookie.txt'):
+            try:
+                with open(path, 'r', encoding='utf-8') as f:
+                    texts.append(f.read())
+            except Exception:
+                pass
+        try:
+            texts.append(_get('http://127.0.0.1:9978/file/TVBox/bili_cookie.txt', timeout=3))
+        except Exception:
+            pass
+        for t in texts:
+            t = str(t or '').strip()
+            if not t:
+                continue
+            try:
+                d = json.loads(t)
+                if isinstance(d, dict):
+                    t = str(d.get('cookie') or d.get('Cookie') or '')
+            except Exception:
+                pass
+            if 'SESSDATA=' in t or 'bili_jct=' in t:
+                return t
+        return ''
 
     def _hdr(self):
         return {'User-Agent': UA, 'Referer': REF, 'Cookie': self.cookie}
@@ -235,15 +287,24 @@ class Spider(_Spider):
         if not cid:
             d = self._json('https://api.bilibili.com/x/web-interface/view', {'bvid': bvid})
             cid = str(((d.get('data') or {}).get('cid')) or '')
-        d = self._json('https://api.bilibili.com/x/player/playurl', {
-            'bvid': bvid, 'cid': cid, 'qn': 64, 'fnval': 1, 'fourk': 0,
-            'platform': 'html5', 'high_quality': 1
-        })
-        try:
-            url = d['data']['durl'][0]['url']
-        except Exception:
-            url = ''
-        return {'parse': 0, 'playUrl': '', 'url': url,
+        best_q = 0
+        best_url = ''
+        qns = [112, 80, 64] if 'SESSDATA=' in self.cookie else [64]
+        for qn in qns:
+            d = self._json('https://api.bilibili.com/x/player/playurl', {
+                'bvid': bvid, 'cid': cid, 'qn': qn, 'fnval': 1, 'fourk': 1,
+                'platform': 'pc', 'high_quality': 1
+            })
+            try:
+                q = int((d.get('data') or {}).get('quality') or 0)
+                u = d['data']['durl'][0]['url']
+            except Exception:
+                q, u = 0, ''
+            if u and q >= best_q:
+                best_q, best_url = q, u
+            if q >= qn:
+                break
+        return {'parse': 0, 'playUrl': '', 'url': best_url,
                 'header': {'User-Agent': UA, 'Referer': REF}}
 
     def isVideoFormat(self, url):
