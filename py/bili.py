@@ -289,7 +289,7 @@ class Spider(_Spider):
             cid = str(((d.get('data') or {}).get('cid')) or '')
         best_q = 0
         best_url = ''
-        qns = [112, 80, 64] if 'SESSDATA=' in self.cookie else [64]
+        qns = [120, 112, 80, 64] if 'SESSDATA=' in self.cookie else [64]
         for qn in qns:
             d = self._json('https://api.bilibili.com/x/player/playurl', {
                 'bvid': bvid, 'cid': cid, 'qn': qn, 'fnval': 1, 'fourk': 1,
