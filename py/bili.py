@@ -292,7 +292,7 @@ class Spider(_Spider):
         qns = [120, 112, 80, 64] if 'SESSDATA=' in self.cookie else [64]
         for qn in qns:
             d = self._json('https://api.bilibili.com/x/player/playurl', {
-                'bvid': bvid, 'cid': cid, 'qn': qn, 'fnval': 1, 'fourk': 1,
+                'bvid': bvid, 'cid': cid, 'qn': qn, 'fnval': (129 if qn >= 120 else 1), 'fourk': 1,
                 'platform': 'pc', 'high_quality': 1
             })
             try:
