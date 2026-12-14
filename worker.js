@@ -164,6 +164,95 @@ async function cardGate(env, request, url) {
   return null;
 }
 
+
+/* ================= py 脚本 KV 存储 ================= */
+const PY_TTL = 2592000; // 30 天
+const PY_PLACEHOLDER = '# script temporarily unavailable\n';
+const PY_MIRRORS = [
+  (n) => `https://cdn.jsdelivr.net/gh/mytv2026/ysc-config@main/py/${n}`,
+  (n) => `https://ghfast.top/https://raw.githubusercontent.com/mytv2026/ysc-config/main/py/${n}`,
+  (n) => `https://raw.githubusercontent.com/mytv2026/ysc-config/main/py/${n}`
+];
+
+function pyOk(t) {
+  if (typeof t !== 'string') return false;
+  const v = t.trim();
+  if (!v) return false;
+  if (v === PY_PLACEHOLDER.trim()) return false;
+  if (v.indexOf('# script temporarily unavailable') === 0) return false;
+  if (/^<!doctype|^<html|^\s*\{\s*["']?error|^404:|^Couldn't find/i.test(v)) return false;
+  return true;
+}
+
+async function pyKvGet(env, key) {
+  try { return (env && env.CFGLOG) ? ((await env.CFGLOG.get(key)) || '') : ''; } catch (e) { return ''; }
+}
+
+async function pyFetch(name) {
+  const safe = encodeURIComponent(name);
+  for (const mk of PY_MIRRORS) {
+    const u = mk(safe);
+    try {
+      const r = await fetch(u, {
+        headers: { 'user-agent': 'ysc-config-worker', 'accept': 'text/plain,*/*' },
+        cf: { cacheTtl: 60, cacheEverything: true },
+        signal: AbortSignal.timeout(2500)
+      });
+      if (!r.ok) continue;
+      const t = await r.text();
+      if (pyOk(t)) return t;
+    } catch (e) {}
+  }
+  return '';
+}
+
+async function pyPut(env, name, body) {
+  if (!env || !env.CFGLOG || !pyOk(body)) return false;
+  const jobs = [
+    env.CFGLOG.put('py:' + name, body, { expirationTtl: PY_TTL }).catch(() => {}),
+    env.CFGLOG.put('py_stale:' + name, body).catch(() => {})
+  ];
+  if (name === 'mino.py') jobs.push(env.CFGLOG.put('py_mino', body, { expirationTtl: PY_TTL }).catch(() => {}));
+  await Promise.allSettled(jobs);
+  return true;
+}
+
+function collectPyNames(text) {
+  const names = new Set();
+  const add = (v) => {
+    const re = /(?:^|[/\\])([A-Za-z0-9_.-]+\.py)(?=$|[?#"'\s<>])/g;
+    let m;
+    while ((m = re.exec(String(v)))) names.add(m[1]);
+  };
+  const walk = (v) => {
+    if (typeof v === 'string') add(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+  };
+  try { walk(JSON.parse(text)); } catch (e) {
+    const re = /([A-Za-z0-9_.-]+\.py)/g;
+    let m; while ((m = re.exec(String(text)))) names.add(m[1]);
+  }
+  return [...names];
+}
+
+async function warmPyScripts(env) {
+  if (!env || !env.CFGLOG) return { total: 0, ok: 0 };
+  let text = '';
+  try { text = (await loadConfig()).text || ''; } catch (e) {}
+  const names = collectPyNames(text);
+  let ok = 0;
+  for (let i = 0; i < names.length; i += 6) {
+    await Promise.allSettled(names.slice(i, i + 6).map(async (name) => {
+      try {
+        const body = await pyFetch(name);
+        if (body && await pyPut(env, name, body)) ok++;
+      } catch (e) {}
+    }));
+  }
+  return { total: names.length, ok };
+}
+
 async function loadConfig() {
   for (const u of MIRRORS) {
     try {
@@ -1593,6 +1682,11 @@ function rotBody(ok, existing) {
 export default {
 
   async scheduled(event, env, ctx) {
+    const cron = String((event && event.cron) || '');
+    if (cron === '*/10 * * * *') {
+      try { await warmPyScripts(env); } catch (e) {}
+      return;
+    }
     try {
       const c = await loadConfig();
       const j = JSON.parse(c.text);
@@ -1947,82 +2041,77 @@ export default {
       if (!/^[A-Za-z0-9_.\-\/%]+$/.test(rest)) return new Response('bad', { status: 400 });
       try { rest = decodeURIComponent(rest); } catch (e) { return new Response('bad', { status: 400 }); }
       if (rest.indexOf('..') >= 0 || /[\x00-\x1f]/.test(rest)) return new Response('bad', { status: 400 });
-      const ckey2 = new Request('https://cfg.m2027.icu/__ghcache/' + rest);
-      try { const hit2 = await caches.default.match(ckey2); if (hit2) return hit2; } catch (e) {}
-      const up2 = await fetch('https://raw.githubusercontent.com/' + rest, { headers: { 'user-agent': 'ysc-config-worker' }, cf: { cacheTtl: 86400, cacheEverything: true } });
-      const ab = await up2.arrayBuffer();
-      const ct2 = (up2.headers.get('content-type') || 'application/octet-stream');
-      const resp2 = new Response(ab, {
-        status: up2.status,
-        headers: { 'content-type': ct2, 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=86400' }
+      const urls = [];
+      const m = rest.match(/^([^/]+)\/([^/]+)\/(main|master)\/(.+)$/);
+      if (m) urls.push(`https://cdn.jsdelivr.net/gh/${m[1]}/${m[2]}@${m[3]}/${m[4]}`);
+      urls.push('https://ghfast.top/https://raw.githubusercontent.com/' + rest);
+      urls.push('https://raw.githubusercontent.com/' + rest);
+      for (const u of urls) {
+        try {
+          const up2 = await fetch(u, {
+            headers: { 'user-agent': 'ysc-config-worker' },
+            cf: { cacheTtl: 86400, cacheEverything: true },
+            signal: AbortSignal.timeout(5000)
+          });
+          if (!up2.ok) continue;
+          const ab = await up2.arrayBuffer();
+          if (!ab.byteLength) continue;
+          return new Response(ab, {
+            status: 200,
+            headers: {
+              'content-type': up2.headers.get('content-type') || 'application/octet-stream',
+              'access-control-allow-origin': '*',
+              'cache-control': 'public, max-age=86400'
+            }
+          });
+        } catch (e) {}
+      }
+      return new Response('not found', {
+        status: 404,
+        headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' }
       });
-      if (up2.ok && ab.byteLength) { try { await caches.default.put(ckey2, resp2.clone()); } catch (e) {} }
-      return resp2;
     }
     if (url.pathname.startsWith('/py/') || url.pathname.startsWith('/data/files/py/')) {
       const name = url.pathname.replace(/^\/data\/files\/py\//, '').replace(/^\/py\//, '');
-      if (!/^[A-Za-z0-9_.-]+$/.test(name)) return new Response('bad name', { status: 400 });
-      if (name === 'mino.py') {
-        try {
-          const kv = await env.CFGLOG.get('py_mino');
-          if (kv) return new Response(kv, {
-            headers: {
-              'content-type': 'text/plain; charset=utf-8',
-              'access-control-allow-origin': '*',
-              'cache-control': 'public, max-age=600'
-            }
-          });
-        } catch (e) {}
+      if (!/^[A-Za-z0-9_.-]+$/.test(name)) {
+        return new Response('# bad script name\n', {
+          status: 400,
+          headers: { 'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*' }
+        });
       }
-      const ckey = new Request('https://cfg.m2027.icu/__pycache/' + name);
-      try { const hit = await caches.default.match(ckey); if (hit) return hit; } catch (e) {}
-      const staleKey = new Request('https://cfg.m2027.icu/__pystale/' + name);
-      let body = '';
-      for (let i = 0; i < 2; i++) {
+      let body = await pyKvGet(env, 'py:' + name);
+      if (!pyOk(body) && name === 'mino.py') body = await pyKvGet(env, 'py_mino');
+      let source = 'kv';
+      if (!pyOk(body)) {
+        body = await pyFetch(name);
+        source = 'origin';
+        if (pyOk(body)) await pyPut(env, name, body);
+      }
+      if (!pyOk(body)) {
+        body = await pyKvGet(env, 'py_stale:' + name);
+        if (pyOk(body)) source = 'stale';
+      }
+      if (!pyOk(body)) {
         try {
-          const up = await fetch('https://raw.githubusercontent.com/mytv2026/ysc-config/main/py/' + name, {
-            headers: { 'user-agent': 'ysc-config-worker' },
-            cf: { cacheTtl: 86400, cacheEverything: true }
-          });
-          if (up.ok) {
-            const t = await up.text();
-            if (t) { body = t; break; }
+          const ckey = new Request('https://cfg.m2027.icu/__pycache/' + name);
+          const hit = await caches.default.match(ckey);
+          if (hit) {
+            const t = await hit.text();
+            if (pyOk(t)) { body = t; source = 'cache'; }
           }
         } catch (e) {}
       }
-      if (!body) {
-        try {
-          const st = await caches.default.match(staleKey);
-          if (st) return new Response(st.body, {
-            status: 200,
-            headers: {
-              'content-type': 'text/plain; charset=utf-8',
-              'access-control-allow-origin': '*',
-              'cache-control': 'public, max-age=1800',
-              'x-py-stale': '1'
-            }
-          });
-        } catch (e) {}
-        return new Response('# script temporarily unavailable\n', {
-          status: 200,
-          headers: { 'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=600' }
-        });
-      }
-      const resp = new Response(body, {
-        status: 200,
-        headers: {
-          'content-type': 'text/plain; charset=utf-8',
-          'access-control-allow-origin': '*',
-          'cache-control': 'public, max-age=86400'
-        }
-      });
-      try { await caches.default.put(ckey, resp.clone()); } catch (e) {}
-      try {
-        await caches.default.put(staleKey, new Response(body, {
-          headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=2592000' }
-        }));
-      } catch (e) {}
-      return resp;
+      if (!pyOk(body)) { body = PY_PLACEHOLDER; source = 'placeholder'; }
+      const headers = {
+        'content-type': 'text/plain; charset=utf-8',
+        'access-control-allow-origin': '*',
+        'cache-control': source === 'kv' ? 'public, max-age=300' : 'public, max-age=60',
+        'x-py-source': source
+      };
+      if (source === 'stale' || source === 'cache') headers['x-py-stale'] = '1';
+      if (source === 'cache') headers['x-py-cache'] = '1';
+      if (source === 'placeholder') headers['x-py-placeholder'] = '1';
+      return new Response(body, { status: 200, headers });
     }
     if (/^\/py-[a-z0-9-]+\.json$/.test(url.pathname) || url.pathname === '/py-test.json' || url.pathname === '/py-config.json') {
       const up = await fetch('https://raw.githubusercontent.com/mytv2026/ysc-config/main' + url.pathname, {

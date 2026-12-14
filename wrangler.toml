@@ -1,0 +1,17 @@
+name = "ysc-config"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+account_id = "65cc7671df402dca0a1f868f19685550"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "CFGLOG"
+id = "e6d18f6f11174f9984ad91c3a146958e"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "DB"
+database_id = "95b1a2d0-204b-4f82-b5aa-dfb452e4375a"
+
+[triggers]
+crons = ["*/30 * * * *", "*/10 * * * *"]
