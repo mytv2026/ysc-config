@@ -55,6 +55,7 @@ function trimJars(text) {
         // 控制中心单独用欧歌官方 Config 包，其余站点仍走通用单 jar
         if (s.key === 'config' && s.jar) continue;
         if (/^bili_(wx|new)_/.test(String(s.key || '')) && s.jar) continue;
+        if (/^csp_Bili/.test(String(s.api || '')) && s.jar) continue;
         delete s.jar;
       }
       return JSON.stringify(d);
