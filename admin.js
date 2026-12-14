@@ -472,6 +472,13 @@ export default {
           const sites = await stampNameDates(env, await sitesMerged(env));
           return Response.json({ ok: true, n: sites.length, sites: sites.map((x) => ({ key: (x && x.key) || '', name: (x && x.name) || '', type: x && x.type != null ? x.type : '', api: (x && (x.api || x.ext || '')) || '' })) });
         }
+        if (p === '/site/order/set') {
+          const raw = String(q.get('v') || '').trim();
+          const arr = JSON.parse(raw);
+          if (!Array.isArray(arr)) throw new Error('bad order');
+          await metaSet(env, 'site_order', JSON.stringify(arr.map((x) => String(x || '').trim()).filter(Boolean).slice(0, 1000)));
+          return Response.json({ ok: true, n: arr.length });
+        }
         if (p === '/site/move') {
           const sites = await sitesMerged(env);
           const k3 = q.get('k') || '';
