@@ -58,6 +58,8 @@ const existKeys = new Set();
 for (const s of cfg.sites) {
   const k = normKey(s.key);
   existKeys.add(k);
+  // 保护：自托管 Python 源（cfg.m2027.icu/py/）不跟上游回填，否则会被改回原生壳接口
+  if (/\/py\//.test(String(s.api || ''))) continue;
   const u = up.get(k) || byApi.get(String(s.api || '').trim());
   if (!u) continue;
   for (const f of ['api', 'ext', 'playUrl']) {
@@ -79,6 +81,15 @@ const g = (t) => (parts.find((p) => p.type === t) || {}).value;
 const stamp = `${g('year')}-${g('month')}-${g('day')} ${g('hour')}:${g('minute')}`;
 cfg.updateTime = stamp + ' (北京时间)';
 cfg.version = 'auto' + stamp.replace(/[-: ]/g, '').slice(0, 12);
+
+// 出口兜底：ext 是 http 链接且带中文时统一百分号编码，避免上游塞中文路径导致 400
+const encUrl = (v) => (typeof v === 'string' && /^https?:\/\//i.test(v) && /[^\x00-\x7F]/.test(v))
+  ? v.replace(/[^\x00-\x7F]+/g, (m) => encodeURIComponent(m))
+  : v;
+for (const s of cfg.sites) {
+  const e = encUrl(s.ext);
+  if (e !== s.ext) { s.ext = e; changed++; }
+}
 
 if (changed || appended) {
   // 站点目录里那个带日期的站名，跟着上游变化一起走，别停在旧日子

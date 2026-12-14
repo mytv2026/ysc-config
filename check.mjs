@@ -63,16 +63,27 @@ async function checkJar(spec) {
   return { url, ok: true, size: r.size, md5ok };
 }
 
+async function getRetry(url, asText = true, tries = 3) {
+  const attempts = [];
+  let r = null;
+  for (let i = 1; i <= tries; i++) {
+    r = await get(url, asText);
+    attempts.push({ try: i, status: r.status, ok: r.ok, err: r.err || '' });
+    if (r.ok) break;
+    if (i < tries) await new Promise((z) => setTimeout(z, 1200 * i));
+  }
+  return { r, attempts };
+}
+
 async function checkSite(s) {
   const name = String(s.name || '');
   const api = String(s.api || '');
   const isPriority = PRIORITY.some((t) => name.includes(t));
   if (/^https?:\/\//i.test(api)) {
-    let r = await get(api, true);
-    if (!r.ok) { await new Promise((z) => setTimeout(z, 2000)); r = await get(api, true); }
-    if (!r.ok) return { name, api, ok: false, isPriority, reason: 'HTTP ' + r.status + (r.err ? ' ' + r.err : '') };
-    if (r.size < 50) return { name, api, ok: false, isPriority, reason: '内容过短 ' + r.size + 'B' };
-    return { name, api, ok: true, isPriority, size: r.size };
+    const { r, attempts } = await getRetry(api, true, 3);
+    if (!r.ok) return { name, api, ok: false, isPriority, reason: 'HTTP ' + r.status + (r.err ? ' ' + r.err : ''), attempts };
+    if (r.size < 50) return { name, api, ok: false, isPriority, reason: '内容过短 ' + r.size + 'B', attempts };
+    return { name, api, ok: true, isPriority, size: r.size, attempts };
   }
   return { name, api, ok: null, isPriority, reason: 'csp类，依赖 jar' };
 }
@@ -95,13 +106,15 @@ async function checkSite(s) {
   const badJars = jarResults.filter((j) => !j.ok || j.md5ok === false);
 
   const report = {
+    source: CFG,
+    version: cfg.version || '',
     updateTime: cfg.updateTime,
     checkedAt: new Date(Date.now() + 8 * 3600 * 1000).toISOString().replace('T', ' ').slice(0, 16) + ' (北京时间)',
     total: sites.length,
     directOk: okCount,
     cspCount,
-    failedPriority: failedSites.map(({ name, api, reason }) => ({ name, api, reason })),
-    failedOther: failedOther.map(({ name, api, reason }) => ({ name, api, reason })),
+    failedPriority: failedSites.map(({ name, api, reason, attempts }) => ({ name, api, reason, attempts })),
+    failedOther: failedOther.map(({ name, api, reason, attempts }) => ({ name, api, reason, attempts })),
     jars: jarResults.map((j) => ({ owner: j.owner, url: j.url, ok: j.ok, size: j.size, md5ok: j.md5ok, reason: j.reason })),
     badJars: badJars.length
   };
@@ -111,7 +124,7 @@ async function checkSite(s) {
   const lines = [
     `# 源巡检报告`,
     ``,
-    `- 生成版本：${report.updateTime}`,
+    `- 配置版本：${report.version}（${report.updateTime}）`,
     `- 巡检时间：${report.checkedAt}`,
     `- 站点总数：${report.total}（直链检查 ${report.directOk + failedSites.length}，csp 类依赖 jar ${report.cspCount}）`,
     `- 直链可用：${report.directOk}`,
