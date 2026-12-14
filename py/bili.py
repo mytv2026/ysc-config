@@ -6,10 +6,17 @@ import random
 import string
 import hashlib
 import ssl
+import sys
 import urllib.request
 import urllib.parse
 
-from base.spider import Spider
+sys.path.append('..')
+
+try:
+    from base.spider import Spider as _Spider
+except Exception:
+    class _Spider(object):
+        pass
 
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36'
 REF = 'https://www.bilibili.com/'
@@ -33,7 +40,7 @@ def _clean(s):
     return str(s or '').replace('<em class="keyword">', '').replace('</em>', '').replace('&quot;', '"').replace('&amp;', '&')
 
 
-class Spider(Spider):
+class Spider(_Spider):
     def getName(self):
         return '哔哩哔哩'
 
