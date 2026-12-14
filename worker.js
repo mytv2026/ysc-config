@@ -2086,7 +2086,7 @@ export default {
     const __browser = /Mozilla\//i.test(__ua)
       && /(Chrome\/|Safari\/|Firefox\/|Edg\/|OPR\/|MiuiBrowser|UCBrowser|Quark|MicroMessenger|HuaweiBrowser|HeyTapBrowser)/i.test(__ua)
       && !/(okhttp|dalvik|exoplayer|mediaplayer|tvbox|vlc|lavf|mxplayer|ijkplayer)/i.test(__ua);
-    if (__browser && (url.pathname === '/' || url.pathname === '/index.html' || url.pathname === '/lite' || url.pathname === '/lite/' || url.pathname.indexOf('/__cfgv4/') === 0)) {
+    if (__browser && (url.pathname === '/' || url.pathname === '/index.html' || url.pathname === '/full' || url.pathname === '/full/' || url.pathname === '/lite' || url.pathname === '/lite/' || url.pathname.indexOf('/__cfgv4/') === 0)) {
       return new Response(BROWSER_PAGE, {
         status: 403,
         headers: {
@@ -2098,7 +2098,8 @@ export default {
     }
     const gate = await cardGate(env, request, url);
     if (gate) return gate;
-    if (url.pathname === '/lite' || url.pathname === '/lite/' || url.searchParams.get('lite') === '1') {
+    const fullMode = url.pathname === '/full' || url.pathname === '/full/' || url.searchParams.get('full') === '1';
+    if (!fullMode) {
       const lt = await loadLite();
       if (!lt) return new Response('lite config unavailable', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
       let lbody = stampLogo(lt, await logoVer(env));
