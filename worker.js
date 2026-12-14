@@ -189,6 +189,22 @@ async function loadLite() {
   return '';
 }
 
+async function loadTest() {
+  const u = 'https://raw.githubusercontent.com/mytv2026/ysc-config/main/doubao_test.json';
+  try {
+    const r = await fetch(u, {
+      headers: { 'user-agent': 'ysc-config-worker' },
+      cf: { cacheTtl: 30, cacheEverything: true },
+      signal: AbortSignal.timeout(9000)
+    });
+    if (r.ok) {
+      const t = await r.text();
+      if (t.length > 1000 && t.indexOf('"sites"') > 0) return t;
+    }
+  } catch (e) {}
+  return '';
+}
+
 
 async function selfHeal(text, env) {
   try {
@@ -2106,7 +2122,7 @@ export default {
     const __browser = /Mozilla\//i.test(__ua)
       && /(Chrome\/|Safari\/|Firefox\/|Edg\/|OPR\/|MiuiBrowser|UCBrowser|Quark|MicroMessenger|HuaweiBrowser|HeyTapBrowser)/i.test(__ua)
       && !/(okhttp|dalvik|exoplayer|mediaplayer|tvbox|vlc|lavf|mxplayer|ijkplayer)/i.test(__ua);
-    if (__browser && (url.pathname === '/' || url.pathname === '/index.html' || url.pathname === '/full' || url.pathname === '/full/' || url.pathname === '/lite' || url.pathname === '/lite/' || url.pathname.indexOf('/__cfgv4/') === 0)) {
+    if (__browser && (url.pathname === '/' || url.pathname === '/index.html' || url.pathname === '/full' || url.pathname === '/full/' || url.pathname === '/lite' || url.pathname === '/lite/' || url.pathname === '/test' || url.pathname === '/test/' || url.pathname.indexOf('/__cfgv4/') === 0)) {
       return new Response(BROWSER_PAGE, {
         status: 403,
         headers: {
@@ -2131,6 +2147,32 @@ export default {
           'cache-control': 'no-store, max-age=0',
           'access-control-allow-origin': '*',
           'x-config-mode': 'lite'
+        }
+      });
+    }
+    const testMode = url.pathname === '/test' || url.pathname === '/test/';
+    if (testMode) {
+      const tcode = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
+      let tc = null;
+      try {
+        const row = await env.DB.prepare('SELECT data FROM cards WHERE code = ?').bind(tcode).first();
+        if (row) tc = JSON.parse(row.data);
+      } catch (e) {}
+      if (!tc || String(tc.cfgName || '') !== '测试版9jar') {
+        return new Response('test access denied', { status: 403, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+      }
+      const tt = await loadTest();
+      if (!tt) return new Response('test config unavailable', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+      let tbody = stampLogo(tt, await logoVer(env));
+      tbody = tbody.replace(/https:\/\/raw\.githubusercontent\.com\//g, 'https://cfg.m2027.icu/gh/');
+      tbody = tbody.replace(/https:\/\/cfg\.m2027\.icu\/img(?![a-z0-9_\-])/gi, 'https://img27.icu');
+      try { const o = JSON.parse(tbody); o.name = 'mino影视｜测试版9jar'; tbody = JSON.stringify(o); } catch (e) {}
+      return new Response(tbody, {
+        headers: {
+          'content-type': 'application/json; charset=utf-8',
+          'cache-control': 'no-store, max-age=0',
+          'access-control-allow-origin': '*',
+          'x-config-mode': 'test9jar'
         }
       });
     }
