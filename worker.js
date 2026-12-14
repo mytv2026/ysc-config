@@ -48,9 +48,13 @@ function trimJars(text) {
   try {
     const d = JSON.parse(text);
     if (!d || !Array.isArray(d.sites)) return text;
+    const D095 = 'https://ncstatic-file.clewm.net/rsrc/2026/1122/22/d095937888fa4f15887302c42bb4d0c4.png;md5;e46c1929e35b2d71a2156fdc5f720ec9';
     const allow = ['d095937888fa4f15887302c42bb4d0c4', 'jar_a7a.jpg', '45678ed1358a44f98727c98d82eca819', 'e210975c2c794cbc8bb1839b54ac213e'];
     for (const s of d.sites) {
-      if (s && s.jar && !allow.some((x) => String(s.jar).indexOf(x) >= 0)) delete s.jar;
+      if (!s || !s.jar) continue;
+      // 2062 与 d095 是同一套类，统一改用现成的 d095，省一个包
+      if (String(s.jar).indexOf('2062a4fae276455781c8fecdc35bb5c1') >= 0) { s.jar = D095; continue; }
+      if (!allow.some((x) => String(s.jar).indexOf(x) >= 0)) delete s.jar;
     }
     return JSON.stringify(d);
   } catch (e) { return text; }
