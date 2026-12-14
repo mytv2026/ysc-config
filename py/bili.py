@@ -37,7 +37,8 @@ class Spider(Spider):
         return '哔哩哔哩'
 
     def init(self, extend=''):
-        self.extend = extend or ''
+        if extend:
+            self.extend = extend
         self.s = requests.Session()
         self.s.headers.update({'User-Agent': UA, 'Referer': REF})
         self.cookie = self._buvid()
