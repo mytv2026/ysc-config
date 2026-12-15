@@ -1,8 +1,8 @@
 {
   "source": "doubao.json",
-  "version": "auto202612152000",
-  "updateTime": "2026-12-15 20:00 (北京时间)",
-  "checkedAt": "2026-12-15 20:01 (北京时间)",
+  "version": "auto202612152100",
+  "updateTime": "2026-12-15 21:00 (北京时间)",
+  "checkedAt": "2026-12-15 21:01 (北京时间)",
   "total": 159,
   "directOk": 75,
   "cspCount": 83,
@@ -37,9 +37,9 @@
   "jars": [
     {
       "owner": "全局spider",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_bili_merged.jpg",
       "ok": true,
-      "size": 7581608,
+      "size": 7507007,
       "md5ok": true
     },
     {
