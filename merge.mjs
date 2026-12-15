@@ -111,6 +111,11 @@ for (const s of cfg.sites) {
     const local = 'https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xbpq/hanjutv.json';
     if (s.ext !== local) { s.ext = local; changed++; }
   }
+  // 全站统一走顶层通用 jar，不再给“配置｜中心”单独挂旧 d095
+  if (k === 'config' && Object.prototype.hasOwnProperty.call(s, 'jar')) {
+    delete s.jar;
+    changed++;
+  }
   // 哔哩分类统一走通用 jar 内的真实 Bili / BiliYS 类，避免 Guard 壳在部分设备加载空白
   if (String(s.api || '') === 'csp_BiliGuard') {
     s.api = 'csp_Bili';
