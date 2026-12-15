@@ -116,6 +116,13 @@ for (const s of cfg.sites) {
     delete s.jar;
     changed++;
   }
+  // 这4个B站保留 Guard 接口（用户指定，需要“默认收藏夹”页面）
+  if (/^bili_new_(ys|hj|xq|gq)$/.test(k)) {
+    const want = k === 'bili_new_ys' ? 'csp_BiliYsGuard' : 'csp_BiliGuard';
+    if (s.api !== want) { s.api = want; changed++; }
+    if (Object.prototype.hasOwnProperty.call(s, 'jar')) { delete s.jar; changed++; }
+    continue;
+  }
   // 哔哩分类统一走通用 jar 内的真实 Bili / BiliYS 类，避免 Guard 壳在部分设备加载空白
   if (String(s.api || '') === 'csp_BiliGuard') {
     s.api = 'csp_Bili';
