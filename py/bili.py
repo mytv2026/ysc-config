@@ -1,5 +1,5 @@
 # coding=utf-8
-# 哔哩哔哩 自建源：纯标准库，wbi 签名搜索 + 视频详情 + 720P 直链
+# 哔哩哔哩 自建源：纯标准库，wbi 签名搜索 + 视频详情 + 单文件 MP4 直链（有 cookie 优先 1080P）
 import json
 import time
 import random
@@ -57,6 +57,11 @@ class Spider(_Spider):
             ext = getattr(self, 'extend', '')
             cfg = json.loads(ext) if isinstance(ext, str) and ext.strip().startswith('{') else (ext if isinstance(ext, dict) else {})
             c = str(cfg.get('cookie') or '')
+            if c.startswith('http://') or c.startswith('https://'):
+                try:
+                    c = _get(c, headers={'User-Agent': UA}, timeout=8)
+                except Exception:
+                    c = ''
             if '=' in c:
                 parts.append(c.strip().strip(';'))
         except Exception:
@@ -196,6 +201,15 @@ class Spider(_Spider):
                 classes = d.get('class') or []
             except Exception:
                 classes = []
+        # 过滤“登陆配置/登录配置”这类伪分类，避免被当成关键词搜索
+        clean_classes = []
+        for c in classes:
+            tid = str(c.get('type_id') or '')
+            name = str(c.get('type_name') or '')
+            if tid in ('peizhi', '配置') or '登陆配置' in name or '登录配置' in name:
+                continue
+            clean_classes.append(c)
+        classes = clean_classes
         if not classes and cfg.get('n'):
             classes = [{'type_name': cfg['n'], 'type_id': cfg['n']}]
         return {'class': classes}
@@ -289,15 +303,19 @@ class Spider(_Spider):
             cid = str(((d.get('data') or {}).get('cid')) or '')
         best_q = 0
         best_url = ''
-        qns = [120, 112, 80, 64] if 'SESSDATA=' in self.cookie else [64]
+        # 只用 fnval=1：返回带音轨的单文件 MP4，避免 DASH 视频轨/音频轨分开导致“有声音没画面”
+        # 有登录 cookie 时优先 1080P，其次 720P；无 cookie 时 B 站只给 480P 以下
+        qns = [80, 64, 32] if 'SESSDATA=' in self.cookie else [64, 32, 16]
         for qn in qns:
             d = self._json('https://api.bilibili.com/x/player/playurl', {
-                'bvid': bvid, 'cid': cid, 'qn': qn, 'fnval': (129 if qn >= 120 else 1), 'fourk': 1,
+                'bvid': bvid, 'cid': cid, 'qn': qn, 'fnval': 1, 'fourk': 1,
                 'platform': 'pc', 'high_quality': 1
             })
             try:
-                q = int((d.get('data') or {}).get('quality') or 0)
-                u = d['data']['durl'][0]['url']
+                data = d.get('data') or {}
+                q = int(data.get('quality') or 0)
+                durl = data.get('durl') or []
+                u = durl[0].get('url') if durl else ''
             except Exception:
                 q, u = 0, ''
             if u and q >= best_q:
@@ -305,7 +323,7 @@ class Spider(_Spider):
             if q >= qn:
                 break
         return {'parse': 0, 'playUrl': '', 'url': best_url,
-                'header': {'User-Agent': UA, 'Referer': REF}}
+                'header': {'User-Agent': UA, 'Referer': REF, 'Cookie': self.cookie}}
 
     def isVideoFormat(self, url):
         return False
