@@ -30,6 +30,6 @@ jobs:
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
             echo "CLOUDFLARE_API_TOKEN 未配置，跳过部署"
-            exit 1
+            exit 0
           fi
           npx wrangler@4 deploy
