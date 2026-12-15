@@ -1982,7 +1982,7 @@ export default {
       const c = await loadConfig();
       let sites = 0, updated = '';
       try { const j = JSON.parse(c.text); sites = (j.sites || []).length; updated = j.updateTime || ''; } catch (e) {}
-      return Response.json({ ok: true, sites, updated, source: c.source });
+      return Response.json({ ok: true, sites, updated, source: c.source }, { headers: { 'x-build': 'reset-284ebc5' } });
     }
     if (url.pathname === '/live/yang.m3u' || url.pathname === '/live/yonsm.m3u') {
       const yk = url.pathname === '/live/yang.m3u' ? 'live_yang' : 'live_yonsm';
