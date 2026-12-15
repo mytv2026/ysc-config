@@ -1846,8 +1846,9 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     // 已关闭的测试入口：主分支与历史提交快照统一 410，避免旧快照继续泄露配置
-    const __testPath = url.pathname.replace(/\/\.\//g, '/').replace(/\/+/g, '/');
-    if (/^\/gh\/mytv2026\/ysc-config\/(?:main|master|[0-9a-f]{7,40})\/doubao_(?:beta|beta2|tv_test)\.json$/i.test(__testPath)
+    let __testPath = url.pathname.replace(/\/\.\//g, '/').replace(/\/+/g, '/');
+    try { __testPath = decodeURIComponent(__testPath); } catch (e) {}
+    if (/^\/gh\/mytv2026\/ysc-config\/(?:main|master|[0-9a-f]{7,40})\/doubao_(?:beta|beta2|tv_test|test)\.json$/i.test(__testPath)
         || __testPath === '/beta' || __testPath === '/beta/') {
       return new Response('test entry closed', {
         status: 410,
@@ -2188,11 +2189,11 @@ export default {
       return new Response('gone', { status: 410, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
     }
     if (url.pathname.startsWith('/gh/')) {
-      let rest = url.pathname.slice(4);
+      let rest = __testPath.slice(4);
       const semi = rest.indexOf(';md5;');
       if (semi > 0) rest = rest.slice(0, semi);
       if (!/^[A-Za-z0-9_.\-\/%]+$/.test(rest)) return new Response('bad', { status: 400 });
-      try { rest = decodeURIComponent(rest); } catch (e) { return new Response('bad', { status: 400 }); }
+      if (rest.indexOf('%') >= 0) return new Response('bad', { status: 400 });
       if (rest.indexOf('..') >= 0 || /[\x00-\x1f]/.test(rest)) return new Response('bad', { status: 400 });
       const urls = [];
       const m = rest.match(/^([^/]+)\/([^/]+)\/(main|master)\/(.+)$/);

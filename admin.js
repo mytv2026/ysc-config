@@ -155,6 +155,25 @@ export default {
           const mode = await metaGet(env, 'mode', 'card');
           return Response.json({ mode, cards: await cards(env) });
         }
+        if (p === '/cache/ghclear') {
+          if (!env.CFGLOG) return Response.json({ ok: false, err: 'no kv' }, { status: 500 });
+          let cursor = undefined;
+          let deleted = 0;
+          let scanned = 0;
+          do {
+            const opts = { prefix: '__ghcache' };
+            if (cursor) opts.cursor = cursor;
+            const r = await env.CFGLOG.list(opts);
+            const keys = (r && r.keys) || [];
+            for (const k of keys) {
+              await env.CFGLOG.delete(k.name);
+              deleted++;
+            }
+            scanned += keys.length;
+            cursor = r && r.list_complete ? null : (r && r.cursor);
+          } while (cursor);
+          return Response.json({ ok: true, deleted, scanned });
+        }
         if (p === '/card/new') {
           const A = 'ABCDEFGHJKLMNPQRSTUVWXY23456789';
           const g = (n) => Array.from({ length: n }, () => A[Math.floor(Math.random() * A.length)]).join('');
