@@ -1,53 +1,27 @@
 {
   "source": "doubao.json",
-  "version": "auto202612152100",
-  "updateTime": "2026-12-15 21:00 (北京时间)",
-  "checkedAt": "2026-12-15 21:01 (北京时间)",
-  "total": 159,
-  "directOk": 75,
-  "cspCount": 83,
+  "version": "auto202612152155",
+  "updateTime": "2026-12-15 21:55 (北京时间)",
+  "checkedAt": "2026-12-15 22:00 (北京时间)",
+  "total": 156,
+  "directOk": 85,
+  "cspCount": 71,
   "failedPriority": [],
-  "failedOther": [
-    {
-      "name": "极限🆑影院",
-      "api": "https://fastlink.cokey.xyz/f/5lO2Fd/%E6%9E%81%E5%BD%B1.js",
-      "reason": "HTTP 567",
-      "attempts": [
-        {
-          "try": 1,
-          "status": 567,
-          "ok": false,
-          "err": ""
-        },
-        {
-          "try": 2,
-          "status": 567,
-          "ok": false,
-          "err": ""
-        },
-        {
-          "try": 3,
-          "status": 567,
-          "ok": false,
-          "err": ""
-        }
-      ]
-    }
-  ],
+  "failedOther": [],
   "jars": [
     {
       "owner": "全局spider",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_bili_merged.jpg",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg",
       "ok": true,
-      "size": 7507007,
+      "size": 7581608,
       "md5ok": true
     },
     {
-      "owner": "ebmy🎉Two能Box",
-      "url": "http://47.94.247.112:2468/emby/spider3.jar?v=83e07fbdf15c",
+      "owner": "🐲配置｜中心 · 内置",
+      "url": "https://ncstatic-file.clewm.net/rsrc/2026/1122/22/d095937888fa4f15887302c42bb4d0c4.png",
       "ok": true,
-      "size": 672014,
-      "md5ok": null
+      "size": 1126692,
+      "md5ok": true
     }
   ],
   "badJars": 0
