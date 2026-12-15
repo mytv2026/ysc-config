@@ -1,39 +1,13 @@
 {
   "source": "doubao.json",
-  "version": "auto202612150833",
-  "updateTime": "2026-12-15 08:33 (北京时间)",
-  "checkedAt": "2026-12-15 08:33 (北京时间)",
-  "total": 157,
+  "version": "auto202612150841",
+  "updateTime": "2026-12-15 08:41 (北京时间)",
+  "checkedAt": "2026-12-15 08:41 (北京时间)",
+  "total": 156,
   "directOk": 71,
   "cspCount": 85,
   "failedPriority": [],
-  "failedOther": [
-    {
-      "name": "[Emby]免扫4K · 外部",
-      "api": "https://gh-proxy.com/https://cfg.m2027.icu/gh/EasyXC/EasyTVbox/main/js/Emby-Easy.js",
-      "reason": "HTTP 404",
-      "attempts": [
-        {
-          "try": 1,
-          "status": 404,
-          "ok": false,
-          "err": ""
-        },
-        {
-          "try": 2,
-          "status": 404,
-          "ok": false,
-          "err": ""
-        },
-        {
-          "try": 3,
-          "status": 404,
-          "ok": false,
-          "err": ""
-        }
-      ]
-    }
-  ],
+  "failedOther": [],
   "jars": [
     {
       "owner": "全局spider",

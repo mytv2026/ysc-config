@@ -18,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -38,10 +40,26 @@ jobs:
         continue-on-error: true
         run: node check.mjs
 
-      - name: 提交巡检报告
+      - name: 提交配置与巡检报告
         run: |
           git config user.name "ysc-bot"
-          git config user.email "bot@users.noreply.github.com"
+          git config user.email "bot@m2027.icu"
           git add -A
-          git diff --cached --quiet || git commit -m "check: $(date -u '+%Y-%m-%d %H:%M UTC')"
-          git push
+          if git diff --cached --quiet; then
+            echo "no change"
+            exit 0
+          fi
+          git commit -m "sync: $(date -u '+%Y-%m-%dT%H:%M:%SZ')"
+          pushed=0
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then
+              pushed=1
+              break
+            fi
+            echo "push retry $i"
+            sleep 10
+          done
+          if [ "$pushed" != "1" ]; then
+            echo "push failed after retries"
+            exit 1
+          fi

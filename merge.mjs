@@ -91,6 +91,18 @@ for (const s of cfg.sites) {
   if (e !== s.ext) { s.ext = e; changed++; }
 }
 
+// 收尾修正：上游会反复覆盖这两个站，出口统一兜住
+for (const s of cfg.sites) {
+  const k = String(s.key || '');
+  if (k === '金牌影视') {
+    if (s.ext !== 'https://m.sizhengxt.com') { s.ext = 'https://m.sizhengxt.com'; changed++; }
+  }
+  if (k === 'ge_tengxun' && Object.prototype.hasOwnProperty.call(s, 'ext')) {
+    delete s.ext;
+    changed++;
+  }
+}
+
 if (changed || appended) {
   // 站点目录里那个带日期的站名，跟着上游变化一起走，别停在旧日子
   const day = stamp.slice(0, 10).replace(/-/g, '');

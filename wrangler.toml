@@ -14,4 +14,4 @@ database_name = "DB"
 database_id = "95b1a2d0-204b-4f82-b5aa-dfb452e4375a"
 
 [triggers]
-crons = ["*/30 * * * *", "*/10 * * * *"]
+crons = ["*/30 * * * *", "*/10 * * * *", "0 * * * *"]

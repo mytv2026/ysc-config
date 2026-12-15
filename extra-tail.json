@@ -36,15 +36,6 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
-  },
-  {
-   "key": "emby_easy",
-   "name": "[Emby]免扫4K",
-   "type": 3,
-   "api": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/js/Emby-Easy.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
   }
  ]
 }

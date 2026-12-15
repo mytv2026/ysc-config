@@ -165,6 +165,57 @@ async function cardGate(env, request, url) {
 }
 
 
+/* ================= 通用 KV 缓存工具 ================= */
+const CFG_TTL = 300;       // 配置缓存 5 分钟
+const LM3U_TTL = 21600;    // 直播列表缓存 6 小时
+
+async function kvRead(env, key) {
+  try {
+    if (!env || !env.CFGLOG) return { ok: false, value: '' };
+    return { ok: true, value: (await env.CFGLOG.get(key)) || '' };
+  } catch (e) {
+    return { ok: false, value: '' };
+  }
+}
+
+function cfgUpdated(body) {
+  try {
+    const m = String(JSON.parse(body).updateTime || '').match(/\d{4}-\d{2}-\d{2} \d{2}:\d{2}/);
+    return m ? m[0] + ' (北京时间)' : '';
+  } catch (e) { return ''; }
+}
+
+function cfgOk(body) {
+  try {
+    const d = JSON.parse(body);
+    return !!(d && Array.isArray(d.sites) && d.sites.length > 10);
+  } catch (e) { return false; }
+}
+
+function m3uOk(body) {
+  return typeof body === 'string' && body.length > 1000 && body.indexOf('#EXTM3U') === 0 && body.indexOf('#EXTINF') > 0;
+}
+
+function cfgResponse(body, source, stale) {
+  const headers = {
+    'content-type': 'application/json; charset=utf-8',
+    'cache-control': 'no-store, max-age=0',
+    'access-control-allow-origin': '*',
+    'x-config-source': source
+  };
+  const up = cfgUpdated(body);
+  if (up) headers['x-config-updated'] = up;
+  if (stale) headers['x-config-stale'] = '1';
+  return new Response(body, { headers });
+}
+
+function robotReject() {
+  return new Response(JSON.stringify({ status: 'error', error: 'token_rejected', msg: '请用播放器打开' }), {
+    status: 403,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
+  });
+}
+
 /* ================= py 脚本 KV 存储 ================= */
 const PY_TTL = 2592000; // 30 天
 const PY_PLACEHOLDER = '# script temporarily unavailable\n';
@@ -325,6 +376,25 @@ async function selfHeal(text, env) {
     });
     await cache.put(key, new Response('1', { headers: { 'Cache-Control': 'max-age=21600' } }));
   } catch (e) {}
+}
+
+
+async function dispatchSync(env) {
+  if (!env || !env.GH_TOKEN) return false;
+  try {
+    const r = await fetch('https://api.github.com/repos/mytv2026/ysc-config/actions/workflows/sync.yml/dispatches', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + env.GH_TOKEN,
+        'Accept': 'application/vnd.github+json',
+        'User-Agent': 'ysc-cron',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ ref: 'main' }),
+      signal: AbortSignal.timeout(15000)
+    });
+    return r.ok;
+  } catch (e) { return false; }
 }
 
 
@@ -1172,16 +1242,43 @@ async function buildM3u(extraGroups) {
   return rows.join('\n') + '\n';
 }
 
-async function liveM3u(extra) {
-  const cache = caches.default;
-  const key = new Request('https://cfg.m2027.icu/__lm3u/v14/' + (extra ? 'all' : 'core'));
-  try { const hit = await cache.match(key); if (hit) return await hit.text(); } catch (e) {}
-  const body = await buildM3u();
-  try { await cache.put(key, new Response(body, { headers: { 'cache-control': 'max-age=1800' } })); } catch (e) {}
+async function liveM3u(extra, env) {
+  const name = extra ? 'all' : 'core';
+  const kvKey = 'lm3u:v14:' + name;
+  const staleKey = 'lm3u_stale:v14:' + name;
+  const cacheKey = new Request('https://cfg.m2027.icu/__lm3u/v14/' + name);
+  let stale = '';
+  const primary = await kvRead(env, kvKey);
+  if (m3uOk(primary.value)) return primary.value;
+  const st = await kvRead(env, staleKey);
+  if (st.ok && m3uOk(st.value)) stale = st.value;
+  // 读 KV 失败且已有 stale：直接返回 stale，不再回源
+  if (!primary.ok && stale) return stale;
+  let body = '';
+  try {
+    body = await buildM3u(extra);
+  } catch (e) { body = ''; }
+  if (!body) {
+    if (stale) return stale;
+    try { const hit = await caches.default.match(cacheKey); if (hit) return await hit.text(); } catch (e) {}
+    return '#EXTM3U\n';
+  }
+  if (env && env.CFGLOG) {
+    const jobs = [
+      env.CFGLOG.put(kvKey, body, { expirationTtl: LM3U_TTL }).catch(() => {}),
+      env.CFGLOG.put(staleKey, body).catch(() => {})
+    ];
+    await Promise.allSettled(jobs);
+  }
+  try {
+    await caches.default.put(cacheKey, new Response(body, {
+      headers: { 'cache-control': 'max-age=1800', 'content-type': 'audio/x-mpegurl; charset=utf-8' }
+    }));
+  } catch (e) {}
   return body;
 }
-async function liveTxt(extra) {
-  const m3u = await liveM3u(extra);
+async function liveTxt(extra, env) {
+  const m3u = await liveM3u(extra, env);
   const out = [];
   let group = '';
   let name = '';
@@ -1683,6 +1780,10 @@ export default {
 
   async scheduled(event, env, ctx) {
     const cron = String((event && event.cron) || '');
+    if (cron === '0 * * * *') {
+      try { await dispatchSync(env); } catch (e) {}
+      return;
+    }
     if (cron === '*/10 * * * *') {
       try { await warmPyScripts(env); } catch (e) {}
       return;
@@ -1900,13 +2001,13 @@ export default {
       return new Response(body, { headers: { 'content-type': 'audio/x-mpegurl; charset=utf-8', 'cache-control': 'public, max-age=600', 'access-control-allow-origin': '*' } });
     }
     if (url.pathname === '/live91.m3u' || url.pathname === '/live91-all.m3u') {
-      let body = await liveM3u(url.pathname.endsWith('all.m3u'));
+      let body = await liveM3u(url.pathname.endsWith('all.m3u'), env);
       body += core7Body('hd');
       try { if (ctx) ctx.waitUntil(prewarm91(env, ctx)); } catch (e) {}
       return new Response(body, { headers: { 'content-type': 'audio/x-mpegurl; charset=utf-8', 'cache-control': 'public, max-age=1800', 'access-control-allow-origin': '*' } });
     }
     if (url.pathname === '/live91.txt' || url.pathname === '/live91-all.txt') {
-      const body = await liveTxt(url.pathname.endsWith('all.txt'));
+      const body = await liveTxt(url.pathname.endsWith('all.txt'), env);
       return new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=600', 'access-control-allow-origin': '*' } });
     }
     if (url.pathname === '/cctv/t') {
@@ -2297,49 +2398,68 @@ export default {
         }
       });
     }
-    let cfgKey = null;
-    try {
-      const cc0 = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
-      if (cc0) {
-        cfgKey = new Request('https://cfg.m2027.icu/__cfgv13/' + cc0);
-        const h0 = await caches.default.match(cfgKey);
-        if (h0) {
-          const ua0 = request.headers.get('user-agent') || '';
-          if (/curl|wget|python|headless|postman|scrapy|httpie/i.test(ua0)) {
-            return new Response(JSON.stringify({ status: 'error', error: 'token_rejected', msg: '请用播放器打开' }), { status: 403, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
-          }
-          return h0;
-        }
-      }
-    } catch (e) {}
     let ccNow = '';
-    let lastKey = null;
+    let cfgKey = '';
+    let cfgStaleKey = '';
+    let cfgStale = '';
+    let cfgRobot = false;
     try {
       ccNow = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
-      if (ccNow) lastKey = new Request('https://cfg.m2027.icu/__cfglast/' + ccNow);
-    } catch (e) { ccNow = ''; }
+      if (ccNow) {
+        cfgKey = 'cfg:' + ccNow;
+        cfgStaleKey = 'cfg_stale:' + ccNow;
+        const ua0 = request.headers.get('user-agent') || '';
+        cfgRobot = /curl|wget|python|headless|postman|scrapy|httpie/i.test(ua0);
+        const primary = await kvRead(env, cfgKey);
+        if (primary.value && cfgOk(primary.value)) {
+          if (cfgRobot) return robotReject();
+          return cfgResponse(primary.value, 'kv');
+        }
+        const st = await kvRead(env, cfgStaleKey);
+        if (st.ok && cfgOk(st.value)) cfgStale = st.value;
+        // 读 KV 失败且已有 stale：直接返回 stale
+        if (!primary.ok && cfgStale) {
+          if (cfgRobot) return robotReject();
+          return cfgResponse(cfgStale, 'kv-stale', true);
+        }
+        // KV 不可用、stale 也没有时，才用 Cache API 做最后兜底
+        if (!primary.ok && !cfgStale) {
+          try {
+            const h0 = await caches.default.match(new Request('https://cfg.m2027.icu/__cfgv13/' + ccNow));
+            if (h0) {
+              if (cfgRobot) return robotReject();
+              return h0;
+            }
+          } catch (e) {}
+        }
+      }
+    } catch (e) { ccNow = ''; cfgKey = ''; cfgStaleKey = ''; cfgStale = ''; }
     let c = await loadConfig();
     if (c.source === 'fallback') c = await loadConfig();
-    if (c.source === 'fallback' && lastKey) {
-      try {
-        const last = await caches.default.match(lastKey);
-        if (last) return new Response(last.body, {
-          headers: {
-            'content-type': 'application/json; charset=utf-8',
-            'cache-control': 'public, max-age=300',
-            'access-control-allow-origin': '*',
-            'x-config-stale': '1'
-          }
-        });
-      } catch (e) {}
+    if (c.source === 'fallback') {
+      if (cfgStale) return cfgResponse(cfgStale, 'kv-stale', true);
+      if (ccNow) {
+        try {
+          const last = await caches.default.match(new Request('https://cfg.m2027.icu/__cfglast/' + ccNow));
+          if (last) return new Response(last.body, {
+            headers: {
+              'content-type': 'application/json; charset=utf-8',
+              'cache-control': 'public, max-age=300',
+              'access-control-allow-origin': '*',
+              'x-config-stale': '1'
+            }
+          });
+        } catch (e) {}
+      }
     }
     let body;
     try {
       body = trimJars(await stampDates(env, stampLogo(await mergeExtras(env, c.text), await logoVer(env))));
     } catch (e) {
-      if (lastKey) {
+      if (cfgStale) return cfgResponse(cfgStale, 'kv-stale', true);
+      if (ccNow) {
         try {
-          const last = await caches.default.match(lastKey);
+          const last = await caches.default.match(new Request('https://cfg.m2027.icu/__cfglast/' + ccNow));
           if (last) return new Response(last.body, {
             headers: {
               'content-type': 'application/json; charset=utf-8',
@@ -2403,20 +2523,15 @@ export default {
       if (m) updated = m[0] + ' (北京时间)';
     } catch (e) {}
     if (ctx && ctx.waitUntil) ctx.waitUntil(selfHeal(c.text, env));
-    if (lastKey && c.source !== 'fallback' && ctx && ctx.waitUntil) {
+    if (cfgKey && cfgStaleKey && c.source !== 'fallback') {
+      const writes = [];
+      if (env && env.CFGLOG) {
+        writes.push(env.CFGLOG.put(cfgKey, body, { expirationTtl: CFG_TTL }).catch(() => {}));
+        writes.push(env.CFGLOG.put(cfgStaleKey, body).catch(() => {}));
+      }
+      // Cache API 只保留最后一层兜底
       try {
-        ctx.waitUntil(caches.default.put(lastKey, new Response(body, {
-          headers: {
-            'content-type': 'application/json; charset=utf-8',
-            'cache-control': 'public, max-age=604800',
-            'access-control-allow-origin': '*'
-          }
-        })));
-      } catch (e) {}
-    }
-    if (cfgKey && ctx && ctx.waitUntil) {
-      try {
-        const cached = new Response(body, {
+        writes.push(caches.default.put(new Request('https://cfg.m2027.icu/__cfgv13/' + ccNow), new Response(body, {
           headers: {
             'content-type': 'application/json; charset=utf-8',
             'cache-control': 'public, max-age=60',
@@ -2424,9 +2539,19 @@ export default {
             'x-config-source': c.source,
             'x-config-updated': updated
           }
-        });
-        ctx.waitUntil(caches.default.put(cfgKey, cached));
+        })));
+        writes.push(caches.default.put(new Request('https://cfg.m2027.icu/__cfglast/' + ccNow), new Response(body, {
+          headers: {
+            'content-type': 'application/json; charset=utf-8',
+            'cache-control': 'public, max-age=604800',
+            'access-control-allow-origin': '*'
+          }
+        })));
       } catch (e) {}
+      if (writes.length) {
+        if (ctx && ctx.waitUntil) ctx.waitUntil(Promise.allSettled(writes));
+        else await Promise.allSettled(writes);
+      }
     }
     return new Response(body, {
       headers: {
