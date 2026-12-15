@@ -1846,6 +1846,31 @@ export default {
         headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*' }
       });
     }
+    // 极影 HTTPS 代理：上游只有 HTTP，这里转成 HTTPS 给电视端用
+    if (url.pathname.startsWith('/cms/')) {
+      const upPath = url.pathname.slice(4);
+      if (!/^\/api\.php\//.test(upPath)) {
+        return new Response('bad cms path', { status: 400, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+      }
+      try {
+        const up = 'http://cmsyun2.qijiyun.vip' + upPath + url.search;
+        const r = await fetch(up, {
+          headers: { 'user-agent': 'okhttp/3.12.11' },
+          cf: { cacheTtl: 30, cacheEverything: true },
+          signal: AbortSignal.timeout(15000)
+        });
+        return new Response(r.body, {
+          status: r.status,
+          headers: {
+            'content-type': upPath.indexOf('/api.php/') === 0 ? 'application/json; charset=utf-8' : (r.headers.get('content-type') || 'application/octet-stream'),
+            'access-control-allow-origin': '*',
+            'cache-control': 'no-store, max-age=0'
+          }
+        });
+      } catch (e) {
+        return new Response('cms upstream error', { status: 502, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+      }
+    }
     if (url.pathname === '/dc' || url.pathname === '/dc.json') {
       const code = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
       const list = [];
