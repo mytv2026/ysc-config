@@ -59,7 +59,7 @@ for (const s of cfg.sites) {
   const k = normKey(s.key);
   existKeys.add(k);
   // 「MTV」测试 Guard 登录，保留它的 MV ext，避免被上游普通 Bili 的 ext 覆盖
-  const keepBiliGuardExt = k === 'MTV' || k === '演唱';
+  const keepBiliGuardExt = k === 'MTV' || k === '演唱' || k === '歌曲';
   // 保护：自托管 Python 源（cfg.m2027.icu/py/）不跟上游回填，否则会被改回原生壳接口
   if (/\/py\//.test(String(s.api || ''))) continue;
   const u = up.get(k) || byApi.get(String(s.api || '').trim());
@@ -120,7 +120,7 @@ for (const s of cfg.sites) {
     changed++;
   }
   // 「MTV」以及4个主流B站保留 Guard 接口（用户指定，需要登录态/默认收藏夹）
-  if (/^(bili_new_(ys|hj|xq|gq)|MTV)$/.test(k)) {
+  if (/^(bili_new_(ys|hj|xq|gq)|MTV|歌曲)$/.test(k)) {
     const want = k === 'bili_new_ys' ? 'csp_BiliYsGuard' : 'csp_BiliGuard';
     if (s.api !== want) { s.api = want; changed++; }
     if (Object.prototype.hasOwnProperty.call(s, 'jar')) { delete s.jar; changed++; }
