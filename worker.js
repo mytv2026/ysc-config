@@ -2408,6 +2408,30 @@ export default {
         }
       });
     }
+    // 混合测试版：同一张卡，独立配置，不影响主配置
+    if (url.pathname === '/beta' || url.pathname === '/beta/') {
+      let bt = '';
+      try { bt = await loadTest('doubao_beta.json'); } catch (e) { bt = ''; }
+      if (!bt) {
+        return new Response('beta config unavailable', {
+          status: 503,
+          headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' }
+        });
+      }
+      let bbody = stampLogo(bt, await logoVer(env));
+      bbody = bbody.replace(/https:\/\/raw\.githubusercontent\.com\//g, 'https://cfg.m2027.icu/gh/');
+      bbody = bbody.replace(/https:\/\/cfg\.m2027\.icu\/img(?![a-z0-9_\-])/gi, 'https://img27.icu');
+      try { const o = JSON.parse(bbody); o.name = 'mino影视｜测试版·PY+jar'; bbody = JSON.stringify(o); } catch (e) {}
+      return new Response(bbody, {
+        headers: {
+          'content-type': 'application/json; charset=utf-8',
+          'cache-control': 'no-store, max-age=0',
+          'access-control-allow-origin': '*',
+          'x-config-mode': 'beta'
+        }
+      });
+    }
+
     let ccNow = '';
     let cfgKey = '';
     let cfgStaleKey = '';
