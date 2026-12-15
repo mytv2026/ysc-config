@@ -701,7 +701,7 @@
       "key": "演唱",
       "name": "🅰️演唱┃哔哩 · 内置",
       "type": 3,
-      "api": "csp_Bili",
+      "api": "csp_BiliGuard",
       "searchable": 0,
       "quickSearch": 0,
       "filterable": 0,

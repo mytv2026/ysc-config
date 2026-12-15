@@ -58,11 +58,14 @@ const existKeys = new Set();
 for (const s of cfg.sites) {
   const k = normKey(s.key);
   existKeys.add(k);
+  // 「演唱」测试 Guard 登录，保留本地分类 ext，避免被上游普通 Bili 的 ext 覆盖
+  const keepBiliGuardExt = k === '演唱';
   // 保护：自托管 Python 源（cfg.m2027.icu/py/）不跟上游回填，否则会被改回原生壳接口
   if (/\/py\//.test(String(s.api || ''))) continue;
   const u = up.get(k) || byApi.get(String(s.api || '').trim());
   if (!u) continue;
   for (const f of ['api', 'ext', 'playUrl']) {
+    if (keepBiliGuardExt && f === 'ext') continue;
     const uv = u[f];
     if (uv == undefined || uv === '' || String(uv) === String(s[f] ?? '')) continue;
     // 保护：不覆盖人工置空/自托管 jar 相关；只跟上游的接口字段
@@ -116,8 +119,8 @@ for (const s of cfg.sites) {
     delete s.jar;
     changed++;
   }
-  // 这4个B站保留 Guard 接口（用户指定，需要“默认收藏夹”页面）
-  if (/^bili_new_(ys|hj|xq|gq)$/.test(k)) {
+  // 4个主流B站，以及「演唱」测试站，保留 Guard 接口（用户指定，需要登录态/默认收藏夹）
+  if (/^(bili_new_(ys|hj|xq|gq)|演唱)$/.test(k)) {
     const want = k === 'bili_new_ys' ? 'csp_BiliYsGuard' : 'csp_BiliGuard';
     if (s.api !== want) { s.api = want; changed++; }
     if (Object.prototype.hasOwnProperty.call(s, 'jar')) { delete s.jar; changed++; }
