@@ -1,5 +1,6 @@
 // 合并多路直播源为一个 m3u：央视/卫视打头，其余归"影视轮播"
 import fs from 'node:fs';
+if (fs.existsSync('SYNC_FREEZE')) { console.log('SYNC_FREEZE: 配置已冻结，跳过直播合并'); process.exit(0); }
 // 已知坏源：dxhmt 的 9081 端口稳定 404，直接从合并结果里剔除
 const BAD_URL = /(^|\/\/)(tvpull\.dxhmt\.cn)(:|\/)/i;
 const isV6 = (u) => /^[a-z]+:\/\/\[[0-9a-f:]+\]/i.test(u);

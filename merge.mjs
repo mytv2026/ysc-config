@@ -1,6 +1,7 @@
 // 每日增量缝合：以现有 doubao.json 为骨架（保顺序、保删站、保改名、保自托管 jar）
 // 只从上游更新已有站的 api / ext / playUrl；上游新增的站追加到末尾。
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+if (existsSync('SYNC_FREEZE')) { console.log('SYNC_FREEZE: 配置已冻结，跳过缝合'); process.exit(0); }
 
 const SOURCE_A = 'https://9280.kstore.vip/aiwex.json';
 const SOURCE_B = 'https://o.nxog.top/m/111.php?ou=%E5%85%AC%E4%BC%97%E5%8F%B7%E6%AC%A7%E6%AD%8Capp&mz=index&jar=index&123&b=';
