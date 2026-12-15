@@ -106,6 +106,11 @@ for (const s of cfg.sites) {
     s.api = 'csp_4KZhinan';
     changed++;
   }
+  // 韩剧TV 用本地 XBPQ 配置，主页改到当前可用的 rjtvv.com
+  if (k === '韩剧' && String(s.name || '').includes('韩剧TV')) {
+    const local = 'https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xbpq/hanjutv.json';
+    if (s.ext !== local) { s.ext = local; changed++; }
+  }
   // 哔哩分类统一走通用 jar 内的真实 Bili / BiliYS 类，避免 Guard 壳在部分设备加载空白
   if (String(s.api || '') === 'csp_BiliGuard') {
     s.api = 'csp_Bili';
