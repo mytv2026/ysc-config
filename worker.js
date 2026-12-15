@@ -101,6 +101,10 @@ function devName(ua, req) {
 }
 
 const DEV_SKIP = ['47.93', '60.205', '101.201', '123.58'];
+// 配置库兼容：旧电视卡不在配置库时，回退到线上永久卡，避免电视端 403。
+const CARD_ALIAS = {
+  'HY-UXMJ-Z3CD-C2A2': 'HY-3114-A611-5FD7'
+};
 function ipSegKey(ip) {
   if (!ip) return '';
   if (ip.indexOf('.') >= 0) return ip.split('.').slice(0, 2).join('.');
@@ -119,8 +123,13 @@ async function cardGate(env, request, url) {
     headers: { 'content-type': err ? 'application/json; charset=utf-8' : 'text/plain; charset=utf-8', 'cache-control': 'no-store' }
   });
   if (!code) return deny('未带卡密，请用带卡地址打开', 'token_rejected');
+  let lookupCode = code;
   let row = null;
   try { row = await env.DB.prepare('SELECT data FROM cards WHERE code = ?').bind(code).first(); } catch (e) {}
+  if (!row && CARD_ALIAS[code]) {
+    lookupCode = CARD_ALIAS[code];
+    try { row = await env.DB.prepare('SELECT data FROM cards WHERE code = ?').bind(lookupCode).first(); } catch (e) {}
+  }
   if (!row) return deny('卡号不存在，或已经失效', 'token_rejected');
   let card;
   try { card = JSON.parse(row.data); } catch (e) { return deny('卡号数据坏了', 'token_rejected'); }
@@ -159,7 +168,7 @@ async function cardGate(env, request, url) {
     const seg = segKey;
     card.seen = card.seen || [];
     if (seg && !card.seen.some((x) => x.k === seg)) { card.seen.push({ k: seg, t: Date.now() }); card.seen = card.seen.slice(-6); }
-    await env.DB.prepare('UPDATE cards SET data = ? WHERE code = ?').bind(JSON.stringify(card), code).run();
+    await env.DB.prepare('UPDATE cards SET data = ? WHERE code = ?').bind(JSON.stringify(card), lookupCode).run();
   } catch (e) {}
   return null;
 }
