@@ -101,10 +101,8 @@ function devName(ua, req) {
 }
 
 const DEV_SKIP = ['47.93', '60.205', '101.201', '123.58'];
-// 配置库兼容：旧电视卡不在配置库时，回退到线上永久卡，避免电视端 403。
-const CARD_ALIAS = {
-  'HY-UXMJ-Z3CD-C2A2': 'HY-3114-A611-5FD7'
-};
+// 旧电视卡已作废，不再做别名回退，避免后续部署把旧卡复活。
+const CARD_ALIAS = {};
 function ipSegKey(ip) {
   if (!ip) return '';
   if (ip.indexOf('.') >= 0) return ip.split('.').slice(0, 2).join('.');
