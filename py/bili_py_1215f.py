@@ -10,6 +10,9 @@ import sys
 import glob
 import urllib.request
 import urllib.parse
+import os
+import re
+import sqlite3
 
 sys.path.append('..')
 
@@ -49,6 +52,7 @@ class Spider(_Spider):
         if extend:
             self.extend = extend
         self.cookie = self._cookie()
+        self._quality_map = {}
         self.wbi_key = ''
         self.wbi_ts = 0
 
@@ -121,6 +125,53 @@ class Spider(_Spider):
             self._merge_cookie(c)
         return self.cookie
 
+    def _app_cookie(self):
+        """从 App 的 WebView Cookies / SharedPreferences 里捞 B 站登录 Cookie。"""
+        parts = []
+        bases = []
+        try:
+            for p in (os.getcwd(), os.path.dirname(os.path.abspath(__file__)), sys.path[0] if sys.path else ''):
+                p = str(p or '')
+                m = re.search(r'/data/(?:data|user/0)/([^/]+)', p)
+                if m:
+                    bases.append('/data/data/' + m.group(1))
+                    bases.append('/data/user/0/' + m.group(1))
+        except Exception:
+            pass
+        for pkg in ('com.fongmi.android.tv', 'com.fongmi.android.tv.python', 'com.tvbox.tw',
+                    'com.tvbox.one', 'com.qingfeng.tv', 'com.tyys.tv', 'com.fongmi.android.tv.leanback'):
+            bases.append('/data/data/' + pkg)
+            bases.append('/data/user/0/' + pkg)
+        bases = list(dict.fromkeys(bases))
+        for base in bases:
+            for rel in ('app_webview/Cookies', 'app_webview/Default/Cookies'):
+                db = base + '/' + rel
+                try:
+                    con = sqlite3.connect('file:%s?mode=ro' % db, uri=True, timeout=2)
+                    rows = con.execute("select host_key,name,value from cookies where host_key like '%bilibili.com%'").fetchall()
+                    con.close()
+                    for host, name, val in rows:
+                        if name and val:
+                            parts.append('%s=%s' % (name, val))
+                except Exception:
+                    pass
+            for pat in ('shared_prefs/*.xml', 'files/*.xml', 'files/**/*.xml', 'app_webview/**/*.xml'):
+                for fn in glob.glob(base + '/' + pat):
+                    try:
+                        t = open(fn, 'r', encoding='utf-8', errors='ignore').read()
+                        for m in re.finditer(r'(SESSDATA|bili_jct|DedeUserID|DedeUserID__ckMd5)=([^;\s<"\']+)', t):
+                            parts.append(m.group(1) + '=' + m.group(2))
+                    except Exception:
+                        pass
+        out = []
+        seen = set()
+        for x in parts:
+            k = x.split('=', 1)[0]
+            if k not in seen:
+                seen.add(k)
+                out.append(x)
+        return '; '.join(out)
+
     def _local_cookie(self):
         texts = []
         paths = [
@@ -163,6 +214,9 @@ class Spider(_Spider):
                 texts.append(_get(u, timeout=3))
             except Exception:
                 pass
+        app = self._app_cookie()
+        if app:
+            texts.append(app)
         for t in texts:
             t = str(t or '').strip()
             if not t:
@@ -344,16 +398,41 @@ class Spider(_Spider):
             year = time.strftime('%Y', time.localtime(v.get('pubdate') or 0))
         except Exception:
             pass
-        # 按是否登录给出真实可用的画质，避免把 720P 冒充成 1080P
+        # 按账号真实可用的画质生成面板：会员登录后会出现 8K/4K/1080P60 等
         has_login = 'SESSDATA=' in self.cookie
-        quality_names = ['1080P', '720P', '480P'] if has_login else ['720P', '360P']
+        pairs = []
+        try:
+            pd = self._json('https://api.bilibili.com/x/player/playurl', {
+                'bvid': bvid, 'cid': pages[0].get('cid') if pages else v.get('cid'),
+                'qn': 127, 'fnval': 1, 'fourk': 1, 'platform': 'pc', 'high_quality': 1
+            })
+            pdata = pd.get('data') or {}
+            qs = pdata.get('accept_quality') or []
+            ds = pdata.get('accept_description') or []
+            for i, q in enumerate(qs):
+                try:
+                    q = int(q)
+                except Exception:
+                    continue
+                label = str(ds[i]) if i < len(ds) else ('%dP' % q)
+                pairs.append((q, label))
+        except Exception:
+            pass
+        # 去重并按清晰度从高到低
+        seen_q = set()
+        pairs = [x for x in pairs if not (x[0] in seen_q or seen_q.add(x[0]))]
+        if not pairs:
+            pairs = [(64, '高清 720P'), (16, '流畅 360P')]
+        self._quality_map = {label: q for q, label in pairs}
+        quality_names = [label for q, label in pairs]
         quality_urls = []
         for qi, qn in enumerate(quality_names):
-            # 用零宽字符让三条线的 URL 字符串不同，防止播放器把画质线去重合并
+            # 用零宽字符让各画质线的 URL 字符串不同，防止播放器把画质线去重合并
             mark = '\u200b' * qi
             line = '#'.join((x.replace('$', mark + '$', 1) if mark else x) for x in eps)
             quality_urls.append(line)
-        login_note = '1080P' if has_login else '720P·登录后1080P'
+        top = quality_names[0] if quality_names else '720P'
+        login_note = top if has_login else '未登录·' + top + '·登录后1080P'
         vod = {
             'vod_id': bvid,
             'vod_name': _clean(v.get('title')),
@@ -405,14 +484,35 @@ class Spider(_Spider):
             return best_q, best_url
 
         self._ensure_cookie()
-        flag_name = str(flag or '').strip().upper()
-        qmap = {
-            '1080P': [80], '1080': [80],
-            '720P': [64], '720': [64],
-            '480P': [32], '480': [32],
-            '360P': [16], '360': [16],
-        }
-        qns = qmap.get(flag_name)
+        flag_name = str(flag or '').strip()
+        qns = None
+        # 详情页刚返回的真实画质标签，优先按标签精确映射
+        try:
+            qn0 = self._quality_map.get(flag_name)
+            if qn0:
+                qns = [int(qn0)]
+        except Exception:
+            qns = None
+        if not qns:
+            fu = flag_name.upper()
+            if '8K' in fu:
+                qns = [127, 120]
+            elif '4K' in fu:
+                qns = [120, 116]
+            elif '1080P60' in fu or '1080P 60' in fu:
+                qns = [116, 80]
+            elif '1080P+' in fu:
+                qns = [112, 80]
+            elif '1080' in fu:
+                qns = [80]
+            elif '720P60' in fu or '720P 60' in fu:
+                qns = [74, 64]
+            elif '720' in fu:
+                qns = [64]
+            elif '480' in fu:
+                qns = [32]
+            elif '360' in fu:
+                qns = [16]
         # 只有没传画质（或画质名不认识）时才自动探测；指定了画质就严格按它取
         if not qns:
             qns = [80, 64, 32] if 'SESSDATA=' in self.cookie else [64, 32, 16]
