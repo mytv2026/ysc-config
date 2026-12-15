@@ -259,12 +259,22 @@ async function pyFetch(name) {
 
 async function pyPut(env, name, body) {
   if (!env || !env.CFGLOG || !pyOk(body)) return false;
-  const jobs = [
-    env.CFGLOG.put('py:' + name, body, { expirationTtl: PY_TTL }).catch(() => {}),
-    env.CFGLOG.put('py_stale:' + name, body).catch(() => {})
-  ];
-  if (name === 'mino.py') jobs.push(env.CFGLOG.put('py_mino', body, { expirationTtl: PY_TTL }).catch(() => {}));
-  await Promise.allSettled(jobs);
+  const jobs = [];
+  const cur = await kvRead(env, 'py:' + name);
+  if (!cur.ok || cur.value !== body) {
+    jobs.push(env.CFGLOG.put('py:' + name, body, { expirationTtl: PY_TTL }).catch(() => {}));
+  }
+  const st = await kvRead(env, 'py_stale:' + name);
+  if (!st.ok || st.value !== body) {
+    jobs.push(env.CFGLOG.put('py_stale:' + name, body).catch(() => {}));
+  }
+  if (name === 'mino.py') {
+    const m = await kvRead(env, 'py_mino');
+    if (!m.ok || m.value !== body) {
+      jobs.push(env.CFGLOG.put('py_mino', body, { expirationTtl: PY_TTL }).catch(() => {}));
+    }
+  }
+  if (jobs.length) await Promise.allSettled(jobs);
   return true;
 }
 
