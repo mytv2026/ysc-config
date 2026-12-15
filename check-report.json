@@ -1,11 +1,11 @@
 {
   "source": "doubao.json",
-  "version": "auto202612150933",
-  "updateTime": "2026-12-15 09:33 (北京时间)",
-  "checkedAt": "2026-12-15 09:32 (北京时间)",
-  "total": 156,
-  "directOk": 71,
-  "cspCount": 85,
+  "version": "auto202612150952",
+  "updateTime": "2026-12-15 09:52 (北京时间)",
+  "checkedAt": "2026-12-15 09:48 (北京时间)",
+  "total": 154,
+  "directOk": 70,
+  "cspCount": 84,
   "failedPriority": [],
   "failedOther": [],
   "jars": [
