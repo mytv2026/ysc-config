@@ -101,6 +101,16 @@ for (const s of cfg.sites) {
     delete s.ext;
     changed++;
   }
+  // 哔哩分类统一走通用 jar 内的真实 Bili / BiliYS 类，避免 Guard 壳在部分设备加载空白
+  if (String(s.api || '') === 'csp_BiliGuard') {
+    s.api = 'csp_Bili';
+    delete s.jar;
+    changed++;
+  } else if (String(s.api || '') === 'csp_BiliYsGuard') {
+    s.api = 'csp_BiliYS';
+    delete s.jar;
+    changed++;
+  }
 }
 
 if (changed || appended) {
