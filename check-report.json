@@ -1,11 +1,11 @@
 {
   "source": "doubao.json",
-  "version": "auto202612141930",
-  "updateTime": "2026-12-14 19:30 (北京时间)",
-  "checkedAt": "2026-12-14 19:30 (北京时间)",
-  "total": 156,
+  "version": "auto202612150833",
+  "updateTime": "2026-12-15 08:33 (北京时间)",
+  "checkedAt": "2026-12-15 08:33 (北京时间)",
+  "total": 157,
   "directOk": 71,
-  "cspCount": 84,
+  "cspCount": 85,
   "failedPriority": [],
   "failedOther": [
     {
@@ -40,6 +40,20 @@
       "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg",
       "ok": true,
       "size": 7581608,
+      "md5ok": true
+    },
+    {
+      "owner": "⚽️球星┃合集 · 内置",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_bili1212.jpg",
+      "ok": true,
+      "size": 1070633,
+      "md5ok": true
+    },
+    {
+      "owner": "🐲配置｜中心 · 内置",
+      "url": "https://ncstatic-file.clewm.net/rsrc/2026/1122/22/d095937888fa4f15887302c42bb4d0c4.png",
+      "ok": true,
+      "size": 1126692,
       "md5ok": true
     }
   ],
