@@ -59,13 +59,15 @@ for (const s of cfg.sites) {
   const k = normKey(s.key);
   existKeys.add(k);
   // 「MTV」测试 Guard 登录，保留它的 MV ext，避免被上游普通 Bili 的 ext 覆盖
-  const keepBiliGuardExt = k === 'MTV' || k === '演唱' || k === '歌曲';
+  const keepBiliGuardExt = k === 'MTV' || k === '演唱' || k === '歌曲' || k === '美食';
+  const keepBiliDirect = k === '歌曲' || k === '美食';
   // 保护：自托管 Python 源（cfg.m2027.icu/py/）不跟上游回填，否则会被改回原生壳接口
   if (/\/py\//.test(String(s.api || ''))) continue;
   const u = up.get(k) || byApi.get(String(s.api || '').trim());
   if (!u) continue;
   for (const f of ['api', 'ext', 'playUrl']) {
     if (keepBiliGuardExt && f === 'ext') continue;
+    if (keepBiliDirect && f === 'api') continue;
     const uv = u[f];
     if (uv == undefined || uv === '' || String(uv) === String(s[f] ?? '')) continue;
     // 保护：不覆盖人工置空/自托管 jar 相关；只跟上游的接口字段
@@ -120,9 +122,14 @@ for (const s of cfg.sites) {
     changed++;
   }
   // 「MTV」以及4个主流B站保留 Guard 接口（用户指定，需要登录态/默认收藏夹）
-  if (/^(bili_new_(ys|hj|xq|gq)|MTV|歌曲)$/.test(k)) {
+  if (/^(bili_new_(ys|hj|xq|gq)|MTV)$/.test(k)) {
     const want = k === 'bili_new_ys' ? 'csp_BiliYsGuard' : 'csp_BiliGuard';
     if (s.api !== want) { s.api = want; changed++; }
+    if (Object.prototype.hasOwnProperty.call(s, 'jar')) { delete s.jar; changed++; }
+    continue;
+  }
+  if (keepBiliDirect) {
+    if (s.api !== 'csp_Bili') { s.api = 'csp_Bili'; changed++; }
     if (Object.prototype.hasOwnProperty.call(s, 'jar')) { delete s.jar; changed++; }
     continue;
   }
