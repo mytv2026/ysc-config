@@ -182,8 +182,8 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612151615",
-  "updateTime": "2026-12-15 16:15 (北京时间)",
+  "version": "auto202612151617",
+  "updateTime": "2026-12-15 16:17 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
@@ -706,7 +706,7 @@
       "quickSearch": 0,
       "filterable": 0,
       "ext": {
-        "json": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/bili_cats/yanchanghui.json?v=202612151615"
+        "json": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/bili_cats/yanchanghui_guard.json"
       },
       "style": {
         "type": "rect",
