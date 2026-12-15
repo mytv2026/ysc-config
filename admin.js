@@ -124,7 +124,7 @@ async function metaSet(env, k, v) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const secret = 'm2027guard'; // 2026-12-15 重置后台密码，忽略旧的 env.ADMIN_SECRET
+    const secret = env.ADMIN_SECRET || 'm2027guard'; // 优先使用 Worker Secret，未配置时回退
     const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(5, 10).replace('-', '');
 
     if (url.pathname === '/admin/logout') {
