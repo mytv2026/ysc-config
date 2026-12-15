@@ -101,6 +101,11 @@ for (const s of cfg.sites) {
     delete s.ext;
     changed++;
   }
+  // 小丑原盘走通用 jar 里的真实 4KZhinan 类，避免 shim 依赖旧 d095 环境
+  if (k === '小丑' && String(s.api || '') === 'csp_4KZhinan_shim_d095') {
+    s.api = 'csp_4KZhinan';
+    changed++;
+  }
   // 哔哩分类统一走通用 jar 内的真实 Bili / BiliYS 类，避免 Guard 壳在部分设备加载空白
   if (String(s.api || '') === 'csp_BiliGuard') {
     s.api = 'csp_Bili';
