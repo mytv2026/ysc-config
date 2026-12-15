@@ -301,27 +301,43 @@ class Spider(_Spider):
         if not cid:
             d = self._json('https://api.bilibili.com/x/web-interface/view', {'bvid': bvid})
             cid = str(((d.get('data') or {}).get('cid')) or '')
-        best_q = 0
-        best_url = ''
-        # 只用 fnval=1：返回带音轨的单文件 MP4，避免 DASH 视频轨/音频轨分开导致“有声音没画面”
-        # 有登录 cookie 时优先 1080P，其次 720P；无 cookie 时 B 站只给 480P 以下
-        qns = [80, 64, 32] if 'SESSDATA=' in self.cookie else [64, 32, 16]
-        for qn in qns:
-            d = self._json('https://api.bilibili.com/x/player/playurl', {
-                'bvid': bvid, 'cid': cid, 'qn': qn, 'fnval': 1, 'fourk': 1,
-                'platform': 'pc', 'high_quality': 1
-            })
+
+        def attempt():
+            best_q = 0
+            best_url = ''
+            # 只用 fnval=1：返回带音轨的单文件 MP4，避免 DASH 视频轨/音频轨分开导致“有声音没画面”
+            # 有登录 cookie 时优先 1080P，其次 720P；无 cookie 时 B 站只给 480P 以下
+            qns = [80, 64, 32] if 'SESSDATA=' in self.cookie else [64, 32, 16]
+            for qn in qns:
+                d = self._json('https://api.bilibili.com/x/player/playurl', {
+                    'bvid': bvid, 'cid': cid, 'qn': qn, 'fnval': 1, 'fourk': 1,
+                    'platform': 'pc', 'high_quality': 1
+                })
+                try:
+                    data = d.get('data') or {}
+                    q = int(data.get('quality') or 0)
+                    durl = data.get('durl') or []
+                    u = durl[0].get('url') if durl else ''
+                except Exception:
+                    q, u = 0, ''
+                if u and q >= best_q:
+                    best_q, best_url = q, u
+                if q >= qn:
+                    break
+            return best_q, best_url
+
+        best_q, best_url = attempt()
+        # cookie 过期/失效时，自动退回匿名模式，至少保证有画面，而不是整条空白
+        if not best_url and 'SESSDATA=' in self.cookie:
+            old = self.cookie
+            self.cookie = '; '.join(
+                p.strip() for p in old.split(';')
+                if p.strip() and not p.strip().startswith('SESSDATA=')
+            )
             try:
-                data = d.get('data') or {}
-                q = int(data.get('quality') or 0)
-                durl = data.get('durl') or []
-                u = durl[0].get('url') if durl else ''
-            except Exception:
-                q, u = 0, ''
-            if u and q >= best_q:
-                best_q, best_url = q, u
-            if q >= qn:
-                break
+                best_q, best_url = attempt()
+            finally:
+                self.cookie = old
         return {'parse': 0, 'playUrl': '', 'url': best_url,
                 'header': {'User-Agent': UA, 'Referer': REF, 'Cookie': self.cookie}}
 
