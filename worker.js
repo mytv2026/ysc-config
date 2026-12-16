@@ -1819,14 +1819,18 @@ async function biliMpdRoute(request, env, url) {
   if (request.method === 'POST' || request.method === 'PUT') {
     const body = await request.text();
     if (body.length < 100 || body.length > 500000) return new Response('bad mpd size', { status: 400, headers: baseHdr });
-    try { await env.CFGLOG.put('bm:' + id, body, { expirationTtl: 1800 }); }
-    catch (e) { return new Response('kv error', { status: 500, headers: baseHdr }); }
+    try {
+      await env.DB.prepare("INSERT OR REPLACE INTO meta(k,v) VALUES(?,?)").bind('bm:' + id, body).run();
+    } catch (e) { return new Response('db error', { status: 500, headers: baseHdr }); }
     const t = String(url.searchParams.get('t') || '').trim();
     const out = 'https://cfg.m2027.icu/bili/mpd?id=' + id + (t ? '&t=' + encodeURIComponent(t) : '');
     return new Response(out, { status: 200, headers: baseHdr });
   }
   let v = '';
-  try { v = (await env.CFGLOG.get('bm:' + id)) || ''; } catch (e) { v = ''; }
+  try {
+    const row = await env.DB.prepare('SELECT v FROM meta WHERE k = ?').bind('bm:' + id).first();
+    v = (row && row.v) || '';
+  } catch (e) { v = ''; }
   if (!v) return new Response('mpd not found', { status: 404, headers: baseHdr });
   return new Response(v, { status: 200, headers: Object.assign({}, baseHdr, { 'content-type': 'application/dash+xml; charset=utf-8' }) });
 }
