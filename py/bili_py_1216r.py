@@ -69,9 +69,12 @@ class Spider(_Spider):
             self.tk = str(cfg.get('tk') or cfg.get('token') or '').strip()
             hv = cfg.get('hevc')
             self.allow_hevc = bool(hv) and str(hv).lower() not in ('0', 'false', 'no', 'off')
+            jj = str(cfg.get('json') or '').lower()
+            self.rec_kw = 'MV' if 'geqv' in jj else ''
         except Exception:
             self.tk = ''
             self.allow_hevc = False
+            self.rec_kw = ''
         self.cookie = self._cookie()
         self._quality_map = {}
         self.wbi_key = ''
@@ -366,6 +369,10 @@ class Spider(_Spider):
                 classes = d.get('class') or []
             except Exception:
                 classes = []
+        # 旧版歌曲首页第一栏是「推荐」（按 MV 搜索填充）
+        if classes and getattr(self, 'rec_kw', ''):
+            if not any(str(c.get('type_name') or '') == '推荐' or str(c.get('type_id') or '') == '推荐' for c in classes):
+                classes = [{'type_name': '推荐', 'type_id': '推荐'}] + classes
         # 保留「登陆配置」分类：首页照旧展示，进入后用更新推荐填充
         if not classes and cfg.get('n'):
             classes = [{'type_name': cfg['n'], 'type_id': cfg['n']}]
@@ -395,6 +402,9 @@ class Spider(_Spider):
     def categoryContent(self, tid, pg, filter, extend):
         pg = int(pg or 1)
         tid = str(tid or '')
+        if tid == '推荐' and getattr(self, 'rec_kw', ''):
+            items = self._search(self.rec_kw, pg)
+            return {'list': items, 'page': pg, 'pagecount': 9999, 'limit': 20, 'total': 999999}
         if tid in ('peizhi', '配置') or '登陆配置' in tid or '登录配置' in tid:
             items = self.homeVideoContent().get('list') or []
             return {'list': items, 'page': pg, 'pagecount': 1, 'limit': 20, 'total': len(items)}
