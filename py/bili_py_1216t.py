@@ -361,6 +361,13 @@ class Spider(_Spider):
             })
         return out
 
+    def _ensure_init(self):
+        if not hasattr(self, 'wbi_key'):
+            try:
+                self.init(getattr(self, 'extend', ''))
+            except Exception:
+                pass
+
     def _rec_kw(self):
         ext = getattr(self, 'extend', '')
         j = ''
@@ -375,6 +382,7 @@ class Spider(_Spider):
         return 'MV' if 'geqv' in j.lower() else ''
 
     def homeContent(self, filter):
+        self._ensure_init()
         ext = getattr(self, 'extend', '')
         cfg = {}
         if isinstance(ext, dict):
@@ -424,6 +432,7 @@ class Spider(_Spider):
             return {'list': []}
 
     def categoryContent(self, tid, pg, filter, extend):
+        self._ensure_init()
         pg = int(pg or 1)
         tid = str(tid or '')
         if tid == '推荐':
@@ -438,10 +447,12 @@ class Spider(_Spider):
         return {'list': items, 'page': pg, 'pagecount': 9999, 'limit': 20, 'total': 999999}
 
     def searchContent(self, key, quick, pg='1'):
+        self._ensure_init()
         pg = int(pg or 1)
         return {'list': self._search(key, pg), 'page': pg, 'pagecount': 9999, 'limit': 20, 'total': 999999}
 
     def detailContent(self, ids):
+        self._ensure_init()
         try:
             return self._detail(ids)
         except Exception:
