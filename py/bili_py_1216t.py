@@ -270,7 +270,17 @@ class Spider(_Spider):
         return ''
 
     def _hdr(self):
-        return {'User-Agent': UA, 'Referer': REF, 'Cookie': self.cookie}
+        ck = getattr(self, 'cookie', '')
+        if not ck:
+            try:
+                ck = self._cookie()
+            except Exception:
+                ck = ''
+            try:
+                self.cookie = ck
+            except Exception:
+                pass
+        return {'User-Agent': UA, 'Referer': REF, 'Cookie': ck}
 
     def _buvid(self):
         try:
