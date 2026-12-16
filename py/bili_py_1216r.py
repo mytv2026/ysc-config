@@ -400,17 +400,17 @@ class Spider(_Spider):
                 classes = d.get('class') or []
             except Exception:
                 classes = []
-        # 旧版歌曲首页第一栏是「推荐」（按 MV 搜索填充）
-        rk = self._rec_kw()
-        if classes and rk:
-            if not any(str(c.get('type_name') or '') == '推荐' or str(c.get('type_id') or '') == '推荐' for c in classes):
-                classes = [{'type_name': '推荐', 'type_id': '推荐'}] + classes
+        # 歌曲首页的「推荐」由播放器自动取 homeVideoContent，这里不再额外插入分类
         # 保留「登陆配置」分类：首页照旧展示，进入后用更新推荐填充
         if not classes and cfg.get('n'):
             classes = [{'type_name': cfg['n'], 'type_id': cfg['n']}]
         return {'class': classes}
 
     def homeVideoContent(self):
+        self._ensure_init()
+        rk = self._rec_kw()
+        if rk:
+            return {'list': self._search(rk, 1)}
         try:
             d = self._json('https://api.bilibili.com/x/web-interface/popular', {'ps': 20, 'pn': 1})
             out = []
