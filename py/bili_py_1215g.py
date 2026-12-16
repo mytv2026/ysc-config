@@ -455,38 +455,15 @@ class Spider(_Spider):
                     'header': {'User-Agent': UA, 'Referer': REF}}
 
     def _player(self, id, flag=''):
-        parts = str(id).split('|')
-        bvid, cid = parts[0], parts[1] if len(parts) > 1 else ''
+        parts = str(id).replace('\u200b', '').split('|')
+        bvid = parts[0].strip()
+        cid = parts[1].strip() if len(parts) > 1 else ''
         if not cid:
             d = self._json('https://api.bilibili.com/x/web-interface/view', {'bvid': bvid})
             cid = str(((d.get('data') or {}).get('cid')) or '')
-
-        def attempt(qlist):
-            best_q = 0
-            best_url = ''
-            # 只用 fnval=1：返回带音轨的单文件 MP4，避免 DASH 视频轨/音频轨分开导致“有声音没画面”
-            for qn in qlist:
-                d = self._json('https://api.bilibili.com/x/player/playurl', {
-                    'bvid': bvid, 'cid': cid, 'qn': qn, 'fnval': 1, 'fourk': 1,
-                    'platform': 'pc', 'high_quality': 1
-                })
-                try:
-                    data = d.get('data') or {}
-                    q = int(data.get('quality') or 0)
-                    durl = data.get('durl') or []
-                    u = durl[0].get('url') if durl else ''
-                except Exception:
-                    q, u = 0, ''
-                if u and q >= best_q:
-                    best_q, best_url = q, u
-                if q >= qn:
-                    break
-            return best_q, best_url
-
         self._ensure_cookie()
         flag_name = str(flag or '').strip()
         qns = None
-        # 详情页刚返回的真实画质标签，优先按标签精确映射
         try:
             qn0 = self._quality_map.get(flag_name)
             if qn0:
@@ -513,25 +490,15 @@ class Spider(_Spider):
                 qns = [32]
             elif '360' in fu:
                 qns = [16]
-        # 只有没传画质（或画质名不认识）时才自动探测；指定了画质就严格按它取
         if not qns:
-            qns = [80, 64, 32] if 'SESSDATA=' in self.cookie else [64, 32, 16]
-        best_q, best_url = attempt(qns)
-        # cookie 失效或该画质不可用时，退回 480P，至少保证有画面
-        if not best_url and qns != [32]:
-            best_q, best_url = attempt([32])
-        # cookie 过期/失效时，自动退回匿名模式
-        if not best_url and 'SESSDATA=' in self.cookie:
-            old = self.cookie
-            self.cookie = '; '.join(
-                p.strip() for p in old.split(';')
-                if p.strip() and not p.strip().startswith('SESSDATA=')
-            )
-            try:
-                best_q, best_url = attempt([32])
-            finally:
-                self.cookie = old
-        return {'parse': 0, 'playUrl': '', 'url': best_url,
+            qns = [80] if 'SESSDATA=' in self.cookie else [64]
+        qn = int(qns[0])
+        # 走自建 MPD 接口：worker 直接按返回的 dash 原样拼 mpd，不按 qn 过滤视频轨，低画质也能出画面
+        url = 'https://cfg.m2027.icu/bili/mpd?bvid=%s&cid=%s&qn=%d&codec=avc' % (
+            urllib.parse.quote(bvid, safe=''), urllib.parse.quote(cid, safe=''), qn)
+        if self.cookie:
+            url += '&ck=' + urllib.parse.quote(self.cookie, safe='')
+        return {'parse': 0, 'playUrl': '', 'url': url,
                 'header': {'User-Agent': UA, 'Referer': REF, 'Cookie': self.cookie}}
 
     def isVideoFormat(self, url):

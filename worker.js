@@ -1794,6 +1794,83 @@ function rotBody(ok, existing) {
   return body;
 }
 
+
+// ===== B 站自建 DASH MPD：直接把 playurl(dash) 原样拼成合法 mpd =====
+async function biliMpd(url) {
+  const q = url.searchParams;
+  const bvid = q.get('bvid') || '';
+  const aid = q.get('aid') || '';
+  const cid = q.get('cid') || '';
+  const qn = parseInt(q.get('qn') || '80', 10) || 80;
+  const codec = (q.get('codec') || 'avc').toLowerCase();
+  let ck = '';
+  try { ck = decodeURIComponent(q.get('ck') || ''); } catch (e) { ck = ''; }
+  const hdr = {
+    'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    'referer': 'https://www.bilibili.com/',
+    'origin': 'https://www.bilibili.com'
+  };
+  if (ck) hdr['cookie'] = ck;
+  if (!cid || (!bvid && !aid)) {
+    return new Response('bad params', { status: 400, headers: { 'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*' } });
+  }
+  const qs = new URLSearchParams();
+  if (bvid) qs.set('bvid', bvid); else qs.set('avid', aid);
+  qs.set('cid', cid); qs.set('qn', String(qn));
+  qs.set('fnval', '4048'); qs.set('fourk', '1'); qs.set('platform', 'pc'); qs.set('high_quality', '1');
+  let j = null;
+  try {
+    const r = await fetch('https://api.bilibili.com/x/player/playurl?' + qs.toString(), { headers: hdr, signal: AbortSignal.timeout(15000) });
+    j = await r.json();
+  } catch (e) {
+    return new Response('playurl error: ' + e, { status: 502, headers: { 'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*' } });
+  }
+  const data = (j && j.data) || {};
+  const dash = data.dash;
+  if (!dash || !Array.isArray(dash.video) || !dash.video.length) {
+    const du = data.durl && data.durl[0] && data.durl[0].url;
+    if (du) return Response.redirect(du, 302);
+    return new Response('no dash: ' + JSON.stringify(j).slice(0, 300), { status: 502, headers: { 'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*' } });
+  }
+  const codecId = codec === 'hevc' ? 12 : (codec === 'av1' ? 13 : 7);
+  let vids = dash.video.filter(v => Number(v.codecid) === codecId);
+  if (!vids.length) vids = dash.video.slice();
+  vids.sort((x, y) => (Number(y.bandwidth) || 0) - (Number(x.bandwidth) || 0));
+  const v = vids[0];
+  const auds = (dash.audio || []).slice();
+  auds.sort((x, y) => (Number(y.bandwidth) || 0) - (Number(x.bandwidth) || 0));
+  const a = auds[0] || null;
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const srMap = { '30280': '192000', '30232': '132000', '30216': '64000' };
+  const sb = v.SegmentBase || {};
+  let vAttrs = '';
+  if (v.height != null) vAttrs += ' height="' + esc(v.height) + '"';
+  if (v.width != null) vAttrs += ' width="' + esc(v.width) + '"';
+  if (v.frameRate) vAttrs += ' frameRate="' + esc(v.frameRate) + '"';
+  if (v.sar) vAttrs += ' sar="' + esc(v.sar) + '"';
+  const vRep = '<AdaptationSet>\n<ContentComponent contentType="video"/>\n<Representation id="' + esc(v.id) + '_video" bandwidth="' + esc(v.bandwidth) + '" codecs="' + esc(v.codecs) + '" mimeType="' + esc(v.mimeType || 'video/mp4') + '"' + vAttrs + ' startWithSAP="' + esc(v.startWithSap || 1) + '">\n<BaseURL>' + esc(v.baseUrl || v.base_url || '') + '</BaseURL>\n<SegmentBase indexRange="' + esc(sb.indexRange || sb.index_range || '') + '">\n<Initialization range="' + esc(sb.Initialization || sb.initialization || '') + '"/>\n</SegmentBase>\n</Representation>\n</AdaptationSet>';
+  let aRep = '';
+  if (a) {
+    const ab = a.SegmentBase || {};
+    const sr = srMap[String(a.id)] || '192000';
+    aRep = '<AdaptationSet>\n<ContentComponent contentType="audio"/>\n<Representation id="' + esc(a.id) + '_audio" bandwidth="' + esc(a.bandwidth) + '" codecs="' + esc(a.codecs) + '" mimeType="' + esc(a.mimeType || 'audio/mp4') + '" numChannels="2" sampleRate="' + sr + '" startWithSAP="' + esc(a.startWithSap || 1) + '">\n<BaseURL>' + esc(a.baseUrl || a.base_url || '') + '</BaseURL>\n<SegmentBase indexRange="' + esc(ab.indexRange || ab.index_range || '') + '">\n<Initialization range="' + esc(ab.Initialization || ab.initialization || '') + '"/>\n</SegmentBase>\n</Representation>\n</AdaptationSet>';
+  }
+  const dur = dash.duration != null ? dash.duration : (data.timelength ? data.timelength / 1000 : 0);
+  const mb = dash.minBufferTime != null ? dash.minBufferTime : 1.5;
+  const mpd = '<?xml version="1.0" encoding="UTF-8"?>\n<MPD xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="urn:mpeg:dash:schema:mpd:2011" xsi:schemaLocation="urn:mpeg:dash:schema:mpd:2011 DASH-MPD.xsd" type="static" mediaPresentationDuration="PT' + dur + 'S" minBufferTime="PT' + mb + 'S" profiles="urn:mpeg:dash:profile:isoff-on-demand:2011">\n<Period duration="PT' + dur + 'S" start="PT0S">\n' + vRep + '\n' + aRep + '\n</Period>\n</MPD>';
+  return new Response(mpd, {
+    status: 200,
+    headers: {
+      'content-type': 'application/dash+xml; charset=utf-8',
+      'cache-control': 'no-store, max-age=0',
+      'access-control-allow-origin': '*',
+      'x-bili-quality': String(data.quality || ''),
+      'x-bili-video': esc(v.codecs || '') + '/' + esc(v.height || '') + 'p',
+      'x-bili-audio': a ? esc(a.codecs || '') : 'none'
+    }
+  });
+}
+
 export default {
 
   async scheduled(event, env, ctx) {
@@ -1879,6 +1956,9 @@ export default {
       } catch (e) {
         return new Response('cms upstream error', { status: 502, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
       }
+    }
+    if (url.pathname === '/bili/mpd') {
+      return await biliMpd(url);
     }
     if (url.pathname === '/dc' || url.pathname === '/dc.json') {
       const code = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
