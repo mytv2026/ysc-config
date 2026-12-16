@@ -1794,34 +1794,6 @@ function rotBody(ok, existing) {
   return body;
 }
 
-
-// ===== B 站自建 DASH MPD：py 端拼好 mpd 文本 POST 上来，KV 暂存后按 id 取回 =====
-async function biliMpd(request, env, url) {
-  const id = String(url.searchParams.get('id') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48);
-  if (!id) return new Response('bad id', { status: 400, headers: { 'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*' } });
-  if (request.method === 'POST' || request.method === 'PUT') {
-    const body = await request.text();
-    if (body.length < 100 || body.length > 400000) return new Response('bad mpd size', { status: 400, headers: { 'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*' } });
-    try {
-      await env.CFGLOG.put('bm:' + id, body, { expirationTtl: 1800 });
-    } catch (e) {
-      return new Response('kv error', { status: 500, headers: { 'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*' } });
-    }
-    return new Response('https://cfg.m2027.icu/bili/mpd?id=' + id, { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
-  }
-  let v = '';
-  try { v = (await env.CFGLOG.get('bm:' + id)) || ''; } catch (e) { v = ''; }
-  if (!v) return new Response('mpd not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'no-store' } });
-  return new Response(v, {
-    status: 200,
-    headers: {
-      'content-type': 'application/dash+xml; charset=utf-8',
-      'cache-control': 'no-store, max-age=0',
-      'access-control-allow-origin': '*'
-    }
-  });
-}
-
 export default {
 
   async scheduled(event, env, ctx) {
@@ -1907,9 +1879,6 @@ export default {
       } catch (e) {
         return new Response('cms upstream error', { status: 502, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
       }
-    }
-    if (url.pathname === '/bili/mpd') {
-      return await biliMpd(request, env, url);
     }
     if (url.pathname === '/dc' || url.pathname === '/dc.json') {
       const code = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();

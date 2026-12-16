@@ -40,13 +40,6 @@ def _get(url, params=None, headers=None, timeout=15):
         return r.read().decode('utf-8', 'ignore')
 
 
-def _post(url, data, headers=None, timeout=15):
-    body = data.encode('utf-8') if isinstance(data, str) else data
-    req = urllib.request.Request(url, data=body, headers=headers or {}, method='POST')
-    with _OPENER.open(req, timeout=timeout) as r:
-        return r.read().decode('utf-8', 'ignore')
-
-
 def _clean(s):
     return str(s or '').replace('<em class="keyword">', '').replace('</em>', '').replace('&quot;', '"').replace('&amp;', '&')
 
@@ -461,86 +454,39 @@ class Spider(_Spider):
             return {'parse': 0, 'playUrl': '', 'url': '',
                     'header': {'User-Agent': UA, 'Referer': REF}}
 
-    def _build_mpd(self, dash):
-        def esc(x):
-            return str(x if x is not None else '').replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
-        vids = [v for v in (dash.get('video') or []) if int(v.get('codecid') or 0) == 7]
-        if not vids:
-            vids = list(dash.get('video') or [])
-        if not vids:
-            return ''
-        vids.sort(key=lambda x: -int(x.get('bandwidth') or 0))
-        v = vids[0]
-        auds = sorted(dash.get('audio') or [], key=lambda x: -int(x.get('bandwidth') or 0))
-        a = auds[0] if auds else None
-        sb = v.get('SegmentBase') or {}
-        attrs = ''
-        if v.get('height') is not None:
-            attrs += ' height="%s"' % esc(v.get('height'))
-        if v.get('width') is not None:
-            attrs += ' width="%s"' % esc(v.get('width'))
-        if v.get('frameRate'):
-            attrs += ' frameRate="%s"' % esc(v.get('frameRate'))
-        if v.get('sar'):
-            attrs += ' sar="%s"' % esc(v.get('sar'))
-        vrep = ('<AdaptationSet>\n<ContentComponent contentType="video"/>\n'
-                '<Representation id="%s_video" bandwidth="%s" codecs="%s" mimeType="%s"%s startWithSAP="%s">\n'
-                '<BaseURL>%s</BaseURL>\n<SegmentBase indexRange="%s">\n<Initialization range="%s"/>\n</SegmentBase>\n'
-                '</Representation>\n</AdaptationSet>') % (
-            esc(v.get('id')), esc(v.get('bandwidth')), esc(v.get('codecs')), esc(v.get('mimeType') or 'video/mp4'),
-            attrs, esc(v.get('startWithSap') or 1), esc(v.get('baseUrl') or v.get('base_url')),
-            esc(sb.get('indexRange') or sb.get('index_range') or ''), esc(sb.get('Initialization') or sb.get('initialization') or ''))
-        arep = ''
-        if a:
-            ab = a.get('SegmentBase') or {}
-            sr = {'30280': '192000', '30232': '132000', '30216': '64000'}.get(str(a.get('id')), '192000')
-            arep = ('<AdaptationSet>\n<ContentComponent contentType="audio"/>\n'
-                    '<Representation id="%s_audio" bandwidth="%s" codecs="%s" mimeType="%s" numChannels="2" sampleRate="%s" startWithSAP="%s">\n'
-                    '<BaseURL>%s</BaseURL>\n<SegmentBase indexRange="%s">\n<Initialization range="%s"/>\n</SegmentBase>\n'
-                    '</Representation>\n</AdaptationSet>') % (
-                esc(a.get('id')), esc(a.get('bandwidth')), esc(a.get('codecs')), esc(a.get('mimeType') or 'audio/mp4'),
-                sr, esc(a.get('startWithSap') or 1), esc(a.get('baseUrl') or a.get('base_url')),
-                esc(ab.get('indexRange') or ab.get('index_range') or ''), esc(ab.get('Initialization') or ab.get('initialization') or ''))
-        dur = dash.get('duration')
-        if dur is None:
-            dur = 0
-        mb = dash.get('minBufferTime')
-        if mb is None:
-            mb = 1.5
-        return ('<?xml version="1.0" encoding="UTF-8"?>\n'
-                '<MPD xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="urn:mpeg:dash:schema:mpd:2011" '
-                'xsi:schemaLocation="urn:mpeg:dash:schema:mpd:2011 DASH-MPD.xsd" type="static" '
-                'mediaPresentationDuration="PT%sS" minBufferTime="PT%sS" profiles="urn:mpeg:dash:profile:isoff-on-demand:2011">\n'
-                '<Period duration="PT%sS" start="PT0S">\n%s\n%s\n</Period>\n</MPD>') % (dur, mb, dur, vrep, arep)
+    def _player(self, id, flag=''):
+        parts = str(id).split('|')
+        bvid, cid = parts[0], parts[1] if len(parts) > 1 else ''
+        if not cid:
+            d = self._json('https://api.bilibili.com/x/web-interface/view', {'bvid': bvid})
+            cid = str(((d.get('data') or {}).get('cid')) or '')
 
-    def _play_mp4(self, bvid, cid, qns):
-        best_q, best_url = 0, ''
-        for qn in qns:
-            try:
+        def attempt(qlist):
+            best_q = 0
+            best_url = ''
+            # 只用 fnval=1：返回带音轨的单文件 MP4，避免 DASH 视频轨/音频轨分开导致“有声音没画面”
+            for qn in qlist:
                 d = self._json('https://api.bilibili.com/x/player/playurl', {
                     'bvid': bvid, 'cid': cid, 'qn': qn, 'fnval': 1, 'fourk': 1,
                     'platform': 'pc', 'high_quality': 1
                 })
-                data = d.get('data') or {}
-                q = int(data.get('quality') or 0)
-                durl = data.get('durl') or []
-                u = durl[0].get('url') if durl else ''
-            except Exception:
-                q, u = 0, ''
-            if u and q >= best_q:
-                best_q, best_url = q, u
-        return best_url
+                try:
+                    data = d.get('data') or {}
+                    q = int(data.get('quality') or 0)
+                    durl = data.get('durl') or []
+                    u = durl[0].get('url') if durl else ''
+                except Exception:
+                    q, u = 0, ''
+                if u and q >= best_q:
+                    best_q, best_url = q, u
+                if q >= qn:
+                    break
+            return best_q, best_url
 
-    def _player(self, id, flag=''):
-        parts = str(id).replace('\u200b', '').split('|')
-        bvid = parts[0].strip()
-        cid = parts[1].strip() if len(parts) > 1 else ''
-        if not cid:
-            d = self._json('https://api.bilibili.com/x/web-interface/view', {'bvid': bvid})
-            cid = str(((d.get('data') or {}).get('cid')) or '')
         self._ensure_cookie()
         flag_name = str(flag or '').strip()
         qns = None
+        # 详情页刚返回的真实画质标签，优先按标签精确映射
         try:
             qn0 = self._quality_map.get(flag_name)
             if qn0:
@@ -567,35 +513,26 @@ class Spider(_Spider):
                 qns = [32]
             elif '360' in fu:
                 qns = [16]
+        # 只有没传画质（或画质名不认识）时才自动探测；指定了画质就严格按它取
         if not qns:
-            qns = [80] if 'SESSDATA=' in self.cookie else [64]
-        hdr = {'User-Agent': UA, 'Referer': REF, 'Cookie': self.cookie}
-        # 首选 DASH：直接把返回的 dash 拼成 mpd，托管到 cfg 的 /bili/mpd（不按 qn 过滤视频轨，低画质也能出画面）
-        try:
-            d = self._json('https://api.bilibili.com/x/player/playurl', {
-                'bvid': bvid, 'cid': cid, 'qn': int(qns[0]), 'fnval': 4048, 'fourk': 1,
-                'platform': 'pc', 'high_quality': 1
-            })
-            data = d.get('data') or {}
-            dash = data.get('dash')
-            mpd = self._build_mpd(dash) if dash else ''
-            if mpd:
-                uid = 'b' + hashlib.md5((bvid + '_' + cid + '_' + str(time.time())).encode()).hexdigest()[:18]
-                try:
-                    r = _post('https://cfg.m2027.icu/bili/mpd?id=' + uid, mpd,
-                              headers={'Content-Type': 'text/plain; charset=utf-8', 'User-Agent': UA}, timeout=10)
-                except Exception:
-                    r = ''
-                if 'bili/mpd?id=' in (r or ''):
-                    return {'parse': 0, 'playUrl': '', 'url': r.strip(),
-                            'header': {'User-Agent': UA, 'Referer': REF, 'Cookie': self.cookie}}
-        except Exception:
-            pass
-        # 兜底：老的单文件 MP4 直链
-        u = self._play_mp4(bvid, cid, qns)
-        if not u and 32 not in qns:
-            u = self._play_mp4(bvid, cid, [32])
-        return {'parse': 0, 'playUrl': '', 'url': u, 'header': hdr}
+            qns = [80, 64, 32] if 'SESSDATA=' in self.cookie else [64, 32, 16]
+        best_q, best_url = attempt(qns)
+        # cookie 失效或该画质不可用时，退回 480P，至少保证有画面
+        if not best_url and qns != [32]:
+            best_q, best_url = attempt([32])
+        # cookie 过期/失效时，自动退回匿名模式
+        if not best_url and 'SESSDATA=' in self.cookie:
+            old = self.cookie
+            self.cookie = '; '.join(
+                p.strip() for p in old.split(';')
+                if p.strip() and not p.strip().startswith('SESSDATA=')
+            )
+            try:
+                best_q, best_url = attempt([32])
+            finally:
+                self.cookie = old
+        return {'parse': 0, 'playUrl': '', 'url': best_url,
+                'header': {'User-Agent': UA, 'Referer': REF, 'Cookie': self.cookie}}
 
     def isVideoFormat(self, url):
         return False
