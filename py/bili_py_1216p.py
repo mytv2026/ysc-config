@@ -588,8 +588,8 @@ class Spider(_Spider):
         except Exception:
             return ''
         if out.startswith('http'):
-            return out
-        return BILI_MPD_BASE + '?id=' + uid + '&t=' + tkq
+            return out + ('&' if '?' in out else '?') + 'type=mpd'
+        return BILI_MPD_BASE + '?id=' + uid + '&t=' + tkq + '&type=mpd'
 
     def _dash_attempt(self, qlist):
         try:
