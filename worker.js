@@ -1823,7 +1823,7 @@ async function biliMpdRoute(request, env, url) {
       await env.DB.prepare("INSERT OR REPLACE INTO meta(k,v) VALUES(?,?)").bind('bm:' + id, body).run();
     } catch (e) { return new Response('db error', { status: 500, headers: baseHdr }); }
     const t = String(url.searchParams.get('t') || '').trim();
-    const out = 'https://cfg.m2027.icu/bili/mpd?id=' + id + (t ? '&t=' + encodeURIComponent(t) : '');
+    const out = 'https://cfg.m2027.icu/bili/mpd.mpd?id=' + id + (t ? '&t=' + encodeURIComponent(t) : '');
     return new Response(out, { status: 200, headers: baseHdr });
   }
   let v = '';
@@ -1922,7 +1922,7 @@ export default {
       }
     }
     if (url.pathname === '/bili/cookie') { return await biliCookieRoute(env); }
-    if (url.pathname === '/bili/mpd') { return await biliMpdRoute(request, env, url); }
+    if (url.pathname === '/bili/mpd' || url.pathname === '/bili/mpd.mpd') { return await biliMpdRoute(request, env, url); }
     if (url.pathname === '/dc' || url.pathname === '/dc.json') {
       const code = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
       const list = [];
