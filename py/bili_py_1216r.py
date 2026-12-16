@@ -55,6 +55,31 @@ def _clean(s):
     return str(s or '').replace('<em class="keyword">', '').replace('</em>', '').replace('&quot;', '"').replace('&amp;', '&')
 
 
+_REC_MAP = [
+    ('taocan1', '广场舞'),
+    ('taocan2', '小姐姐'),
+    ('meishi', '美食'),
+    ('yanchanghui', '演唱会'),
+    ('biancheng', '编程'),
+    ('wushu', '武术'),
+    ('xiqu', '戏曲'),
+    ('tingshu', '有声小说'),
+    ('qiulei', '足球'),
+    ('qiuxing', '球星'),
+    ('bili001', '动漫'),
+    ('bilisong', '演唱会'),
+    ('geqv', 'MV'),
+]
+
+
+def _rec_kw_by_json(j):
+    jl = str(j or '').lower()
+    for k, v in _REC_MAP:
+        if k in jl:
+            return v
+    return ''
+
+
 class Spider(_Spider):
     def getName(self):
         return '哔哩哔哩'
@@ -70,7 +95,7 @@ class Spider(_Spider):
             hv = cfg.get('hevc')
             self.allow_hevc = bool(hv) and str(hv).lower() not in ('0', 'false', 'no', 'off')
             jj = str(cfg.get('json') or '').lower()
-            self.rec_kw = 'MV' if 'geqv' in jj else ''
+            self.rec_kw = _rec_kw_by_json(jj)
         except Exception:
             self.tk = ''
             self.allow_hevc = False
@@ -379,7 +404,7 @@ class Spider(_Spider):
                 j = str(cfg.get('json') or '')
         except Exception:
             j = ''
-        return 'MV' if 'geqv' in j.lower() else ''
+        return _rec_kw_by_json(j)
 
     def homeContent(self, filter):
         self._ensure_init()
