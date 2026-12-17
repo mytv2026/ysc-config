@@ -109,6 +109,20 @@ function ipSegKey(ip) {
   if (ip.indexOf('.') >= 0) return ip.split('.').slice(0, 2).join('.');
   return ip.split(':').slice(0, 3).join(':');
 }
+function ipLockKey(ip) {
+  if (!ip) return '';
+  const s = String(ip).trim().toLowerCase();
+  if (s.indexOf('.') >= 0) return s;
+  let parts = s.split('::');
+  let head = parts[0] ? parts[0].split(':') : [];
+  let tail = parts.length > 1 && parts[1] ? parts[1].split(':') : [];
+  if (parts.length > 1) {
+    const fill = 8 - head.length - tail.length;
+    if (fill > 0) head = head.concat(new Array(fill).fill('0'));
+    head = head.concat(tail);
+  }
+  return head.slice(0, 4).map((x) => { const n = parseInt(x || '0', 16); return isNaN(n) ? '0' : n.toString(16); }).join(':');
+}
 
 async function cardGate(env, request, url) {
   // 卡密模式：没卡 / 卡不对 / 卡失效 → 拦住
@@ -147,7 +161,14 @@ async function cardGate(env, request, url) {
     const maxDev = Number(card.maxDev || 4);
     const robot = /curl|wget|python|ysc-config-worker|headless|postman|scrapy|httpie|fiddler|charles|mitmproxy|httpcanary|reqable|insomnia/i.test(ua);
     if (robot) return deny('请用播放器打开', 'token_rejected');
-    if (maxDev > 0 && segKey && DEV_SKIP.indexOf(segKey) < 0) {
+    const skipDev = DEV_SKIP.indexOf(segKey) >= 0;
+    if (card.lockIp) {
+      const lk = ipLockKey(ip);
+      if (lk && segKey && !skipDev) {
+        if (card.lockKey && card.lockKey !== lk) return deny('这个设备已拉黑，请联系管理员', 'token_rejected');
+        if (!card.lockKey) card.lockKey = lk;
+      }
+    } else if (maxDev > 0 && segKey && !skipDev) {
       card.ips = Array.isArray(card.ips) ? card.ips : [];
       if (card.ips.indexOf(segKey) < 0) {
         if (card.ips.length >= maxDev) {

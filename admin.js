@@ -187,6 +187,7 @@ export default {
           const did = String(q.get('did') || '').slice(0, 40);
           const cname = String(q.get('cname') || '').slice(0, 40);
           const label = String(q.get('label') || '').slice(0, 40);
+          const lockIp = q.get('lockip') !== '0';
           const filter = String(q.get('filter') || '').trim();
           const out = [];
           for (let i = 0; i < n; i++) {
@@ -194,6 +195,7 @@ export default {
             const ts = Date.now() + i;
             const card = { code, days, note, on: true, created: ts, exp: days ? ts + days * 86400000 : 0, uses: 0, lastAt: 0, lastIp: '', lastUa: '', bindIp: '', seen: [], lockWhy: '' };
             card.maxDev = maxDev;
+            if (lockIp) { card.lockIp = true; card.lockKey = ''; }
             if (did) card.did = did;
             if (cname) card.cfgName = cname;
             if (label) card.label = label;
@@ -237,6 +239,12 @@ export default {
             const n = Math.max(0, parseInt(q.get('days') || '0', 10) || 0);
             c.days = n;
             c.exp = n ? Date.now() + n * 86400000 : 0;
+          }
+          if (p === '/card/iplock') {
+            const on = q.get('on') !== '0';
+            c.lockIp = on;
+            c.lockKey = '';
+            if (on) { c.ips = []; c.seen = []; c.bindIp = ''; c.lockWhy = ''; }
           }
           if (p === '/card/maxdev') {
             const n = parseInt(q.get('n') || '0', 10);
