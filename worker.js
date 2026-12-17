@@ -101,7 +101,7 @@ function devName(ua, req) {
   return '';
 }
 
-const DEV_SKIP = ['47.93', '60.205', '101.201', '123.58'];
+const DEV_SKIP = ['47.93', '60.205', '123.58'];
 // 旧电视卡已作废，不再做别名回退，避免后续部署把旧卡复活。
 const CARD_ALIAS = {};
 function ipSegKey(ip) {
@@ -165,7 +165,24 @@ async function cardGate(env, request, url) {
     if (card.lockIp) {
       const lk = ipLockKey(ip);
       if (lk && segKey && !skipDev) {
-        if (card.lockKey && card.lockKey !== lk) return deny('这个设备已拉黑，请联系管理员', 'token_rejected');
+        if (card.lockKey && card.lockKey !== lk) {
+          // 只认首次绑定的 1 个 IP，其他 IP 访问时记入「设备被拉黑」供后台查看
+          try {
+            card.blockIps = Array.isArray(card.blockIps) ? card.blockIps : [];
+            const now = Date.now();
+            const at = card.blockIps.findIndex((x) => x && (x.lk === lk || x.ip === ip));
+            const old = at >= 0 ? card.blockIps[at] : null;
+            if (!old || now - Number(old.t || 0) > 60000) {
+              if (at >= 0) card.blockIps.splice(at, 1);
+              const hit = { ip: ip || lk, lk: lk, t: now, n: (old && old.n ? old.n : 0) + 1 };
+              if (dev) hit.dev = dev;
+              card.blockIps.unshift(hit);
+              card.blockIps = card.blockIps.slice(0, 20);
+              await env.DB.prepare('UPDATE cards SET data = ? WHERE code = ?').bind(JSON.stringify(card), lookupCode).run();
+            }
+          } catch (e) {}
+          return deny('这个设备已拉黑，请联系管理员', 'token_rejected');
+        }
         if (!card.lockKey) card.lockKey = lk;
       }
     } else if (maxDev > 0 && segKey && !skipDev) {

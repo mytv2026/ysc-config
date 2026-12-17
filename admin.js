@@ -193,7 +193,7 @@ export default {
           for (let i = 0; i < n; i++) {
             const code = forceCode || `HY-${g(4)}-${g(4)}-${g(4)}`;
             const ts = Date.now() + i;
-            const card = { code, days, note, on: true, created: ts, exp: days ? ts + days * 86400000 : 0, uses: 0, lastAt: 0, lastIp: '', lastUa: '', bindIp: '', seen: [], lockWhy: '' };
+            const card = { code, days, note, on: true, created: ts, exp: days ? ts + days * 86400000 : 0, uses: 0, lastAt: 0, lastIp: '', lastUa: '', bindIp: '', seen: [], blockIps: [], lockWhy: '' };
             card.maxDev = maxDev;
             if (lockIp) { card.lockIp = true; card.lockKey = ''; }
             if (did) card.did = did;
@@ -217,7 +217,7 @@ export default {
           if (p === '/card/toggle') c.on = !c.on;
           if (p === '/card/rename') c.note = String(q.get('note') || q.get('v') || '').slice(0, 40);
           if (p === '/card/black') { c.ban = true; c.on = false; c.lockWhy = '手工禁卡'; }
-          if (p === '/card/unbind') { c.bindIp = ''; c.seen = []; c.ips = []; c.lockKey = ''; c.lockWhy = ''; }
+          if (p === '/card/unbind') { c.bindIp = ''; c.seen = []; c.ips = []; c.lockKey = ''; c.blockIps = []; c.lockWhy = ''; }
           if (p === '/card/did') c.did = String(q.get('did') || '').slice(0, 40);
           if (p === '/card/cname') c.cfgName = String(q.get('v') || q.get('cname') || '').slice(0, 40);
           if (p === '/card/label') c.label = String(q.get('v') || q.get('label') || '').slice(0, 40);
@@ -244,6 +244,7 @@ export default {
             const on = q.get('on') !== '0';
             c.lockIp = on;
             c.lockKey = '';
+            c.blockIps = [];
             if (on) { c.ips = []; c.seen = []; c.bindIp = ''; c.lockWhy = ''; }
           }
           if (p === '/card/maxdev') {
@@ -251,7 +252,7 @@ export default {
             c.maxDev = isNaN(n) || n < 1 ? 4 : Math.min(99, n);
             if (q.get('reset') === '1') {
               c.ips = [];
-              const SK = ['47.93', '60.205', '101.201', '123.58'];
+              const SK = ['47.93', '60.205', '123.58'];
               c.seen = (Array.isArray(c.seen) ? c.seen : []).filter((x) => x && SK.indexOf(String(x.k)) < 0);
               if (q.get('hard') === '1' || /curl|wget|python|headless/i.test(String(c.lastUa || ''))) { c.lastIp = ''; c.lastUa = ''; }
               if (SK.some((x) => String(c.lastIp || '').indexOf(x) === 0)) { c.lastIp = ''; c.lastUa = ''; }
