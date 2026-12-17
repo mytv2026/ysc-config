@@ -1905,12 +1905,17 @@ async function apkReport(request, env, url) {
   };
   try {
     if (env && env.DB) {
-      const key = 'apkreport:' + String(ts).padStart(15, '0') + ':' + Math.random().toString(36).slice(2, 8);
+      const isHb = item.type === 'heartbeat';
+      const key = (isHb ? 'apkhb:' : 'apkreport:') + String(ts).padStart(15, '0') + ':' + Math.random().toString(36).slice(2, 8);
       await env.DB.prepare('INSERT INTO meta(k,v) VALUES(?,?)').bind(key, JSON.stringify(item)).run();
       if (Math.random() < 0.15) {
         try {
           const oldRows = (await env.DB.prepare("SELECT k FROM meta WHERE k LIKE 'apkreport:%' ORDER BY k DESC LIMIT 50 OFFSET 300").all()).results || [];
           for (const r of oldRows) await env.DB.prepare('DELETE FROM meta WHERE k = ?').bind(r.k).run();
+        } catch (e) {}
+        try {
+          const oldHb = (await env.DB.prepare("SELECT k FROM meta WHERE k LIKE 'apkhb:%' ORDER BY k DESC LIMIT 30 OFFSET 30").all()).results || [];
+          for (const r of oldHb) await env.DB.prepare('DELETE FROM meta WHERE k = ?').bind(r.k).run();
         } catch (e) {}
       }
     }

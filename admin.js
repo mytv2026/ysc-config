@@ -283,10 +283,16 @@ export default {
           const rows = (await env.DB.prepare("SELECT v FROM meta WHERE k LIKE 'apkreport:%' ORDER BY k DESC LIMIT 120").all()).results || [];
           const list = [];
           for (const r of rows) { try { list.push(JSON.parse(r.v)); } catch (e) {} }
-          return Response.json({ ok: true, list });
+          let hb = null;
+          try {
+            const hrow = await env.DB.prepare("SELECT v FROM meta WHERE k LIKE 'apkhb:%' ORDER BY k DESC LIMIT 1").first();
+            if (hrow) hb = JSON.parse(hrow.v);
+          } catch (e) {}
+          return Response.json({ ok: true, list, hb });
         }
         if (p === '/report/clear') {
           await env.DB.prepare("DELETE FROM meta WHERE k LIKE 'apkreport:%'").run();
+          await env.DB.prepare("DELETE FROM meta WHERE k LIKE 'apkhb:%'").run();
           return Response.json({ ok: true });
         }
         if (p === '/logs') {
