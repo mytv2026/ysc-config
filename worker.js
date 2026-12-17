@@ -2015,10 +2015,6 @@ export default {
       const code = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
       const list = [];
       if (code) list.push({ name: 'mino影视（自建 153 站）', url: 'https://cfg.m2027.icu?t=' + encodeURIComponent(code) });
-      if (url.searchParams.get('easy') === '1') {
-        list.push({ name: 'Easy 12.11（主力·在线）', url: 'https://15318.kstore.space/easytv.jpg' });
-        list.push({ name: 'Easy 12.11（备用·gh代理）', url: 'https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/easytv.jpg' });
-      }
       return new Response(JSON.stringify({ urls: list }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
     }
     if (url.pathname.indexOf('/line/') === 0) {
@@ -2344,6 +2340,9 @@ export default {
       if (!/^[A-Za-z0-9_.\-\/%]+$/.test(rest)) return new Response('bad', { status: 400 });
       if (rest.indexOf('%') >= 0) return new Response('bad', { status: 400 });
       if (rest.indexOf('..') >= 0 || /[\x00-\x1f]/.test(rest)) return new Response('bad', { status: 400 });
+      if (/^mytv2026\/ysc-config\/(?:main|master|[0-9a-f]{7,40})\/doubao[^/]*\.json$/i.test(rest)) {
+        return new Response('gone', { status: 410, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*' } });
+      }
       const isUpdateManifest = rest === 'mytv2026/mytv-update/main/latest.txt';
       if (isUpdateManifest) {
         try {
@@ -2434,18 +2433,7 @@ export default {
       return new Response(body, { status: 200, headers });
     }
     if (/^\/py-[a-z0-9-]+\.json$/.test(url.pathname) || url.pathname === '/py-test.json' || url.pathname === '/py-config.json') {
-      const up = await fetch('https://raw.githubusercontent.com/mytv2026/ysc-config/main' + url.pathname, {
-        headers: { 'user-agent': 'ysc-config-worker' },
-        cf: { cacheTtl: 60, cacheEverything: true }
-      });
-      const t = up.ok ? await up.text() : '{"sites":[]}';
-      return new Response(t, {
-        headers: {
-          'content-type': 'application/json; charset=utf-8',
-          'cache-control': 'no-store, max-age=0',
-          'access-control-allow-origin': '*'
-        }
-      });
+      return new Response('test entry closed', { status: 410, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*' } });
     }
     if (url.pathname === '/live/core7.m3u') {
       let pick = null;
