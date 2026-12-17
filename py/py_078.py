@@ -45,11 +45,19 @@ class Spider(Spider):
         hd = headers or self.headers
         resp = None
         try:
-            resp = self.fetch(url, headers=hd)
+            resp = self.fetch(url, headers=hd, verify=False)
+        except TypeError:
+            try:
+                resp = self.fetch(url, headers=hd)
+            except Exception:
+                resp = None
+        except Exception:
+            resp = None
+        try:
             if resp is not None and (getattr(resp, 'text', '') or '').strip():
                 return resp
         except Exception:
-            resp = None
+            pass
         if requests is not None:
             try:
                 r2 = requests.get(url, headers=hd, timeout=20, verify=False)
