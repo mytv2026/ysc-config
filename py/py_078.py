@@ -37,18 +37,32 @@ class Spider(Spider):
     def localProxy(self, param):
         return None
 
-    # 兼容新旧电视端框架：不直接依赖 base.fetch 的 params/verify 参数
+    # 兼容手机/电视端不同框架：优先走宿主 fetch，失败再直连 requests
     def _http_get(self, url, params=None, headers=None):
         if params:
             sep = '&' if '?' in url else '?'
             url = url + sep + urlencode(params)
         hd = headers or self.headers
-        if requests is not None:
-            return requests.get(url, headers=hd, timeout=20, verify=False)
+        resp = None
         try:
-            return self.fetch(url, headers=hd)
+            resp = self.fetch(url, headers=hd)
+            if resp is not None and (getattr(resp, 'text', '') or '').strip():
+                return resp
         except Exception:
+            resp = None
+        if requests is not None:
+            try:
+                r2 = requests.get(url, headers=hd, timeout=20, verify=False)
+                if r2 is not None and (getattr(r2, 'text', '') or '').strip():
+                    return r2
+            except Exception:
+                pass
+        if resp is not None:
+            return resp
+        try:
             return self.fetch(url)
+        except Exception:
+            raise RuntimeError('request failed')
 
     def _json(self, resp):
         try:
