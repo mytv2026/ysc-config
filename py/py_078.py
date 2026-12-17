@@ -5,6 +5,12 @@ import json
 import time
 import random
 import string
+from urllib.parse import urlencode
+
+try:
+    import requests
+except Exception:
+    requests = None
 
 sys.path.append('..')
 from base.spider import Spider
@@ -30,6 +36,28 @@ class Spider(Spider):
 
     def localProxy(self, param):
         return None
+
+    # 兼容新旧电视端框架：不直接依赖 base.fetch 的 params/verify 参数
+    def _http_get(self, url, params=None, headers=None):
+        if params:
+            sep = '&' if '?' in url else '?'
+            url = url + sep + urlencode(params)
+        hd = headers or self.headers
+        if requests is not None:
+            return requests.get(url, headers=hd, timeout=20, verify=False)
+        try:
+            return self.fetch(url, headers=hd)
+        except Exception:
+            return self.fetch(url)
+
+    def _json(self, resp):
+        try:
+            return resp.json()
+        except Exception:
+            try:
+                return json.loads(resp.text)
+            except Exception:
+                return {}
 
     host = "https://live.douyin.com"
     ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
@@ -74,12 +102,19 @@ class Spider(Spider):
         if self.cookie_cache:
             return self.cookie_cache
         try:
-            resp = self.fetch(self.host, headers=self.headers, verify=False)
+            resp = self._http_get(self.host, headers=self.headers)
             cookies = resp.headers.get('set-cookie', '')
             if cookies:
                 match = re.search(r'ttwid=([^;]+)', cookies)
                 if match:
                     self.cookie_cache = f"ttwid={match.group(1)}"
+            if not self.cookie_cache:
+                try:
+                    ck = resp.cookies.get('ttwid') if resp.cookies else ''
+                    if ck:
+                        self.cookie_cache = f"ttwid={ck}"
+                except Exception:
+                    pass
         except Exception:
             pass
         return self.cookie_cache
@@ -262,8 +297,8 @@ class Spider(Spider):
         list_ = []
         for url in urls:
             try:
-                resp = self.fetch(url, headers=headers, params=params, verify=False)
-                data = resp.json()
+                resp = self._http_get(url, headers=headers, params=params)
+                data = self._json(resp)
                 if data.get('status_code') != 0:
                     continue
                 if not data.get('data', {}).get('data'):
@@ -315,9 +350,9 @@ class Spider(Spider):
                 "count": "20",
                 "os_version": "10"
             }
-            r = self.fetch("https://www.douyin.com/aweme/v1/web/live/search/",
-                           params=params1, headers=headers, verify=False)
-            data = r.json()
+            r = self._http_get("https://www.douyin.com/aweme/v1/web/live/search/",
+                               params=params1, headers=headers)
+            data = self._json(r)
             list_ = self._extract_search_videos(data.get('data'))
             if list_:
                 return {"list": list_, "page": 1}
@@ -336,9 +371,9 @@ class Spider(Spider):
                 "count": "20",
                 "os_version": "10"
             }
-            r = self.fetch("https://www.douyin.com/aweme/v1/web/general/search/stream/",
-                           params=params2, headers=headers, verify=False)
-            data = r.json()
+            r = self._http_get("https://www.douyin.com/aweme/v1/web/general/search/stream/",
+                               params=params2, headers=headers)
+            data = self._json(r)
             list_ = self._extract_search_videos(data.get('data'))
             if list_:
                 return {"list": list_, "page": 1}
@@ -348,8 +383,8 @@ class Spider(Spider):
         # 降级分区搜索
         try:
             part_url = f"https://live.douyin.com/webcast/web/partition/search/?keyword={kw}&aid=6383"
-            r = self.fetch(part_url, headers=self._get_headers(), verify=False)
-            data = r.json()
+            r = self._http_get(part_url, headers=self._get_headers())
+            data = self._json(r)
             partitions = data.get('data', {}).get('SearchResult', [])
             if not partitions:
                 return {"list": [], "page": 1}
@@ -406,8 +441,8 @@ class Spider(Spider):
         }
         headers = self._get_headers()
         try:
-            r = self.fetch(url, params=params, headers=headers, verify=False)
-            data = r.json()
+            r = self._http_get(url, params=params, headers=headers)
+            data = self._json(r)
             if not data.get('data', {}).get('data'):
                 return {"list": []}
             info = data['data']['data'][0]
