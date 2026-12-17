@@ -181,18 +181,22 @@ export default {
           const days = Math.max(0, parseInt(q.get('days') || '0', 10) || 0);
           const note = String(q.get('note') || '').slice(0, 40);
           const forceCode = String(q.get('code') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
-          const maxDev = parseInt(q.get('maxdev') || '0', 10) || 0;
+          let maxDev = parseInt(q.get('maxdev') || '0', 10) || 0;
+          if (!maxDev || maxDev < 1) maxDev = 4;
+          if (maxDev > 99) maxDev = 99;
           const did = String(q.get('did') || '').slice(0, 40);
           const cname = String(q.get('cname') || '').slice(0, 40);
+          const label = String(q.get('label') || '').slice(0, 40);
           const filter = String(q.get('filter') || '').trim();
           const out = [];
           for (let i = 0; i < n; i++) {
             const code = forceCode || `HY-${g(4)}-${g(4)}-${g(4)}`;
             const ts = Date.now() + i;
             const card = { code, days, note, on: true, created: ts, exp: days ? ts + days * 86400000 : 0, uses: 0, lastAt: 0, lastIp: '', lastUa: '', bindIp: '', seen: [], lockWhy: '' };
-            if (maxDev) card.maxDev = maxDev;
+            card.maxDev = maxDev;
             if (did) card.did = did;
             if (cname) card.cfgName = cname;
+            if (label) card.label = label;
             if (filter) card.siteFilter = filter.split(/[|,]/).map((x) => x.trim()).filter(Boolean).slice(0, 200);
             const exist = (await cards(env)).find((x) => x.code === code);
             if (exist) { out.push(code); continue; }
@@ -214,6 +218,7 @@ export default {
           if (p === '/card/unbind') { c.bindIp = ''; c.seen = []; c.ips = []; c.lockWhy = ''; }
           if (p === '/card/did') c.did = String(q.get('did') || '').slice(0, 40);
           if (p === '/card/cname') c.cfgName = String(q.get('v') || q.get('cname') || '').slice(0, 40);
+          if (p === '/card/label') c.label = String(q.get('v') || q.get('label') || '').slice(0, 40);
           if (p === '/card/filter') {
             const raw = String(q.get('v') || '').trim();
             c.siteFilter = raw ? raw.split(/[|,]/).map((x) => x.trim()).filter(Boolean).slice(0, 200) : [];
@@ -235,7 +240,7 @@ export default {
           }
           if (p === '/card/maxdev') {
             const n = parseInt(q.get('n') || '0', 10);
-            c.maxDev = isNaN(n) || n < 0 ? 0 : n;
+            c.maxDev = isNaN(n) || n < 1 ? 4 : Math.min(99, n);
             if (q.get('reset') === '1') {
               c.ips = [];
               const SK = ['47.93', '60.205', '101.201', '123.58'];

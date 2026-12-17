@@ -144,7 +144,7 @@ async function cardGate(env, request, url) {
     const ip = request.headers.get('cf-connecting-ip') || '';
     const dev = devName(ua, request);
     const segKey = ipSegKey(ip);
-    const maxDev = Number(card.maxDev || 0);
+    const maxDev = Number(card.maxDev || 4);
     const robot = /curl|wget|python|ysc-config-worker|headless|postman|scrapy|httpie|fiddler|charles|mitmproxy|httpcanary|reqable|insomnia/i.test(ua);
     if (robot) return deny('请用播放器打开', 'token_rejected');
     if (maxDev > 0 && segKey && DEV_SKIP.indexOf(segKey) < 0) {
