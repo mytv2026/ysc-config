@@ -217,7 +217,7 @@ export default {
           if (p === '/card/toggle') c.on = !c.on;
           if (p === '/card/rename') c.note = String(q.get('note') || q.get('v') || '').slice(0, 40);
           if (p === '/card/black') { c.ban = true; c.on = false; c.lockWhy = '手工禁卡'; }
-          if (p === '/card/unbind') { c.bindIp = ''; c.seen = []; c.ips = []; c.lockWhy = ''; }
+          if (p === '/card/unbind') { c.bindIp = ''; c.seen = []; c.ips = []; c.lockKey = ''; c.lockWhy = ''; }
           if (p === '/card/did') c.did = String(q.get('did') || '').slice(0, 40);
           if (p === '/card/cname') c.cfgName = String(q.get('v') || q.get('cname') || '').slice(0, 40);
           if (p === '/card/label') c.label = String(q.get('v') || q.get('label') || '').slice(0, 40);
