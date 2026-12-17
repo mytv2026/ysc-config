@@ -1875,6 +1875,49 @@ async function biliMpdRoute(request, env, url) {
   return new Response(v, { status: 200, headers: Object.assign({}, baseHdr, { 'content-type': 'application/dash+xml; charset=utf-8' }) });
 }
 
+async function apkReport(request, env, url) {
+  const cors = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'POST, GET, OPTIONS', 'access-control-allow-headers': 'content-type' };
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+  let d = {};
+  try {
+    if (request.method === 'POST') {
+      const txt = await request.text();
+      if (txt && txt.length < 20000) { try { d = JSON.parse(txt); } catch (e) { d = {}; } }
+    }
+  } catch (e) {}
+  if (!d || typeof d !== 'object') d = {};
+  if (request.method === 'GET' || request.method === 'HEAD') {
+    for (const [k, v] of url.searchParams) if (!(k in d)) d[k] = v;
+  }
+  const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n);
+  const ts = Date.now();
+  const item = {
+    at: ts,
+    type: clean(d.type || 'issue', 24),
+    msg: clean(d.msg, 300),
+    channel: clean(d.channel, 80),
+    url: clean(d.url, 320),
+    extra: clean(d.extra, 200),
+    dev: clean(d.dev, 60),
+    ver: clean(d.ver, 40),
+    android: clean(d.android, 30),
+    ip: clean(request.headers.get('cf-connecting-ip') || '', 80)
+  };
+  try {
+    if (env && env.DB) {
+      const key = 'apkreport:' + String(ts).padStart(15, '0') + ':' + Math.random().toString(36).slice(2, 8);
+      await env.DB.prepare('INSERT INTO meta(k,v) VALUES(?,?)').bind(key, JSON.stringify(item)).run();
+      if (Math.random() < 0.15) {
+        try {
+          const oldRows = (await env.DB.prepare("SELECT k FROM meta WHERE k LIKE 'apkreport:%' ORDER BY k DESC LIMIT 50 OFFSET 300").all()).results || [];
+          for (const r of oldRows) await env.DB.prepare('DELETE FROM meta WHERE k = ?').bind(r.k).run();
+        } catch (e) {}
+      }
+    }
+  } catch (e) {}
+  return Response.json({ ok: true, at: ts }, { headers: Object.assign({ 'cache-control': 'no-store' }, cors) });
+}
+
 export default {
 
   async scheduled(event, env, ctx) {
@@ -2054,6 +2097,7 @@ export default {
       try { const v = await env.CFGLOG.get('live_pick'); pick = v ? JSON.parse(v) : null; } catch (e) {}
       return Response.json({ ok: true, part: r.part, parts: r.parts, okN: r.ok, total: r.total, pick: pick });
     }
+    if (url.pathname === '/report' || url.pathname === '/report/') return apkReport(request, env, url);
     if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {
       // 日常后台：新版（源码在 mytv2026/ysc-admin），配色和图标沿用老后台
       return adminWorker.fetch(request, env, ctx);
@@ -2271,6 +2315,23 @@ export default {
     if (/^\/gh\/mytv2026\/ysc-config\/main\/doubao_(?:hybrid(?:_v3|_v4)?|suspect_v5|universal3b?)\.json$/.test(url.pathname)) {
       return new Response('gone', { status: 410, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
     }
+    if (url.pathname.startsWith('/dl/')) {
+      const dn = url.pathname.slice(4);
+      if (!/^[A-Za-z0-9_.-]+$/.test(dn)) return new Response('bad', { status: 400, headers: { 'cache-control': 'no-store' } });
+      let ab = null;
+      try { ab = await env.CFGLOG.get('dl:' + dn, 'arrayBuffer'); } catch (e) { ab = null; }
+      if (!ab) return new Response('not found', { status: 404, headers: { 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
+      return new Response(ab, {
+        status: 200,
+        headers: {
+          'content-type': 'application/vnd.android.package-archive',
+          'content-length': String(ab.byteLength),
+          'content-disposition': 'attachment; filename="' + dn + '"',
+          'cache-control': 'public, max-age=86400',
+          'access-control-allow-origin': '*'
+        }
+      });
+    }
     if (url.pathname.startsWith('/gh/')) {
       let rest = __testPath.slice(4);
       const semi = rest.indexOf(';md5;');
@@ -2278,14 +2339,31 @@ export default {
       if (!/^[A-Za-z0-9_.\-\/%]+$/.test(rest)) return new Response('bad', { status: 400 });
       if (rest.indexOf('%') >= 0) return new Response('bad', { status: 400 });
       if (rest.indexOf('..') >= 0 || /[\x00-\x1f]/.test(rest)) return new Response('bad', { status: 400 });
+      const isUpdateManifest = rest === 'mytv2026/mytv-update/main/latest.txt';
+      if (isUpdateManifest) {
+        try {
+          const kvManifest = await env.CFGLOG.get('update:latest');
+          if (kvManifest) return new Response(kvManifest, { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'no-store' } });
+        } catch (e) {}
+      }
       const urls = [];
       const m = rest.match(/^([^/]+)\/([^/]+)\/(main|master)\/(.+)$/);
-      if (m) urls.push(`https://cdn.jsdelivr.net/gh/${m[1]}/${m[2]}@${m[3]}/${m[4]}`);
-      urls.push('https://ghfast.top/https://raw.githubusercontent.com/' + rest);
-      urls.push('https://raw.githubusercontent.com/' + rest);
+      if (isUpdateManifest) {
+        const bust = '?t=' + Date.now();
+        urls.push('https://raw.githubusercontent.com/' + rest + bust);
+        urls.push('https://ghfast.top/https://raw.githubusercontent.com/' + rest + bust);
+      } else {
+        if (m) urls.push(`https://cdn.jsdelivr.net/gh/${m[1]}/${m[2]}@${m[3]}/${m[4]}`);
+        urls.push('https://ghfast.top/https://raw.githubusercontent.com/' + rest);
+        urls.push('https://raw.githubusercontent.com/' + rest);
+      }
       for (const u of urls) {
         try {
-          const up2 = await fetch(u, {
+          const up2 = await fetch(u, isUpdateManifest ? {
+            headers: { 'user-agent': 'ysc-config-worker', 'cache-control': 'no-cache' },
+            cf: { cacheTtl: 0 },
+            signal: AbortSignal.timeout(5000)
+          } : {
             headers: { 'user-agent': 'ysc-config-worker' },
             cf: { cacheTtl: 86400, cacheEverything: true },
             signal: AbortSignal.timeout(5000)
@@ -2298,7 +2376,7 @@ export default {
             headers: {
               'content-type': up2.headers.get('content-type') || 'application/octet-stream',
               'access-control-allow-origin': '*',
-              'cache-control': 'public, max-age=86400'
+              'cache-control': isUpdateManifest ? 'no-store' : 'public, max-age=86400'
             }
           });
         } catch (e) {}

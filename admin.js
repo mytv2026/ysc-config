@@ -279,6 +279,16 @@ export default {
           return Response.json({ ok: true });
         }
 
+        if (p === '/report/list') {
+          const rows = (await env.DB.prepare("SELECT v FROM meta WHERE k LIKE 'apkreport:%' ORDER BY k DESC LIMIT 120").all()).results || [];
+          const list = [];
+          for (const r of rows) { try { list.push(JSON.parse(r.v)); } catch (e) {} }
+          return Response.json({ ok: true, list });
+        }
+        if (p === '/report/clear') {
+          await env.DB.prepare("DELETE FROM meta WHERE k LIKE 'apkreport:%'").run();
+          return Response.json({ ok: true });
+        }
         if (p === '/logs') {
           const rows = (await env.DB.prepare('SELECT t,ip,ua,type,detail,at FROM logs ORDER BY at DESC LIMIT 200').all()).results || [];
           const agg = {};
