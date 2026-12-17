@@ -245,14 +245,15 @@ export default {
             c.lockIp = on;
             c.lockKey = '';
             c.blockIps = [];
-            if (on) { c.ips = []; c.seen = []; c.bindIp = ''; c.lockWhy = ''; }
+            c.ips = [];
+            if (on) { c.seen = []; c.bindIp = ''; c.lockWhy = ''; }
           }
           if (p === '/card/maxdev') {
             const n = parseInt(q.get('n') || '0', 10);
             c.maxDev = isNaN(n) || n < 1 ? 4 : Math.min(99, n);
             if (q.get('reset') === '1') {
               c.ips = [];
-              const SK = ['47.93', '60.205', '123.58'];
+              const SK = [];
               c.seen = (Array.isArray(c.seen) ? c.seen : []).filter((x) => x && SK.indexOf(String(x.k)) < 0);
               if (q.get('hard') === '1' || /curl|wget|python|headless/i.test(String(c.lastUa || ''))) { c.lastIp = ''; c.lastUa = ''; }
               if (SK.some((x) => String(c.lastIp || '').indexOf(x) === 0)) { c.lastIp = ''; c.lastUa = ''; }

@@ -101,7 +101,7 @@ function devName(ua, req) {
   return '';
 }
 
-const DEV_SKIP = ['47.93', '60.205', '123.58'];
+const DEV_SKIP = [];
 // 旧电视卡已作废，不再做别名回退，避免后续部署把旧卡复活。
 const CARD_ALIAS = {};
 function ipSegKey(ip) {
@@ -167,6 +167,7 @@ async function cardGate(env, request, url) {
       if (lk && segKey && !skipDev) {
         if (card.lockKey && card.lockKey !== lk) {
           // 只认首次绑定的 1 个 IP，其他 IP 访问时记入「设备被拉黑」供后台查看
+          card.ips = [card.lockKey];
           try {
             card.blockIps = Array.isArray(card.blockIps) ? card.blockIps : [];
             const now = Date.now();
@@ -184,6 +185,7 @@ async function cardGate(env, request, url) {
           return deny('这个设备已拉黑，请联系管理员', 'token_rejected');
         }
         if (!card.lockKey) card.lockKey = lk;
+        card.ips = [card.lockKey];
       }
     } else if (maxDev > 0 && segKey && !skipDev) {
       card.ips = Array.isArray(card.ips) ? card.ips : [];
