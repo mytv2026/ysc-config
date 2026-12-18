@@ -2015,6 +2015,14 @@ export default {
       const code = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
       const list = [];
       if (code) list.push({ name: 'mino影视（自建 153 站）', url: 'https://cfg.m2027.icu?t=' + encodeURIComponent(code) });
+      try {
+        const ln = await env.CFGLOG.get('line_niuer');
+        if (ln) {
+          let n = 0;
+          try { n = (JSON.parse(ln).sites || []).length; } catch (e) {}
+          list.push({ name: '牛二融合（自建 ' + (n || 216) + ' 站）', url: 'https://cfg.m2027.icu/line/niuer' });
+        }
+      } catch (e) {}
       return new Response(JSON.stringify({ urls: list }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
     }
     if (url.pathname.indexOf('/line/') === 0) {
