@@ -2134,7 +2134,7 @@ export default {
       const c = await loadConfig();
       let sites = 0, updated = '';
       try { const j = JSON.parse(c.text); sites = (j.sites || []).length; updated = j.updateTime || ''; } catch (e) {}
-      return Response.json({ ok: true, sites, updated, source: c.source }, { headers: { 'x-build': 'guazi-jar-20261218' } });
+      return Response.json({ ok: true, sites, updated, source: c.source }, { headers: { 'x-build': 'guazi-jar-20261218b' } });
     }
     if (url.pathname === '/live/yang.m3u' || url.pathname === '/live/yonsm.m3u') {
       const yk = url.pathname === '/live/yang.m3u' ? 'live_yang' : 'live_yonsm';
@@ -2660,8 +2660,8 @@ export default {
     try {
       ccNow = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
       if (ccNow) {
-        cfgKey = 'cfg:' + ccNow;
-        cfgStaleKey = 'cfg_stale:' + ccNow;
+        cfgKey = 'cfg_gz:' + ccNow;
+        cfgStaleKey = 'cfg_stale_gz:' + ccNow;
         const ua0 = request.headers.get('user-agent') || '';
         cfgRobot = /curl|wget|python|headless|postman|scrapy|httpie/i.test(ua0);
         const primary = await kvRead(env, cfgKey);
