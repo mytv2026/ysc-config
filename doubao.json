@@ -183,7 +183,7 @@
  "name": "mino影视",
  "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
  "version": "auto202612152205",
- "updateTime": "2026-12-18 22:20 (北京时间)",
+ "updateTime": "2026-12-18 22:35 (北京时间)",
  "lives": [
   {
    "name": "直播｜全频道（备用）",
@@ -2132,6 +2132,19 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
+  },
+  {
+   "key": "kulao_naifei",
+   "name": "👖奈飞",
+   "type": 1,
+   "api": "https://api.wsyzy.net/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "categories": [
+    "Netflix电影",
+    "Netflix自制剧"
+   ]
   }
  ],
  "tmdb": "https://m2027.icu/3"
