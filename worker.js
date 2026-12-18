@@ -59,6 +59,8 @@ function trimJars(text) {
         if (/^csp_Bili/.test(String(s.api || '')) && s.jar) continue;
         // 瓜子秒播/体育单独使用哥哥 12-17 的 Guard jar，其余站点仍走通用单 jar
         if (/^(ge_)?WexAiGuaZi$/.test(String(s.key || '')) || s.key === 'ge_SportAiGuaZi') continue;
+        // 咕噜4K/苹果2K/闪电网盘需要 easy12.18 包内的新版实现，保留其独立 jar
+        if (String(s.jar || '').indexOf('452e5b902b0aad2f45d393db56a6d4d2') >= 0) continue;
         delete s.jar;
       }
       return JSON.stringify(d);
@@ -2134,7 +2136,7 @@ export default {
       const c = await loadConfig();
       let sites = 0, updated = '';
       try { const j = JSON.parse(c.text); sites = (j.sites || []).length; updated = j.updateTime || ''; } catch (e) {}
-      return Response.json({ ok: true, sites, updated, source: c.source }, { headers: { 'x-build': 'add-sources-20261218c' } });
+      return Response.json({ ok: true, sites, updated, source: c.source }, { headers: { 'x-build': 'add-sources-20261218d' } });
     }
     if (url.pathname === '/live/yang.m3u' || url.pathname === '/live/yonsm.m3u') {
       const yk = url.pathname === '/live/yang.m3u' ? 'live_yang' : 'live_yonsm';
@@ -2660,8 +2662,8 @@ export default {
     try {
       ccNow = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
       if (ccNow) {
-        cfgKey = 'cfg_gz7:' + ccNow;
-        cfgStaleKey = 'cfg_stale_gz7:' + ccNow;
+        cfgKey = 'cfg_gz8:' + ccNow;
+        cfgStaleKey = 'cfg_stale_gz8:' + ccNow;
         const ua0 = request.headers.get('user-agent') || '';
         cfgRobot = /curl|wget|python|headless|postman|scrapy|httpie/i.test(ua0);
         const primary = await kvRead(env, cfgKey);
