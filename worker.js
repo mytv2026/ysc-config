@@ -57,6 +57,8 @@ function trimJars(text) {
         if (s.key === 'config' && s.jar) continue;
         if (/^bili_(wx|new)_/.test(String(s.key || '')) && s.jar) continue;
         if (/^csp_Bili/.test(String(s.api || '')) && s.jar) continue;
+        // 瓜子秒播/体育单独使用哥哥 12-17 的 Guard jar，其余站点仍走通用单 jar
+        if (/^(ge_)?WexAiGuaZi$/.test(String(s.key || '')) || s.key === 'ge_SportAiGuaZi') continue;
         delete s.jar;
       }
       return JSON.stringify(d);
@@ -2132,7 +2134,7 @@ export default {
       const c = await loadConfig();
       let sites = 0, updated = '';
       try { const j = JSON.parse(c.text); sites = (j.sites || []).length; updated = j.updateTime || ''; } catch (e) {}
-      return Response.json({ ok: true, sites, updated, source: c.source }, { headers: { 'x-build': 'reset-284ebc5' } });
+      return Response.json({ ok: true, sites, updated, source: c.source }, { headers: { 'x-build': 'guazi-jar-20261218' } });
     }
     if (url.pathname === '/live/yang.m3u' || url.pathname === '/live/yonsm.m3u') {
       const yk = url.pathname === '/live/yang.m3u' ? 'live_yang' : 'live_yonsm';
