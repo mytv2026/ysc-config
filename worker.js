@@ -1928,6 +1928,91 @@ async function apkReport(request, env, url) {
   return Response.json({ ok: true, at: ts }, { headers: Object.assign({ 'cache-control': 'no-store' }, cors) });
 }
 
+
+// ===== TAO安全管家：好应用分享（APK 上传到 KV，随机链接取回） =====
+const TAO_SHARE_KEY = "4622b70c52ed45046e2a7c8f03f49280";
+function taoShareJson(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' }
+  });
+}
+function taoShareEq(a, b) {
+  const x = String(a || ''), y = String(b || '');
+  let diff = x.length ^ y.length;
+  const n = Math.max(x.length, y.length);
+  for (let i = 0; i < n; i++) diff |= (x.charCodeAt(i) || 0) ^ (y.charCodeAt(i) || 0);
+  return diff === 0;
+}
+function taoShareAuth(request) {
+  return taoShareEq(request.headers.get('x-tao-share-key') || '', TAO_SHARE_KEY);
+}
+async function handleTaoShare(request, env, url) {
+  if (!env.CFGLOG) return taoShareJson({ ok: false, error: 'kv_not_bound' }, 500);
+  try {
+    if (url.pathname === '/taosec/share' && request.method === 'POST') {
+      if (!taoShareAuth(request)) return taoShareJson({ ok: false, error: 'unauthorized' }, 401);
+      const maxBytes = 24 * 1024 * 1024;
+      const len = Number(request.headers.get('content-length') || 0);
+      if (!len || len <= 0) return taoShareJson({ ok: false, error: 'empty' }, 400);
+      if (len > maxBytes) return taoShareJson({ ok: false, error: 'too_large' }, 413);
+      let buf;
+      try { buf = await request.arrayBuffer(); } catch (e) { return taoShareJson({ ok: false, error: 'read_failed' }, 400); }
+      if (!buf || buf.byteLength <= 0 || buf.byteLength > maxBytes) return taoShareJson({ ok: false, error: 'too_large' }, 413);
+      let fname = '';
+      try { fname = decodeURIComponent(request.headers.get('x-file-name') || 'app.apk'); } catch (e) { fname = request.headers.get('x-file-name') || 'app.apk'; }
+      fname = String(fname).replace(/[\\/:*?"<>|\r\n]/g, '_').slice(-120) || 'app.apk';
+      let label = '';
+      try { label = decodeURIComponent(request.headers.get('x-apk-label') || ''); } catch (e) { label = ''; }
+      label = String(label).slice(0, 100);
+      const pkg = String(request.headers.get('x-apk-pkg') || '').slice(0, 120);
+      const ver = String(request.headers.get('x-apk-version') || '').slice(0, 60);
+      const sha = String(request.headers.get('x-sha256') || '').slice(0, 64);
+      const ts = Date.now();
+      const rnd = Array.from(crypto.getRandomValues(new Uint8Array(6))).map(b => b.toString(16).padStart(2, '0')).join('');
+      const id = ts.toString(36) + '-' + rnd;
+      await env.CFGLOG.put('tao:apk:' + id, buf, { metadata: { name: fname, label, pkg, ver, sha, size: buf.byteLength, ts } });
+      const meta = { id, name: fname, label, pkg, ver, sha, size: buf.byteLength, ts, url: 'https://cfg.m2027.icu/taosec/get/' + id };
+      await env.CFGLOG.put('tao:meta:' + id, JSON.stringify(meta));
+      return taoShareJson({ ok: true, id, url: meta.url, size: meta.size });
+    }
+    if (url.pathname === '/taosec/list' && request.method === 'GET') {
+      if (!taoShareAuth(request)) return taoShareJson({ ok: false, error: 'unauthorized' }, 401);
+      const r = await env.CFGLOG.list({ prefix: 'tao:meta:', limit: 60 });
+      const arr = [];
+      for (const k of (r.keys || [])) {
+        const v = await env.CFGLOG.get(k.name, 'json').catch(() => null);
+        if (v) arr.push(v);
+      }
+      arr.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      return taoShareJson({ ok: true, list: arr });
+    }
+    if (url.pathname.startsWith('/taosec/get/') && request.method === 'GET') {
+      const id = url.pathname.slice('/taosec/get/'.length).replace(/[^a-zA-Z0-9-]/g, '');
+      if (!id) return new Response('not found', { status: 404 });
+      let meta = null;
+      try { meta = await env.CFGLOG.get('tao:meta:' + id, 'json'); } catch (e) {}
+      let buf = null;
+      try { buf = await env.CFGLOG.get('tao:apk:' + id, 'arrayBuffer'); } catch (e) {}
+      if (!buf) return new Response('not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+      const name = (meta && meta.name) ? String(meta.name) : (id + '.apk');
+      const ascii = name.replace(/[^\x20-\x7e]/g, '_').replace(/["\\]/g, '_');
+      return new Response(buf, {
+        headers: {
+          'content-type': 'application/vnd.android.package-archive',
+          'content-length': String(buf.byteLength),
+          'content-disposition': 'attachment; filename="' + ascii + '"; filename*=UTF-8\'\'' + encodeURIComponent(name),
+          'cache-control': 'public, max-age=31536000, immutable',
+          'access-control-allow-origin': '*'
+        }
+      });
+    }
+    return new Response('not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+  } catch (e) {
+    return taoShareJson({ ok: false, error: String(e && e.message || e).slice(0, 160) }, 500);
+  }
+}
+
 export default {
 
   async scheduled(event, env, ctx) {
@@ -2124,6 +2209,7 @@ export default {
       try { const v = await env.CFGLOG.get('live_pick'); pick = v ? JSON.parse(v) : null; } catch (e) {}
       return Response.json({ ok: true, part: r.part, parts: r.parts, okN: r.ok, total: r.total, pick: pick });
     }
+    if (url.pathname.startsWith('/taosec/')) return await handleTaoShare(request, env, url);
     if (url.pathname === '/report' || url.pathname === '/report/') return apkReport(request, env, url);
     if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {
       // 日常后台：新版（源码在 mytv2026/ysc-admin），配色和图标沿用老后台
