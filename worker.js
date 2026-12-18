@@ -2015,12 +2015,20 @@ export default {
       const code = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
       const list = [];
       if (code) {
-        let testLine = false;
+        let niuerLine = false, superLine = false;
         try {
           const allow = String((await env.CFGLOG.get('line_niuer_cards')) || '').toUpperCase().split(/[,\s]+/).filter(Boolean);
-          testLine = allow.includes(code) || allow.includes('*');
+          niuerLine = allow.includes(code) || allow.includes('*');
         } catch (e) {}
-        if (testLine) {
+        try {
+          const allowS = String((await env.CFGLOG.get('line_super_cards')) || '').toUpperCase().split(/[,\s]+/).filter(Boolean);
+          superLine = allowS.includes(code) || allowS.includes('*');
+        } catch (e) {}
+        if (superLine) {
+          let n = 0;
+          try { const ln = await env.CFGLOG.get('line_super'); if (ln) n = (JSON.parse(ln).sites || []).length; } catch (e) {}
+          list.push({ name: '超级大包（自建 ' + (n || 627) + ' 站）', url: 'https://cfg.m2027.icu/line/super' });
+        } else if (niuerLine) {
           let n = 0;
           try { const ln = await env.CFGLOG.get('line_niuer'); if (ln) n = (JSON.parse(ln).sites || []).length; } catch (e) {}
           list.push({ name: '牛二融合（自建 ' + (n || 216) + ' 站）', url: 'https://cfg.m2027.icu/line/niuer' });
