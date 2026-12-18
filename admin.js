@@ -332,6 +332,25 @@ export default {
           }
         }
 
+        if (p === '/extwatch/state') {
+          const last = JSON.parse(await metaGet(env, 'extwatch_last', '{}'));
+          return Response.json({ ok: true, auto: (await metaGet(env, 'extwatch_auto', '1')) === '1', last });
+        }
+        if (p === '/extwatch/set') {
+          const v = q.get('auto');
+          if (v !== null) await metaSet(env, 'extwatch_auto', (v === '1' || v === 'true') ? '1' : '0');
+          return Response.json({ ok: true, auto: (await metaGet(env, 'extwatch_auto', '1')) === '1' });
+        }
+        if (p === '/extwatch/report') {
+          let d = {};
+          if (request.method === 'POST') { try { d = await request.json(); } catch (e) {} }
+          if (!d.t && q.get('t')) d = { t: q.get('t'), changed: +q.get('changed') || 0, pulled: +q.get('pulled') || 0, note: q.get('note') || '' };
+          const rec = { t: String(d.t || new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 19).replace('T', ' ')).slice(0, 19),
+            changed: +d.changed || 0, pulled: +d.pulled || 0, note: String(d.note || '').slice(0, 160) };
+          await metaSet(env, 'extwatch_last', JSON.stringify(rec));
+          return Response.json({ ok: true, last: rec });
+        }
+
         if (p === '/up/state') {
           const last = JSON.parse(await metaGet(env, 'up_last', '{}'));
           const hist = JSON.parse(await metaGet(env, 'up_hist', '[]'));
