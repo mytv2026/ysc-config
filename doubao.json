@@ -183,7 +183,7 @@
  "name": "mino影视",
  "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
  "version": "auto202612152205",
- "updateTime": "2026-12-18 22:05 (北京时间)",
+ "updateTime": "2026-12-18 22:20 (北京时间)",
  "lives": [
   {
    "name": "直播｜全频道（备用）",
@@ -250,6 +250,20 @@
    "url": "https://cfg.m2027.icu/live/xfy.m3u",
    "playerType": 2,
    "timeout": 20
+  },
+  {
+   "name": "👖裤佬抖音直播",
+   "type": 0,
+   "url": "https://douyin.445569.xyz/live.m3u",
+   "playerType": 2,
+   "timeout": 15
+  },
+  {
+   "name": "👖裤佬酷狗直播",
+   "type": 0,
+   "url": "https://kugou.445569.xyz/live.m3u",
+   "playerType": 2,
+   "timeout": 15
   }
  ],
  "sites": [
