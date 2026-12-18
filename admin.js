@@ -334,7 +334,13 @@ export default {
 
         if (p === '/extwatch/state') {
           const last = JSON.parse(await metaGet(env, 'extwatch_last', '{}'));
-          return Response.json({ ok: true, auto: (await metaGet(env, 'extwatch_auto', '1')) === '1', last });
+          return Response.json({ ok: true, auto: (await metaGet(env, 'extwatch_auto', '1')) === '1', last,
+            trigger: await metaGet(env, 'extwatch_trigger', ''), done: await metaGet(env, 'extwatch_done', '') });
+        }
+        if (p === '/extwatch/trigger') {
+          const nonce = String(Date.now());
+          await metaSet(env, 'extwatch_trigger', nonce);
+          return Response.json({ ok: true, trigger: nonce, done: await metaGet(env, 'extwatch_done', '') });
         }
         if (p === '/extwatch/set') {
           const v = q.get('auto');
@@ -345,10 +351,14 @@ export default {
           let d = {};
           if (request.method === 'POST') { try { d = await request.json(); } catch (e) {} }
           if (!d.t && q.get('t')) d = { t: q.get('t'), changed: +q.get('changed') || 0, pulled: +q.get('pulled') || 0, note: q.get('note') || '' };
-          const rec = { t: String(d.t || new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 19).replace('T', ' ')).slice(0, 19),
-            changed: +d.changed || 0, pulled: +d.pulled || 0, note: String(d.note || '').slice(0, 160) };
-          await metaSet(env, 'extwatch_last', JSON.stringify(rec));
-          return Response.json({ ok: true, last: rec });
+          if (d.done) await metaSet(env, 'extwatch_done', String(d.done).slice(0, 32));
+          if (d.t || d.changed !== undefined || d.pulled !== undefined || d.note !== undefined) {
+            const rec = { t: String(d.t || new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 19).replace('T', ' ')).slice(0, 19),
+              changed: +d.changed || 0, pulled: +d.pulled || 0, note: String(d.note || '').slice(0, 160) };
+            await metaSet(env, 'extwatch_last', JSON.stringify(rec));
+            return Response.json({ ok: true, last: rec });
+          }
+          return Response.json({ ok: true });
         }
 
         if (p === '/up/state') {
