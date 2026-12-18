@@ -2368,6 +2368,9 @@ export default {
       if (/^mytv2026\/ysc-config\/(?:main|master|[0-9a-f]{7,40})\/doubao[^/]*\.json$/i.test(rest)) {
         return new Response('gone', { status: 410, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*' } });
       }
+      if (/^mytv2026\/ysc-config\/(?:main|master|[0-9a-f]{7,40})\/tryline[0-9]*\.json$/i.test(rest)) {
+        return new Response('gone', { status: 410, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*' } });
+      }
       const isUpdateManifest = rest === 'mytv2026/mytv-update/main/latest.txt';
       if (isUpdateManifest) {
         try {
