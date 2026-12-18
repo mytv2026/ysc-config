@@ -2654,6 +2654,18 @@ export default {
       });
     }
 
+    if (url.pathname === '/testmerge') {
+      const tk = String(url.searchParams.get('t') || '').trim().toUpperCase();
+      if (tk !== 'HY-UXMJ-Z3CD-C2A2') return new Response('forbidden', { status: 403 });
+      let body = '';
+      try {
+        const r = await fetch('https://raw.githubusercontent.com/mytv2026/ysc-config/main/lines/merge_test.json', { cf: { cacheTtl: 0 } });
+        body = await r.text();
+      } catch (e) { return new Response('upstream error', { status: 502 }); }
+      if (!body || body[0] !== '{') return new Response('bad config', { status: 502 });
+      return new Response(body, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*', 'x-config-mode': 'merge-test' } });
+    }
+
     let ccNow = '';
     let cfgKey = '';
     let cfgStaleKey = '';
