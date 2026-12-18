@@ -2014,15 +2014,20 @@ export default {
     if (url.pathname === '/dc' || url.pathname === '/dc.json') {
       const code = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
       const list = [];
-      if (code) list.push({ name: 'mino影视（自建 153 站）', url: 'https://cfg.m2027.icu?t=' + encodeURIComponent(code) });
-      try {
-        const ln = await env.CFGLOG.get('line_niuer');
-        if (ln) {
+      if (code) {
+        let testLine = false;
+        try {
+          const allow = String((await env.CFGLOG.get('line_niuer_cards')) || '').toUpperCase().split(/[,\s]+/).filter(Boolean);
+          testLine = allow.includes(code) || allow.includes('*');
+        } catch (e) {}
+        if (testLine) {
           let n = 0;
-          try { n = (JSON.parse(ln).sites || []).length; } catch (e) {}
+          try { const ln = await env.CFGLOG.get('line_niuer'); if (ln) n = (JSON.parse(ln).sites || []).length; } catch (e) {}
           list.push({ name: '牛二融合（自建 ' + (n || 216) + ' 站）', url: 'https://cfg.m2027.icu/line/niuer' });
+        } else {
+          list.push({ name: 'mino影视（自建 153 站）', url: 'https://cfg.m2027.icu?t=' + encodeURIComponent(code) });
         }
-      } catch (e) {}
+      }
       return new Response(JSON.stringify({ urls: list }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
     }
     if (url.pathname.indexOf('/line/') === 0) {
@@ -2673,7 +2678,17 @@ export default {
         }
       }
     } catch (e) { ccNow = ''; cfgKey = ''; cfgStaleKey = ''; cfgStale = ''; }
-    let c = await loadConfig();
+    let c = null;
+    if (ccNow) {
+      try {
+        const cl = String((await env.CFGLOG.get('cardline_' + ccNow)) || '').trim().toLowerCase();
+        if (/^[a-z0-9_-]{1,40}$/.test(cl)) {
+          const lv = await env.CFGLOG.get('line_' + cl);
+          if (lv && cfgOk(lv)) c = { text: lv, source: 'line:' + cl };
+        }
+      } catch (e) {}
+    }
+    if (!c) c = await loadConfig();
     if (c.source === 'fallback') c = await loadConfig();
     if (c.source === 'fallback') {
       if (cfgStale) return cfgResponse(cfgStale, 'kv-stale', true);
