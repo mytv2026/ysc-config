@@ -1,6 +1,7 @@
 import adminWorker from './admin.js';
 // deploy: reset admin secret 2026-12-15
 // extwatch switch+manual trigger in admin home 2026-12-18
+// admin card modal: copy current address button 2026-12-19
 
 const BROWSER_PAGE = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>影视仓</title></head><body style="margin:0;background:#0f1115;color:#e8eaf0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center"><div style="max-width:430px;padding:32px 24px;text-align:center"><div style="width:66px;height:66px;line-height:66px;border-radius:18px;background:#1c2230;font-size:30px;margin:0 auto 18px">&#127916;</div><h1 style="font-size:20px;font-weight:600;margin:0 0 12px">影视仓配置地址</h1><p style="font-size:14px;line-height:1.9;color:#9aa3b2;margin:0">这个地址只给影视仓 / TVBox 播放器用，浏览器里不显示配置内容。<br>请在盒子的配置里粘贴带卡地址。</p></div></body></html>`;
 const REMOTE = 'https://raw.githubusercontent.com/mytv2026/ysc-config/main/doubao.json';
