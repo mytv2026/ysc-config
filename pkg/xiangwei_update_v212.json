@@ -1,0 +1,5 @@
+{
+  "version": "2.1.2",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v212.apk?v=1",
+  "notes": "修复外部播放黑屏无声；外部控制栏自动收起并可拖动进度条快进；直播源切换我的电视直播接口；新增启动自动检查更新弹窗。"
+}
