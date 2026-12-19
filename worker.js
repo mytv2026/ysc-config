@@ -2513,9 +2513,14 @@ export default {
           headers: { 'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*' }
         });
       }
-      let body = await pyKvGet(env, 'py:' + name);
-      if (!pyOk(body) && name === 'mino.py') body = await pyKvGet(env, 'py_mino');
+      let body = '';
       let source = 'kv';
+      if (name === 'fy_sep.py') {
+        const fixed = await pyKvGet(env, 'py:fy_sep2.py');
+        if (pyOk(fixed)) body = fixed;
+      }
+      if (!pyOk(body)) body = await pyKvGet(env, 'py:' + name);
+      if (!pyOk(body) && name === 'mino.py') body = await pyKvGet(env, 'py_mino');
       if (!pyOk(body)) {
         body = await pyFetch(name);
         source = 'origin';
