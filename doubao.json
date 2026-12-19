@@ -208,17 +208,9 @@
    "ua": "okHttp/Mod-1.5.0.0"
   },
   {
-   "name": "虎牙一起看",
+   "name": "虎牙+斗鱼一起看",
    "type": 0,
-   "url": "https://sub.ottiptv.cc/huyayqk.m3u",
-   "playerType": 2,
-   "timeout": 10,
-   "ua": "okHttp/Mod-1.5.0.0"
-  },
-  {
-   "name": "斗鱼一起看",
-   "type": 0,
-   "url": "https://sub.ottiptv.cc/douyuyqk.m3u",
+   "url": "https://tv.m2027.icu/live/hy-dy.m3u",
    "playerType": 2,
    "timeout": 10,
    "ua": "okHttp/Mod-1.5.0.0"
