@@ -1,5 +1,5 @@
 {
-  "version": "2.2.0",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v220.apk?v=1",
-  "notes": "向伟烟花 Pro 重量级 v2.2.0\n1. 外部播放改走 Media3 硬解视频 + FFmpeg 音频内核，修复黑屏无画面，并支持 DTS-HD / TrueHD / EAC3 出声\n2. 加固保留 FFmpeg 音频解码器，修复上一版加固后无声\n3. 已知视频流跳过预嗅探，缩短起播时间，目标 1~2 秒出画面\n4. 右上角自动显示 DOLBY VISION / DOLBY ATMOS 标识\n5. 直播换台面板按新样式调整：大频道号、线路/节目信息、聚焦光条\n6. 修复在线更新下载大 APK 的内存占用问题，后续可直接应用内更新"
+  "version": "2.3.0",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v230.apk?v=1",
+  "notes": "向伟烟花 Pro 重量级 v2.3.0\n• 修复外部播放 5.1/7.1（DTS-HD / TrueHD / EAC3）无声：FFmpeg 音频解码 + 多声道下混立体声，不再因盒子只声明 2 声道而丢弃音轨\n• 播放信息新增音轨编码、声道、采样率、解码器与“已下混立体声”显示，方便确认音频链路\n• 外部播放控制层重做为贴边样式：顶部标题/返回/退出，左侧信息/画面/重连，底部进度条与播放控制，中间不再被控制框遮挡\n• 新增 10 秒快退/快进、倍速切换（0.75x~2.0x）、画面比例切换（适应/铺满/裁剪）\n• 起播后控制层自动隐藏，轻触或按任意键呼出"
 }
