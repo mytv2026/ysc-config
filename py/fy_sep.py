@@ -5934,7 +5934,7 @@ class PDSpider(_BaseSpider):
     def __init__(self):
         try: super().__init__()
         except Exception: pass
-        self.host = "https://dongpian17.com"
+        self.host = "https://www.dongpian17.com"
         self.ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
         self.session = _pd_requests.Session() if _pd_requests else None
         self.account, self.password, self.cookie_str = "", "", ""
