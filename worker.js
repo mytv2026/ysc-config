@@ -62,6 +62,8 @@ function trimJars(text) {
         if (/^(ge_)?WexAiGuaZi$/.test(String(s.key || '')) || s.key === 'ge_SportAiGuaZi') continue;
         // 咕噜4K/苹果2K/闪电网盘需要 easy12.18 包内的新版实现，保留其独立 jar
         if (String(s.jar || '').indexOf('452e5b902b0aad2f45d393db56a6d4d2') >= 0) continue;
+        // 原盘/秒播/体育等 Guard 站点改用 12-18 新守卫包，保留其独立 jar
+        if (String(s.jar || '').indexOf('7fc76759d759b57c3b88278243182e6a') >= 0) continue;
         delete s.jar;
       }
       return JSON.stringify(d);
