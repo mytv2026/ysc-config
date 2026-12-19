@@ -1,5 +1,5 @@
 {
   "version": "2.1.1",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v211.apk",
+  "url": "https://gh-proxy.com/https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v211.apk",
   "notes": "修复外部播放黑屏无声；外部控制栏进入显示后自动收起，中间可拖动进度条快进；默认直播源切换为我的电视直播接口；修复更新弹窗检测。"
 }
