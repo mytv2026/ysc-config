@@ -182,8 +182,8 @@
  ],
  "name": "mino影视",
  "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
- "version": "auto202612191116",
- "updateTime": "2026-12-19 11:16 (北京时间)",
+ "version": "auto202612191123",
+ "updateTime": "2026-12-19 11:23 (北京时间)",
  "lives": [
   {
    "name": "直播｜全频道（备用）",
@@ -437,11 +437,10 @@
    "key": "ge_AiNewPianKu",
    "name": "🧩🎞️盘库4K · 内置",
    "type": 3,
-   "api": "csp_AiNewPianKuGuard",
+   "api": "https://cfg.m2027.icu/py/panku4k.py",
    "searchable": 1,
    "quickSearch": 1,
-   "changeable": 0,
-   "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/wex_20261218.jpg;md5;7fc76759d759b57c3b88278243182e6a"
+   "timeout": 60
   },
   {
    "key": "原盘",
