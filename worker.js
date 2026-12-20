@@ -1470,6 +1470,14 @@ async function mergeExtras(env, text) {
         }
       }
     } catch (e) {}
+    try {
+      if (Array.isArray(d.sites)) {
+        const deadKeys = new Set(['ge_极影','emby_4f53ba74','emby_10662088','emby_9f08c400','emby_8afe07a0','emby_b122450c','emby_5c039746','emby_fbd174d1','emby_ad7ddc59','emby_b5b22564','emby_85d68b41','emby_e430b18b']);
+        const before2 = d.sites.length;
+        d.sites = d.sites.filter((x) => !(x && deadKeys.has(x.key)));
+        if (d.sites.length !== before2) changed = true;
+      }
+    } catch (e) {}
     return changed ? JSON.stringify(d) : text;
   } catch (e) { return text; }
 }
