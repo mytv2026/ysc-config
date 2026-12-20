@@ -58,21 +58,22 @@ function parse(text, fallbackGroup) {
   }
   return out;
 }
-const SANYUAN_ROWS = `\n#EXTINF:-1 tvg-name="3元1" group-title="3元直播",3元1
+const SANYUAN_ROWS = `
+#EXTINF:-1 tvg-id="CCTV-1" tvg-name="CCTV-1" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-1.png" group-title="📺央视频道",CCTV-1
 http://113.9.185.28:9003/hls/1/index.m3u8
-#EXTINF:-1 tvg-name="3元1" group-title="3元直播",3元1·备用
+#EXTINF:-1 tvg-id="CCTV-1" tvg-name="CCTV-1" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-1.png" group-title="📺央视频道",CCTV-1·备用
 http://36.110.54.118:866/hls/1/index.m3u8
-#EXTINF:-1 tvg-name="3元2" group-title="3元直播",3元2
+#EXTINF:-1 tvg-id="CCTV-2" tvg-name="CCTV-2" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-2.png" group-title="📺央视频道",CCTV-2
 http://113.9.185.28:9003/hls/2/index.m3u8
-#EXTINF:-1 tvg-name="3元2" group-title="3元直播",3元2·备用
+#EXTINF:-1 tvg-id="CCTV-2" tvg-name="CCTV-2" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-2.png" group-title="📺央视频道",CCTV-2·备用
 http://36.110.54.118:866/hls/2/index.m3u8
-#EXTINF:-1 tvg-name="3元3" group-title="3元直播",3元3
+#EXTINF:-1 tvg-id="CCTV-3" tvg-name="CCTV-3" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-3.png" group-title="📺央视频道",CCTV-3
 http://113.9.185.28:9003/hls/3/index.m3u8
-#EXTINF:-1 tvg-name="3元3" group-title="3元直播",3元3·备用
+#EXTINF:-1 tvg-id="CCTV-3" tvg-name="CCTV-3" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-3.png" group-title="📺央视频道",CCTV-3·备用
 http://36.110.54.118:866/hls/3/index.m3u8
-#EXTINF:-1 tvg-name="3元4" group-title="3元直播",3元4
+#EXTINF:-1 tvg-id="CCTV-4" tvg-name="CCTV-4" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-4.png" group-title="📺央视频道",CCTV-4
 http://113.9.185.28:9003/hls/4/index.m3u8
-#EXTINF:-1 tvg-name="3元4" group-title="3元直播",3元4·备用
+#EXTINF:-1 tvg-id="CCTV-4" tvg-name="CCTV-4" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-4.png" group-title="📺央视频道",CCTV-4·备用
 http://36.110.54.118:866/hls/4/index.m3u8
 `;
 const seen = new Set(); const all = [];
@@ -103,6 +104,7 @@ for (const [, g] of byName) {
   });
 }
 if (rows.length < 100) { console.error('条数太少，放弃覆盖'); process.exit(1); }
-const body = '#EXTM3U\n' + SANYUAN_ROWS + rows.join('\n') + '\n';
+const filtered = rows.filter(r => !/tvg-id=\"CCTV-[1-4]\"/.test(r.split('\n')[0]));
+const body = '#EXTM3U\n' + SANYUAN_ROWS + filtered.join('\n') + '\n';
 fs.writeFileSync('pkg/live_all.m3u', body);
 console.log('合并完成:', rows.length, '条 /', byName.size, '个台 ->', (body.length / 1024).toFixed(0) + 'KB');
