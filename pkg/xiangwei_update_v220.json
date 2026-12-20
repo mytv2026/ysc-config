@@ -1,5 +1,5 @@
 {
-  "version": "2.5.3",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v253.apk?v=1",
-  "notes": "2.5.3：极速起播，VLC缓冲降到网络1200ms/文件1600ms/直播600ms，减少起播等待；遥控器菜单键兼容更多盒子键码，非导航/音量键也能直接呼出菜单（音轨、倍速、16:9等）；保留无右下角设置按钮、左右键10秒快进快退、断点续播。"
+  "version": "2.6.0",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v260.apk?v=1",
+  "notes": "2.6.0 超级播放器组合：Media3硬解 + FFmpeg音频软解 + LibVLC全格式兜底；VLC智能自适应缓冲（起播1400ms，卡顿自动升到3000ms稳定缓冲）；新增设置菜单“HDR 画质发黑 · 软解”，遇到HDR/杜比视界画面发黑可一键切软解改善；保留全部原有功能。"
 }
