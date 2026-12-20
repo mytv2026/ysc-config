@@ -1,5 +1,5 @@
 {
-  "version": "2.6.1",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v261.apk?v=1",
-  "notes": "2.6.1：修复遥控器菜单键弹不出设置：增加450ms防抖（兼容遥控器重复发按键、只发抬起事件），并支持长按遥控器确认键/OK键600ms呼出设置菜单；VLC稳定缓冲提高到网络4500ms/文件5000ms/直播1000ms，减少高码率片源卡顿；保留全部原有功能。"
+  "version": "2.6.2",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v262.apk?v=1",
+  "notes": "2.6.2：外播界面去掉左上角返回键，并隐藏顶部片名/连接状态/错误提示文字，右上角画质和音轨标识保留；实体遥控器返回键仍可退出；其余功能全部保留。"
 }
