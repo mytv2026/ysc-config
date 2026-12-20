@@ -1,5 +1,5 @@
 {
-  "version": "2.6.0",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v260.apk?v=1",
-  "notes": "2.6.0 超级播放器组合：Media3硬解 + FFmpeg音频软解 + LibVLC全格式兜底；VLC智能自适应缓冲（起播1400ms，卡顿自动升到3000ms稳定缓冲）；新增设置菜单“HDR 画质发黑 · 软解”，遇到HDR/杜比视界画面发黑可一键切软解改善；保留全部原有功能。"
+  "version": "2.6.1",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v261.apk?v=1",
+  "notes": "2.6.1：修复遥控器菜单键弹不出设置：增加450ms防抖（兼容遥控器重复发按键、只发抬起事件），并支持长按遥控器确认键/OK键600ms呼出设置菜单；VLC稳定缓冲提高到网络4500ms/文件5000ms/直播1000ms，减少高码率片源卡顿；保留全部原有功能。"
 }
