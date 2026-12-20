@@ -1,5 +1,5 @@
 {
-  "version": "2.4.5",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v245.apk?v=1",
-  "notes": "去掉中央-15s/+15s固定快进按钮，进度条想快进多少拖多少；TrueHD/DTS-HD/7.1原盘片源直接进VLC不再先起Media3，起播更快；加大VLC起播预缓冲并去掉强制丢帧/时钟参数，缓解起播前几秒卡顿。在线更新自动弹窗和设置页手动检查继续保留。"
+  "version": "2.4.6",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v246.apk?v=1",
+  "notes": "直播接入我的电视直播（千寻）内置模板：补齐央视3/5/6/8/11/12/14/16/17等缺失线路，千寻线路优先自动回退；外部播放彻底去掉固定快进按钮和固定快进键，只拖进度条自由快进；保留在线更新。"
 }
