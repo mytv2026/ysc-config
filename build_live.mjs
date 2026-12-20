@@ -58,6 +58,23 @@ function parse(text, fallbackGroup) {
   }
   return out;
 }
+const SANYUAN_ROWS = `\n#EXTINF:-1 tvg-name="3元1" group-title="3元直播",3元1
+http://113.9.185.28:9003/hls/1/index.m3u8
+#EXTINF:-1 tvg-name="3元1" group-title="3元直播",3元1·备用
+http://36.110.54.118:866/hls/1/index.m3u8
+#EXTINF:-1 tvg-name="3元2" group-title="3元直播",3元2
+http://113.9.185.28:9003/hls/2/index.m3u8
+#EXTINF:-1 tvg-name="3元2" group-title="3元直播",3元2·备用
+http://36.110.54.118:866/hls/2/index.m3u8
+#EXTINF:-1 tvg-name="3元3" group-title="3元直播",3元3
+http://113.9.185.28:9003/hls/3/index.m3u8
+#EXTINF:-1 tvg-name="3元3" group-title="3元直播",3元3·备用
+http://36.110.54.118:866/hls/3/index.m3u8
+#EXTINF:-1 tvg-name="3元4" group-title="3元直播",3元4
+http://113.9.185.28:9003/hls/4/index.m3u8
+#EXTINF:-1 tvg-name="3元4" group-title="3元直播",3元4·备用
+http://36.110.54.118:866/hls/4/index.m3u8
+`;
 const seen = new Set(); const all = [];
 const byName = new Map();   // 归一化台名 -> [url]
 const MAX_LINES = 3;        // 同一台最多保留几条线路
@@ -86,6 +103,6 @@ for (const [, g] of byName) {
   });
 }
 if (rows.length < 100) { console.error('条数太少，放弃覆盖'); process.exit(1); }
-const body = '#EXTM3U\n' + rows.join('\n') + '\n';
+const body = '#EXTM3U\n' + SANYUAN_ROWS + rows.join('\n') + '\n';
 fs.writeFileSync('pkg/live_all.m3u', body);
 console.log('合并完成:', rows.length, '条 /', byName.size, '个台 ->', (body.length / 1024).toFixed(0) + 'KB');
