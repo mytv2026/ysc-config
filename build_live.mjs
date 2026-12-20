@@ -76,6 +76,85 @@ http://113.9.185.28:9003/hls/4/index.m3u8
 #EXTINF:-1 tvg-id="CCTV-4" tvg-name="CCTV-4" tvg-logo="https://www.xn--rgv465a.top/tvlogo/CCTV-4.png" group-title="📺央视频道",CCTV-4·备用
 http://36.110.54.118:866/hls/4/index.m3u8
 `;
+const SANYUAN_PENDING = `#EXTINF:-1 tvg-name="3元5" group-title="3元直播（待确认）",3元5
+http://113.9.185.28:9003/hls/5/index.m3u8
+#EXTINF:-1 tvg-name="3元8" group-title="3元直播（待确认）",3元8
+http://113.9.185.28:9003/hls/8/index.m3u8
+#EXTINF:-1 tvg-name="3元9" group-title="3元直播（待确认）",3元9
+http://113.9.185.28:9003/hls/9/index.m3u8
+#EXTINF:-1 tvg-name="3元10" group-title="3元直播（待确认）",3元10
+http://113.9.185.28:9003/hls/10/index.m3u8
+#EXTINF:-1 tvg-name="3元11" group-title="3元直播（待确认）",3元11
+http://113.9.185.28:9003/hls/11/index.m3u8
+#EXTINF:-1 tvg-name="3元12" group-title="3元直播（待确认）",3元12
+http://113.9.185.28:9003/hls/12/index.m3u8
+#EXTINF:-1 tvg-name="3元13" group-title="3元直播（待确认）",3元13
+http://113.9.185.28:9003/hls/13/index.m3u8
+#EXTINF:-1 tvg-name="3元14" group-title="3元直播（待确认）",3元14
+http://113.9.185.28:9003/hls/14/index.m3u8
+#EXTINF:-1 tvg-name="3元15" group-title="3元直播（待确认）",3元15
+http://113.9.185.28:9003/hls/15/index.m3u8
+#EXTINF:-1 tvg-name="3元16" group-title="3元直播（待确认）",3元16
+http://113.9.185.28:9003/hls/16/index.m3u8
+#EXTINF:-1 tvg-name="3元17" group-title="3元直播（待确认）",3元17
+http://113.9.185.28:9003/hls/17/index.m3u8
+#EXTINF:-1 tvg-name="3元18" group-title="3元直播（待确认）",3元18
+http://113.9.185.28:9003/hls/18/index.m3u8
+#EXTINF:-1 tvg-name="3元19" group-title="3元直播（待确认）",3元19
+http://113.9.185.28:9003/hls/19/index.m3u8
+#EXTINF:-1 tvg-name="3元20" group-title="3元直播（待确认）",3元20
+http://113.9.185.28:9003/hls/20/index.m3u8
+#EXTINF:-1 tvg-name="3元21" group-title="3元直播（待确认）",3元21
+http://113.9.185.28:9003/hls/21/index.m3u8
+#EXTINF:-1 tvg-name="3元22" group-title="3元直播（待确认）",3元22
+http://113.9.185.28:9003/hls/22/index.m3u8
+#EXTINF:-1 tvg-name="3元23" group-title="3元直播（待确认）",3元23
+http://113.9.185.28:9003/hls/23/index.m3u8
+#EXTINF:-1 tvg-name="3元24" group-title="3元直播（待确认）",3元24
+http://113.9.185.28:9003/hls/24/index.m3u8
+#EXTINF:-1 tvg-name="3元25" group-title="3元直播（待确认）",3元25
+http://113.9.185.28:9003/hls/25/index.m3u8
+#EXTINF:-1 tvg-name="3元26" group-title="3元直播（待确认）",3元26
+http://113.9.185.28:9003/hls/26/index.m3u8
+#EXTINF:-1 tvg-name="3元27" group-title="3元直播（待确认）",3元27
+http://113.9.185.28:9003/hls/27/index.m3u8
+#EXTINF:-1 tvg-name="3元28" group-title="3元直播（待确认）",3元28
+http://113.9.185.28:9003/hls/28/index.m3u8
+#EXTINF:-1 tvg-name="3元29" group-title="3元直播（待确认）",3元29
+http://113.9.185.28:9003/hls/29/index.m3u8
+#EXTINF:-1 tvg-name="3元30" group-title="3元直播（待确认）",3元30
+http://113.9.185.28:9003/hls/30/index.m3u8
+#EXTINF:-1 tvg-name="3元31" group-title="3元直播（待确认）",3元31
+http://113.9.185.28:9003/hls/31/index.m3u8
+#EXTINF:-1 tvg-name="3元32" group-title="3元直播（待确认）",3元32
+http://113.9.185.28:9003/hls/32/index.m3u8
+#EXTINF:-1 tvg-name="3元33" group-title="3元直播（待确认）",3元33
+http://113.9.185.28:9003/hls/33/index.m3u8
+#EXTINF:-1 tvg-name="3元34" group-title="3元直播（待确认）",3元34
+http://113.9.185.28:9003/hls/34/index.m3u8
+#EXTINF:-1 tvg-name="3元35" group-title="3元直播（待确认）",3元35
+http://113.9.185.28:9003/hls/35/index.m3u8
+#EXTINF:-1 tvg-name="3元36" group-title="3元直播（待确认）",3元36
+http://113.9.185.28:9003/hls/36/index.m3u8
+#EXTINF:-1 tvg-name="3元37" group-title="3元直播（待确认）",3元37
+http://113.9.185.28:9003/hls/37/index.m3u8
+#EXTINF:-1 tvg-name="3元38" group-title="3元直播（待确认）",3元38
+http://113.9.185.28:9003/hls/38/index.m3u8
+#EXTINF:-1 tvg-name="3元39" group-title="3元直播（待确认）",3元39
+http://113.9.185.28:9003/hls/39/index.m3u8
+#EXTINF:-1 tvg-name="3元40" group-title="3元直播（待确认）",3元40
+http://113.9.185.28:9003/hls/40/index.m3u8
+#EXTINF:-1 tvg-name="3元41" group-title="3元直播（待确认）",3元41
+http://113.9.185.28:9003/hls/41/index.m3u8
+#EXTINF:-1 tvg-name="3元42" group-title="3元直播（待确认）",3元42
+http://113.9.185.28:9003/hls/42/index.m3u8
+#EXTINF:-1 tvg-name="3元43" group-title="3元直播（待确认）",3元43
+http://113.9.185.28:9003/hls/43/index.m3u8
+#EXTINF:-1 tvg-name="3元44" group-title="3元直播（待确认）",3元44
+http://113.9.185.28:9003/hls/44/index.m3u8
+#EXTINF:-1 tvg-name="3元45" group-title="3元直播（待确认）",3元45
+http://113.9.185.28:9003/hls/45/index.m3u8
+`;
 const seen = new Set(); const all = [];
 const byName = new Map();   // 归一化台名 -> [url]
 const MAX_LINES = 3;        // 同一台最多保留几条线路
@@ -105,6 +184,6 @@ for (const [, g] of byName) {
 }
 if (rows.length < 100) { console.error('条数太少，放弃覆盖'); process.exit(1); }
 const filtered = rows.filter(r => !/tvg-id=\"CCTV-[1-4]\"/.test(r.split('\n')[0]));
-const body = '#EXTM3U\n' + SANYUAN_ROWS + filtered.join('\n') + '\n';
+const body = '#EXTM3U\n' + SANYUAN_ROWS + filtered.join('\n') + '\n' + SANYUAN_PENDING;
 fs.writeFileSync('pkg/live_all.m3u', body);
 console.log('合并完成:', rows.length, '条 /', byName.size, '个台 ->', (body.length / 1024).toFixed(0) + 'KB');
