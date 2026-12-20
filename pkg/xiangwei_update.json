@@ -1,5 +1,5 @@
 {
-  "version": "2.4.6",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v246.apk?v=1",
-  "notes": "直播接入我的电视直播（千寻）内置模板：补齐央视3/5/6/8/11/12/14/16/17等缺失线路，千寻线路优先自动回退；外部播放彻底去掉固定快进按钮和固定快进键，只拖进度条自由快进；保留在线更新。"
+  "version": "2.4.7",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v247.apk?v=1",
+  "notes": "应用名改为“巷尾烟花”；加密央视等频道保留入口并与“我的电视直播”前后台联动，自动切到我的电视直播播放；原有全部功能保留不动，直播千寻模板补齐央视、外播去固定快进继续保留。"
 }
