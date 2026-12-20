@@ -182,8 +182,8 @@
  ],
  "name": "mino影视",
  "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
- "version": "auto202612201337",
- "updateTime": "2026-12-20 13:37 (北京时间)",
+ "version": "auto202612202217",
+ "updateTime": "2026-12-20 22:17 (北京时间)",
  "lives": [
   {
    "name": "直播｜全频道（备用）",
@@ -494,6 +494,18 @@
     "type": "list"
    },
    "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_d095_20261122.png;md5;e46c1929e35b2d71a2156fdc5f720ec9"
+  },
+  {
+   "key": "ge_极影",
+   "name": "🧩极限-影院 · 12-09",
+   "type": 3,
+   "api": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jiying_1216.js",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "playable": 1,
+   "ext": "http://cmsyun2.qijiyun.vip/api.php/app/"
   },
   {
    "key": "独播影视",
@@ -1037,6 +1049,21 @@
    "type": 3,
    "api": "csp_SP360",
    "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_d095_20261122.png;md5;e46c1929e35b2d71a2156fdc5f720ec9"
+  },
+  {
+   "key": "骚火影视",
+   "name": "💡骚火｜影视 · 内置",
+   "type": 3,
+   "api": "csp_SaoHuo",
+   "playerType": 2,
+   "ext": "https://shdy5.us"
+  },
+  {
+   "key": "金牌影视",
+   "name": "💡金牌｜影视 · 内置",
+   "type": 3,
+   "api": "csp_Jpys",
+   "ext": "https://m.sizhengxt.com"
   },
   {
    "key": "瓜子1影视",
@@ -1724,6 +1751,248 @@
    "filterable": 1,
    "ext": "https://tc-new.z.wiki/autoupload/iYHTWVx6T8RrCmqdGD6MOdiO_OyvX7mIgxFBfDMDErs/20260715/bf45/fishdrive.json",
    "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg;md5;3d0a296fe2860674f5f7f5b4caf88baf"
+  },
+  {
+   "key": "emby_4f53ba74",
+   "name": "emby🎉9号 · 09-08",
+   "type": 3,
+   "api": "http://47.94.247.112:2468/emby/emby.py?v=20260908-line-home-binding-v3",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "ext": {
+    "server": "http://47.94.247.112:2468/emby/direct-credential.php/emby_4f53ba74/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU?v=b9eb5e1b2675",
+    "usage": "http://47.94.247.112:2468/emby/line-use.php/emby_4f53ba74/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU",
+    "username": "card",
+    "password": "card",
+    "proxy": "",
+    "thread": 0,
+    "device_name": "MyComputer",
+    "client": "HillsWindows",
+    "client_version": "0.3.2",
+    "credential_ttl": 43200
+   }
+  },
+  {
+   "key": "emby_10662088",
+   "name": "emby🎉Best · 09-08",
+   "type": 3,
+   "api": "http://47.94.247.112:2468/emby/emby.py?v=20260908-line-home-binding-v3",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "ext": {
+    "server": "http://47.94.247.112:2468/emby/direct-credential.php/emby_10662088/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU?v=eb872517ab17",
+    "usage": "http://47.94.247.112:2468/emby/line-use.php/emby_10662088/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU",
+    "username": "card",
+    "password": "card",
+    "proxy": "",
+    "thread": 0,
+    "device_name": "MyComputer",
+    "client": "HillsWindows",
+    "client_version": "0.3.2",
+    "credential_ttl": 43200
+   }
+  },
+  {
+   "key": "emby_9f08c400",
+   "name": "emby🎉Cms · 09-08",
+   "type": 3,
+   "api": "http://47.94.247.112:2468/emby/emby.py?v=20260908-line-home-binding-v3",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "ext": {
+    "server": "http://47.94.247.112:2468/emby/direct-credential.php/emby_9f08c400/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU?v=3da185393ceb",
+    "usage": "http://47.94.247.112:2468/emby/line-use.php/emby_9f08c400/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU",
+    "username": "card",
+    "password": "card",
+    "proxy": "",
+    "thread": 0,
+    "device_name": "MyComputer",
+    "client": "HillsWindows",
+    "client_version": "0.3.2",
+    "credential_ttl": 43200
+   }
+  },
+  {
+   "key": "emby_8afe07a0",
+   "name": "emby🎉Uhd · 09-08",
+   "type": 3,
+   "api": "http://47.94.247.112:2468/emby/emby.py?v=20260908-line-home-binding-v3",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "ext": {
+    "server": "http://47.94.247.112:2468/emby/direct-credential.php/emby_8afe07a0/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU?v=bbf8b51d57d1",
+    "usage": "http://47.94.247.112:2468/emby/line-use.php/emby_8afe07a0/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU",
+    "username": "card",
+    "password": "card",
+    "proxy": "",
+    "thread": 0,
+    "device_name": "MyComputer",
+    "client": "HillsWindows",
+    "client_version": "0.3.2",
+    "credential_ttl": 43200
+   }
+  },
+  {
+   "key": "emby_b122450c",
+   "name": "emby🎉Nix · 09-08",
+   "type": 3,
+   "api": "http://47.94.247.112:2468/emby/emby.py?v=20260908-line-home-binding-v3",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "ext": {
+    "server": "http://47.94.247.112:2468/emby/direct-credential.php/emby_b122450c/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU?v=c2748f018873",
+    "usage": "http://47.94.247.112:2468/emby/line-use.php/emby_b122450c/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU",
+    "username": "card",
+    "password": "card",
+    "proxy": "",
+    "thread": 0,
+    "device_name": "MyComputer",
+    "client": "HillsWindows",
+    "client_version": "0.3.2",
+    "credential_ttl": 43200
+   }
+  },
+  {
+   "key": "emby_5c039746",
+   "name": "emby🎉CN · 09-08",
+   "type": 3,
+   "api": "http://47.94.247.112:2468/emby/emby.py?v=20260908-line-home-binding-v3",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "ext": {
+    "server": "http://47.94.247.112:2468/emby/direct-credential.php/emby_5c039746/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU?v=284c841fec9e",
+    "usage": "http://47.94.247.112:2468/emby/line-use.php/emby_5c039746/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU",
+    "username": "card",
+    "password": "card",
+    "proxy": "",
+    "thread": 0,
+    "device_name": "MyComputer",
+    "client": "HillsWindows",
+    "client_version": "0.3.2",
+    "credential_ttl": 43200
+   }
+  },
+  {
+   "key": "emby_fbd174d1",
+   "name": "emby🎉Fnas · 09-08",
+   "type": 3,
+   "api": "http://47.94.247.112:2468/emby/emby.py?v=20260908-line-home-binding-v3",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "ext": {
+    "server": "http://47.94.247.112:2468/emby/direct-credential.php/emby_fbd174d1/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU?v=3b047ef3bf23",
+    "usage": "http://47.94.247.112:2468/emby/line-use.php/emby_fbd174d1/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU",
+    "username": "card",
+    "password": "card",
+    "proxy": "",
+    "thread": 0,
+    "device_name": "MyComputer",
+    "client": "HillsWindows",
+    "client_version": "0.3.2",
+    "credential_ttl": 43200
+   }
+  },
+  {
+   "key": "emby_ad7ddc59",
+   "name": "emby🎉Ver · 09-08",
+   "type": 3,
+   "api": "http://47.94.247.112:2468/emby/emby.py?v=20260908-line-home-binding-v3",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "ext": {
+    "server": "http://47.94.247.112:2468/emby/direct-credential.php/emby_ad7ddc59/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU?v=f25d303aa838",
+    "usage": "http://47.94.247.112:2468/emby/line-use.php/emby_ad7ddc59/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU",
+    "username": "card",
+    "password": "card",
+    "proxy": "",
+    "thread": 0,
+    "device_name": "MyComputer",
+    "client": "HillsWindows",
+    "client_version": "0.3.2",
+    "credential_ttl": 43200
+   }
+  },
+  {
+   "key": "emby_b5b22564",
+   "name": "emby🎉Vvv · 09-08",
+   "type": 3,
+   "api": "http://47.94.247.112:2468/emby/emby.py?v=20260908-line-home-binding-v3",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "ext": {
+    "server": "http://47.94.247.112:2468/emby/direct-credential.php/emby_b5b22564/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU?v=c7df2e5c1fd0",
+    "usage": "http://47.94.247.112:2468/emby/line-use.php/emby_b5b22564/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU",
+    "username": "card",
+    "password": "card",
+    "proxy": "",
+    "thread": 0,
+    "device_name": "MyComputer",
+    "client": "HillsWindows",
+    "client_version": "0.3.2",
+    "credential_ttl": 43200
+   }
+  },
+  {
+   "key": "emby_85d68b41",
+   "name": "emby🎉Byc · 09-08",
+   "type": 3,
+   "api": "http://47.94.247.112:2468/emby/emby.py?v=20260908-line-home-binding-v3",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "ext": {
+    "server": "http://47.94.247.112:2468/emby/direct-credential.php/emby_85d68b41/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU?v=b480134282d6",
+    "usage": "http://47.94.247.112:2468/emby/line-use.php/emby_85d68b41/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU",
+    "username": "card",
+    "password": "card",
+    "proxy": "",
+    "thread": 0,
+    "device_name": "MyComputer",
+    "client": "HillsWindows",
+    "client_version": "0.3.2",
+    "credential_ttl": 43200
+   }
+  },
+  {
+   "key": "emby_e430b18b",
+   "name": "emby🎉Boot · 09-08",
+   "type": 3,
+   "api": "http://47.94.247.112:2468/emby/emby.py?v=20260908-line-home-binding-v3",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1,
+   "ext": {
+    "server": "http://47.94.247.112:2468/emby/direct-credential.php/emby_e430b18b/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU?v=7025abe73422",
+    "usage": "http://47.94.247.112:2468/emby/line-use.php/emby_e430b18b/a7~eyJ2IjoxLCJpZCI6ImNhcmRfMzA4NTgzODNlMjMwMDM3OSIsImlhdCI6MTc5NjYzNzQ0NSwiZXhwIjo0MTAyNDQ0ODAwLCJqdGkiOiJxeU9TTktqRnQ3Zktoamh2SHZmVkxRUlIifQ.__SMSOhn2QEiJoT4Cj76yAR7wjoDVA1IDdYPvsa4KgU",
+    "username": "card",
+    "password": "card",
+    "proxy": "",
+    "thread": 0,
+    "device_name": "MyComputer",
+    "client": "HillsWindows",
+    "client_version": "0.3.2",
+    "credential_ttl": 43200
+   }
   },
   {
    "key": "WexAiGuaZi",
