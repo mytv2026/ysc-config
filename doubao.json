@@ -182,9 +182,17 @@
  ],
  "name": "mino影视",
  "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
- "version": "auto202612202217",
- "updateTime": "2026-12-20 22:17 (北京时间)",
+ "version": "auto202612210042",
+ "updateTime": "2026-12-21 00:42 (北京时间)",
  "lives": [
+  {
+   "name": "直播｜3元四路",
+   "type": 0,
+   "url": "https://tv.m2027.icu/live/sanyuan.m3u",
+   "playerType": 2,
+   "timeout": 15,
+   "ua": "com.silent.android.webhtv/5.6.0 (Linux;Android 16) AndroidXMedia3/1.11.0-alpha01"
+  },
   {
    "name": "直播｜全频道（备用）",
    "type": 0,
