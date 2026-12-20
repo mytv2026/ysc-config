@@ -1,5 +1,5 @@
 {
-  "version": "2.4.8",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v248.apk?v=1",
-  "notes": "2.4.8：修正更新提示显示后就被记为已读、下次不再弹的问题；电视启动会继续提示新版本，点立即更新才会记已读。保留巷尾烟花改名、我的电视直播联动、千寻模板补央视、外播自由进度条和全部原功能。"
+  "version": "2.4.9",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v249.apk?v=1",
+  "notes": "2.4.9：外部播放器增加断点记忆，看到一半不小心退出去，再点同一个视频自动从上次位置接着看（播放完自动清除）；直播不记录。保留此前全部功能。"
 }
