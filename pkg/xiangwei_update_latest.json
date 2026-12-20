@@ -1,5 +1,5 @@
 {
-  "version": "2.4.7",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v247.apk?v=1",
-  "notes": "应用名改为“巷尾烟花”；加密央视等频道保留入口并与“我的电视直播”前后台联动，自动切到我的电视直播播放；原有全部功能保留不动，直播千寻模板补齐央视、外播去固定快进继续保留。"
+  "version": "2.4.8",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v248.apk?v=1",
+  "notes": "2.4.8：修正更新提示显示后就被记为已读、下次不再弹的问题；电视启动会继续提示新版本，点立即更新才会记已读。保留巷尾烟花改名、我的电视直播联动、千寻模板补央视、外播自由进度条和全部原功能。"
 }
