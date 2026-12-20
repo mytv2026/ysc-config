@@ -1,5 +1,5 @@
 {
-  "version": "2.4.2",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v242.apk?v=1",
-  "notes": "修复外部播放一点击就闪退问题，恢复稳定 Media3+LibVLC 双内核自动兜底；直播页按新样式改为左侧黑底频道分类、中间半透明面板、右侧直播画面，去掉顶部调试信息；保留启动自动检查更新弹窗，可直接下载升级。"
+  "version": "2.4.3",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v243.apk?v=1",
+  "notes": "外部播放控制层按参考图重做：顶部保留片名、画质和音轨信息及原始流参数，5秒自动隐藏；中央返回/播放暂停/快进，底部细进度条与设置菜单。修复4K原盘TrueHD/DTS-HD音轨没声音，自动切VLC兜底并释放旧内核；加大高码率缓冲、优化快起速度。"
 }
