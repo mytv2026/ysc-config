@@ -1,5 +1,5 @@
 {
-  "version": "2.4.9",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v249.apk?v=1",
-  "notes": "2.4.9：外部播放器增加断点记忆，看到一半不小心退出去，再点同一个视频自动从上次位置接着看（播放完自动清除）；直播不记录。保留此前全部功能。"
+  "version": "2.5.0",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v250.apk?v=1",
+  "notes": "2.5.0：断点续播加强（按片名+地址记忆、每3秒自动存、VLC/原盘也能记，退出重进接着看）；遥控器菜单键直接弹出设置菜单，含音轨/声音、倍速、画面比例16:9；修复外播源不认Range时探测卡10秒，只读2KB且最多3.5秒。"
 }
