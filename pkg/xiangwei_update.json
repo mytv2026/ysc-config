@@ -1,5 +1,5 @@
 {
-  "version": "2.6.4",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v264.apk?v=1",
-  "notes": "2.6.4：修复外播 HTTP 503：对影桥本地中转地址不再额外发嗅探请求，避免占用有限的代理会话；遇到 503 自动释放连接并等待 1.6 秒后单连接重试一次，不再盲目切 VLC 加剧会话占用；错误卡片给出更明确的中转繁忙提示。"
+  "version": "2.7.0",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v270.apk?v=1",
+  "notes": "2.7.0：外播默认 LibVLC 主内核，兼容 TrueHD/DTS-HD/7.1 原盘音轨；关闭 HDMI 数字直通强制 PCM 输出，修复部分盒子看《双子杀手》等片有画面没声音；Media3+FFmpeg 作为备用兜底；移除中间左右快进/快退按钮，仅保留居中播放/暂停；设置按钮可用遥控器下键选中、确定键打开，菜单内上下键选择、确定键生效。"
 }
