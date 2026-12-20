@@ -1,5 +1,5 @@
 {
-  "version": "2.4.4",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v244.apk?v=1",
-  "notes": "外部播放：TrueHD/DTS-HD/7.1/多声道原盘音轨直接走 VLC 内核并强制 AudioTrack 输出，修复4K原盘没声音；优化起播缓冲与VLC缓存。设置页新增在线检查更新按钮，启动自动更新弹窗保留。"
+  "version": "2.4.5",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v245.apk?v=1",
+  "notes": "去掉中央-15s/+15s固定快进按钮，进度条想快进多少拖多少；TrueHD/DTS-HD/7.1原盘片源直接进VLC不再先起Media3，起播更快；加大VLC起播预缓冲并去掉强制丢帧/时钟参数，缓解起播前几秒卡顿。在线更新自动弹窗和设置页手动检查继续保留。"
 }
