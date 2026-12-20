@@ -1,5 +1,5 @@
 {
-  "version": "2.7.0",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v270.apk?v=1",
-  "notes": "2.7.0：外播默认 LibVLC 主内核，兼容 TrueHD/DTS-HD/7.1 原盘音轨；关闭 HDMI 数字直通强制 PCM 输出，修复部分盒子看《双子杀手》等片有画面没声音；Media3+FFmpeg 作为备用兜底；移除中间左右快进/快退按钮，仅保留居中播放/暂停；设置按钮可用遥控器下键选中、确定键打开，菜单内上下键选择、确定键生效。"
+  "version": "2.8.0",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v280.apk?v=1",
+  "notes": "2.8.0：外播直接改用当贝 LeRad 播放内核（当贝播放器 1.3.8），默认走当贝硬解/软解并在硬解失败时自动切软解，仍保留立体声下混和 OpenSL 盒内输出，部分盒子《双子杀手》等片有画面没声音的兼容继续生效；当贝内核起播失败或遇到 content://、直播协议会自动退回旧版 LibVLC 播放器，避免电视闪退卡死；当贝页同步去掉中间左右 -10s/+10s 按钮，只保留居中播放/暂停，遥控器可操作左侧信息/硬解/音轨/重连/旧版与底部倍速/比例。"
 }
