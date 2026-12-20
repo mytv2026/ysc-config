@@ -1,5 +1,5 @@
 {
-  "version": "2.6.2",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v262.apk?v=1",
-  "notes": "2.6.2：外播界面去掉左上角返回键，并隐藏顶部片名/连接状态/错误提示文字，右上角画质和音轨标识保留；实体遥控器返回键仍可退出；其余功能全部保留。"
+  "version": "2.6.3",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v263.apk?v=1",
+  "notes": "2.6.3：外播界面升级为黑金玻璃风，错误提示改居中卡片并显示真实 HTTP 状态；续播越位自动从头重试，HTTP 异常自动切 VLC 兜底并支持手动重试/从头播放/VLC 解码；增加±10秒快捷按钮和底部设置入口；隐藏左上返回键和顶部文字，保留右上角画质/音轨标识；TV 封面换为黑金流金版；优化进度刷新性能。"
 }
