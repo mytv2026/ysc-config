@@ -182,8 +182,8 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612220246",
-  "updateTime": "2026-12-22 02:46 (北京时间)",
+  "version": "auto202612220249",
+  "updateTime": "2026-12-22 02:49 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
@@ -1167,16 +1167,6 @@
       "timeout": 120,
       "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261219.jpg;md5;27a4dc1c26a0a839ba248264a8e9245e",
       "quickSearch": 1
-    },
-    {
-      "key": "WexAiYueYue",
-      "name": "⚡闪电┃秒播 · 内置",
-      "type": 3,
-      "api": "csp_WexAiYueYueGuard",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261219.jpg;md5;27a4dc1c26a0a839ba248264a8e9245e"
     },
     {
       "key": "农民影视",
