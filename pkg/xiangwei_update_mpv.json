@@ -1,0 +1,5 @@
+{
+  "version": "2.0.10",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v2100.apk?v=1",
+  "notes": "2.0.10：开启在线更新；直播源改由后台统一控制，可远程停用/启用和切换默认源，不用再单独发包；修复按确认键误暂停、退到后台仍继续出声、暂停时强制静音等问题。"
+}
