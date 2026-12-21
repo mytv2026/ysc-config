@@ -1,0 +1,19 @@
+APTV 测试源留存（2026-12-21 检查）
+=====================================
+已下载快照（目录 pkg/aptv/）：
+- kimentanm.m3u  来源 https://bit.ly/iptv-aptv（122 条）
+- kulao.m3u      来源 https://iptv.445569.xyz/live.m3u（2539 条）
+- suxuang.m3u    来源 https://bit.ly/suxuang-v4（1274 条）
+- migu.m3u       来源 https://raw.githubusercontent.com/YanG-1989/m3u/refs/heads/main/Migu.m3u（43 条，仅中国移动网络）
+
+仅网页（浏览器打开）：
+- IPTV神器Pro https://iptv.cqshushu.com/index.php （http 可开，https 超时）
+- 淘IPTV https://taoiptv.com/
+
+检查时不可用：
+- YanG playlist https://iptv.yang-1989.xyz/playlist.m3u （403）
+- itvlist https://bit.ly/itvlist （短链 503/超时）
+- 江西移动 https://itv.aptv.app/china-iptv/jxyd.m3u （404）
+- 江西电信 https://itv.aptv.app/china-iptv/jxdx.m3u （404）
+
+说明：以上均来自网络，仅作 App 稳定性测试，不保证长期有效。

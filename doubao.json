@@ -182,8 +182,8 @@
  ],
  "name": "mino影视",
  "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
- "version": "auto202612210115",
- "updateTime": "2026-12-21 01:15 (北京时间)",
+ "version": "auto202612211738",
+ "updateTime": "2026-12-21 17:38 (北京时间)",
  "lives": [
   {
    "name": "直播｜全频道（备用）",
@@ -271,6 +271,27 @@
    "url": "https://kuaishou.445569.xyz/list.m3u",
    "playerType": 2,
    "timeout": 15
+  },
+  {
+   "name": "👖裤佬全量直播（自存）",
+   "type": 0,
+   "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/aptv/kulao.m3u",
+   "playerType": 2,
+   "timeout": 20
+  },
+  {
+   "name": "suxuang IPTV（自存）",
+   "type": 0,
+   "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/aptv/suxuang.m3u",
+   "playerType": 2,
+   "timeout": 20
+  },
+  {
+   "name": "移动咪咕（仅移动网）",
+   "type": 0,
+   "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/aptv/migu.m3u",
+   "playerType": 2,
+   "timeout": 20
   }
  ],
  "sites": [
