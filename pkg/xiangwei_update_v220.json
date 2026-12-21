@@ -1,5 +1,5 @@
 {
-  "version": "3.0.0",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v300.apk?v=1",
-  "notes": "3.0.0：撤掉不能用的当贝内核，外播默认换成 TV 5.5.6 同款公开内核 Media3/ExoPlayer + NextLib FFmpeg；音频由盒内 FFmpeg 软解 TrueHD/DTS-HD MA/DTS:X/EAC3/FLAC 并双声道下混输出，解决有画面没声音；画质仍走咱们原来的盒子硬件 MediaCodec 硬解，保留 HDR/杜比视界支持；解析失败或 3.5 秒无音频输出才自动回退 LibVLC；保留去掉中间左右按钮、遥控器设置等原有界面。"
+  "version": "0.0.0",
+  "url": "",
+  "notes": "已关闭更新提示"
 }
