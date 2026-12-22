@@ -1,5 +1,5 @@
 {
-  "version": "2.0.11",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v2110.apk?v=1",
-  "notes": "2.0.11：提速版。后台配置和在线更新改成多线路同时抢答，哪条先回就用哪条，不再等慢镜像，点播/直播开屏更快；170个站源全部保留未删。"
+  "version": "2.0.12",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v2112.apk?v=1",
+  "notes": "2.0.12：修复超清频道卡顿和闪退，优化外播起步和快进。超清频道增加同台高清备用线路、加大直播缓冲并延长读取超时，处理HDR切换界面重建；外播提前预载内核、缩短起播缓冲等待、快进改为快速关键帧定位并支持连续快进；在线更新多线路取最高版本，防止旧缓存误判。"
 }
