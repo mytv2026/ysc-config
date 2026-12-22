@@ -1,5 +1,5 @@
 {
-  "version": "2.0.13",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v2113.apk?v=1",
-  "notes": "2.0.13：修复电视端外播提示 mpv 播放中断(4/-17)后黑屏的问题。电视端遇到 mpv 无法识别片源格式时记住该线路并自动跳到兼容内核直接起播，兼容内核禁止悄悄掉到 CPU 软解避免幻灯片，解不了自动交给 VLC 硬解兜底；mpv 硬解失败也不再掉软解，去掉不稳定的重连参数。"
+  "version": "2.0.14",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v2114.apk?v=1",
+  "notes": "2.0.14：电视端外播改走硬件直出兼容内核，不再经过 mpv 复制帧和色调映射，解决4K卡顿像幻灯片；音频优先用 FFmpeg 解码并下混立体声，解决部分片子没声音；杜比视界角标恢复自动识别，支持标题/杜比配置/二维码流/4K HEVC HDR 判断；mpv 遇到无法识别格式或4K帧率过低会自动切硬件直出并记住线路。"
 }
