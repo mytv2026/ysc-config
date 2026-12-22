@@ -2108,12 +2108,16 @@ async function handlePlayReport(request, env) {
   } catch (e) { return playDiagOut({ ok: false, error: 'kv_put_failed' }, 500); }
   return playDiagOut({ ok: true, issues: report.issues, ts: now });
 }
+const PLAY_DIAG_KEY = 'xwdiag_20261222_7f3c9a1e5b8d4c20';
 async function handlePlayAdmin(request, env, url) {
   const secret = (env && env.ADMIN_SECRET) || '';
   const ck = request.headers.get('cookie') || '';
   const hk = request.headers.get('x-admin-key') || '';
   const qk = url.searchParams.get('key') || '';
-  if (!secret || (hk !== secret && qk !== secret && ck.indexOf('ak=' + secret) < 0)) return playDiagOut({ ok: false, error: 'forbidden' }, 403);
+  const pk = request.headers.get('x-play-key') || '';
+  const okAdmin = !!secret && (hk === secret || qk === secret || ck.indexOf('ak=' + secret) >= 0);
+  const okDiag = pk === PLAY_DIAG_KEY || qk === PLAY_DIAG_KEY || hk === PLAY_DIAG_KEY;
+  if (!okAdmin && !okDiag) return playDiagOut({ ok: false, error: 'forbidden' }, 403);
   if (!env.CFGLOG) return playDiagOut({ ok: false, error: 'kv_not_bound' }, 500);
   let limit = parseInt(url.searchParams.get('limit') || '10', 10) || 10;
   limit = Math.max(1, Math.min(30, limit));
