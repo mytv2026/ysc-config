@@ -1,5 +1,5 @@
 {
-  "version": "2.0.14",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v2114.apk?v=1",
-  "notes": "2.0.14：电视端外播改走硬件直出兼容内核，不再经过 mpv 复制帧和色调映射，解决4K卡顿像幻灯片；音频优先用 FFmpeg 解码并下混立体声，解决部分片子没声音；杜比视界角标恢复自动识别，支持标题/杜比配置/二维码流/4K HEVC HDR 判断；mpv 遇到无法识别格式或4K帧率过低会自动切硬件直出并记住线路。"
+  "version": "2.0.15",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v2115.apk?v=1",
+  "notes": "2.0.15：播放逻辑与2.0.14完全一致，只增加远程诊断上报。播放时自动把播放内核、硬解/解码器、分辨率、帧率、丢帧、缓冲、音频输出、杜比角标和错误原因上报到配置后台，不再需要拍照；在线更新继续使用原通道。"
 }
