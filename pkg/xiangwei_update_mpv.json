@@ -1,5 +1,5 @@
 {
-  "version": "2.0.15",
-  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v2115.apk?v=1",
-  "notes": "2.0.15：播放逻辑与2.0.14完全一致，只增加远程诊断上报。播放时自动把播放内核、硬解/解码器、分辨率、帧率、丢帧、缓冲、音频输出、杜比角标和错误原因上报到配置后台，不再需要拍照；在线更新继续使用原通道。"
+  "version": "2.0.16",
+  "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_pro_heavy_v2116.apk?v=2",
+  "notes": "2.0.16：修复播放掉帧和音量偏小。多声道原盘下混不再大幅衰减并加软限幅，普通立体声保持原样；VLC 兜底增加约 5dB 音频增益；4K 杜比视界起播给足硬解和音频初始化时间，避免稍慢就误切 VLC。继续保留远程诊断和远程更新。"
 }
