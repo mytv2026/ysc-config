@@ -2016,6 +2016,119 @@ async function handleTaoShare(request, env, url) {
   }
 }
 
+
+// ===== 巷尾烟花播放器远程诊断（只读上报 + 后台查看） =====
+function playDiagOut(obj, status) {
+  return new Response(JSON.stringify(obj), {
+    status: status || 200,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*' }
+  });
+}
+function playDiagAnalyze(r) {
+  const out = [];
+  const add = (code, text, level) => { if (!out.some(x => x.code === code)) out.push({ code, text, level: level || 'warn' }); };
+  const fps = Number(r.fps || 0), w = Number(r.width || 0), drops = Number(r.droppedFrames || 0);
+  if (r.engine === 'mpv') {
+    if (/copy/i.test(String(r.hwdec || '')) || String(r.hwdec || '').indexOf('mediacodec-copy') >= 0) add('mpv_copy', 'mpv 正在用 mediacodec-copy 复制帧，电视 4K 容易卡成幻灯片，建议改走硬件直出内核');
+    if (r.softwareDecode === true) add('software_decode', '正在用软件解码，4K 容易变成幻灯片，建议恢复硬件解码');
+    if (w > 0 && w < 1280 && r.state === 'playing') add('zero_or_small_size', '播放信息里的视频宽高异常（' + (r.width || 0) + 'x' + (r.height || 0) + '），可能是解码器没有正确输出画面');
+    if (w === 0 && r.state === 'playing') add('zero_size', 'mpv 报告视频宽高为 0x0，解码输出可能异常');
+    if (fps > 0 && fps < 24 && w >= 1920) add('low_fps', '实际输出只有 ' + fps.toFixed(1) + ' 帧，低于 24 帧，画面会卡成幻灯片');
+    if (drops > 30) add('many_drops', '已丢帧 ' + drops + ' 帧，解码或渲染跟不上');
+  }
+  if (r.engine === 'media3') {
+    const dec = String(r.decoder || '').toLowerCase();
+    if (dec && /(c2\.android|ffmpeg|software|sw)/.test(dec) && !/mediacodec|amlogic|hisilicon|rockchip|mali/i.test(dec)) add('software_decoder', 'Media3 在用软件解码器 ' + dec + '，4K 会卡成幻灯片，需要硬件直出或切 VLC');
+    if (w >= 2560 && fps > 0 && fps < 24) add('low_fps', '4K 实际输出只有 ' + fps.toFixed(1) + ' 帧，画面会卡');
+    if (drops > 30) add('many_drops', '已丢帧 ' + drops + ' 帧');
+  }
+  if (r.engine === 'vlc' || r.engine === 'media3' || r.engine === 'mpv') {
+    if (r.audioOk === false && r.state === 'playing') add('no_audio', '状态显示正在播放但没有实际音频输出，请检查音频解码/下混或切 VLC');
+    if (r.audioCodec && r.audioOutput === 'none') add('no_audio_out', '音轨是 ' + r.audioCodec + '，但没有检测到音频输出');
+  }
+  if (r.error) add('play_error', '播放报错：' + String(r.error).slice(0, 120));
+  if (r.dolbyVision === false && /杜比视界|dolby|dovi|dvhe|dvh1/i.test(String(r.title || '') + ' ' + String(r.codec || ''))) add('dolby_badge_miss', '片源带杜比特征但角标没有识别出来');
+  return out;
+}
+async function handlePlayReport(request, env) {
+  if (request.method === 'OPTIONS') return playDiagOut({ ok: true });
+  if (request.method !== 'POST') return playDiagOut({ ok: false, error: 'method_not_allowed' }, 405);
+  if (!env || !env.CFGLOG) return playDiagOut({ ok: false, error: 'kv_not_bound' }, 500);
+  const cl = Number(request.headers.get('content-length') || 0);
+  if (cl > 32768) return playDiagOut({ ok: false, error: 'too_large' }, 413);
+  let b = null;
+  try { b = await request.json(); } catch (e) { return playDiagOut({ ok: false, error: 'bad_json' }, 400); }
+  if (!b || typeof b !== 'object') return playDiagOut({ ok: false, error: 'bad_body' }, 400);
+  const cut = (v, n) => String(v == null ? '' : v).slice(0, n || 160);
+  const num = (v) => Number.isFinite(Number(v)) ? Number(v) : 0;
+  const id = (cut(b.deviceId, 64).replace(/[^a-zA-Z0-9_-]/g, '')) || 'unknown';
+  const now = Date.now();
+  const report = {
+    deviceId: id,
+    deviceName: cut(b.deviceName, 80),
+    model: cut(b.model, 80),
+    brand: cut(b.brand, 40),
+    android: cut(b.android, 30),
+    tv: b.tv === true,
+    appVersion: cut(b.appVersion, 30),
+    engine: cut(b.engine, 20),
+    state: cut(b.state, 20),
+    title: cut(b.title, 160),
+    urlHost: cut(b.urlHost, 120),
+    codec: cut(b.codec, 80),
+    width: num(b.width),
+    height: num(b.height),
+    fps: num(b.fps),
+    droppedFrames: num(b.droppedFrames),
+    bufferSec: num(b.bufferSec),
+    hwdec: cut(b.hwdec, 80),
+    decoder: cut(b.decoder, 120),
+    softwareDecode: b.softwareDecode === true,
+    audioCodec: cut(b.audioCodec, 80),
+    audioChannels: cut(b.audioChannels, 30),
+    audioOutput: cut(b.audioOutput, 80),
+    audioOk: typeof b.audioOk === 'boolean' ? b.audioOk : null,
+    audioState: cut(b.audioState, 60),
+    dolbyVision: b.dolbyVision === true,
+    dolbyAtmos: b.dolbyAtmos === true,
+    dolbyBadge: cut(b.dolbyBadge, 80),
+    error: cut(b.error, 240),
+    ts: num(b.ts) || now,
+    receivedAt: now
+  };
+  report.issues = playDiagAnalyze(report);
+  try {
+    await env.CFGLOG.put('play:report:' + id, JSON.stringify(report), { expirationTtl: 30 * 86400 });
+    let idx = {};
+    try { idx = (await env.CFGLOG.get('play:devices', 'json')) || {}; } catch (e) { idx = {}; }
+    idx[id] = { id, name: report.deviceName || report.model || id, model: report.model, ts: now, appVersion: report.appVersion, engine: report.engine, state: report.state, issueCount: report.issues.length };
+    const ids = Object.keys(idx).sort((a, c) => (idx[c].ts || 0) - (idx[a].ts || 0)).slice(0, 100);
+    const slim = {}; for (const k of ids) slim[k] = idx[k];
+    await env.CFGLOG.put('play:devices', JSON.stringify(slim));
+  } catch (e) { return playDiagOut({ ok: false, error: 'kv_put_failed' }, 500); }
+  return playDiagOut({ ok: true, issues: report.issues, ts: now });
+}
+async function handlePlayAdmin(request, env, url) {
+  const secret = (env && env.ADMIN_SECRET) || '';
+  const ck = request.headers.get('cookie') || '';
+  const hk = request.headers.get('x-admin-key') || '';
+  const qk = url.searchParams.get('key') || '';
+  if (!secret || (hk !== secret && qk !== secret && ck.indexOf('ak=' + secret) < 0)) return playDiagOut({ ok: false, error: 'forbidden' }, 403);
+  if (!env.CFGLOG) return playDiagOut({ ok: false, error: 'kv_not_bound' }, 500);
+  let limit = parseInt(url.searchParams.get('limit') || '10', 10) || 10;
+  limit = Math.max(1, Math.min(30, limit));
+  let idx = {};
+  try { idx = (await env.CFGLOG.get('play:devices', 'json')) || {}; } catch (e) { idx = {}; }
+  const ids = Object.keys(idx).sort((a, c) => (idx[c].ts || 0) - (idx[a].ts || 0)).slice(0, limit);
+  const reports = [];
+  for (const id of ids) {
+    let r = null;
+    try { r = await env.CFGLOG.get('play:report:' + id, 'json'); } catch (e) { r = null; }
+    if (r) reports.push(r);
+  }
+  return playDiagOut({ ok: true, ts: Date.now(), count: reports.length, reports });
+}
+
 export default {
 
   async scheduled(event, env, ctx) {
@@ -2213,6 +2326,8 @@ export default {
       return Response.json({ ok: true, part: r.part, parts: r.parts, okN: r.ok, total: r.total, pick: pick });
     }
     if (url.pathname.startsWith('/taosec/')) return await handleTaoShare(request, env, url);
+    if (url.pathname === '/play/report') return await handlePlayReport(request, env);
+    if (url.pathname === '/play/admin' || url.pathname === '/play/latest') return await handlePlayAdmin(request, env, url);
     if (url.pathname === '/report' || url.pathname === '/report/') return apkReport(request, env, url);
     if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {
       // 日常后台：新版（源码在 mytv2026/ysc-admin），配色和图标沿用老后台
