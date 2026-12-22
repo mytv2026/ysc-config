@@ -2596,9 +2596,9 @@ export default {
         urls.push('https://ghfast.top/https://raw.githubusercontent.com/' + rest + bust);
       } else if (isXiangweiUpdate) {
         const bust = '?t=' + Date.now();
-        if (m) urls.push(`https://cdn.jsdelivr.net/gh/${m[1]}/${m[2]}@${m[3]}/${m[4]}${bust}`);
+        if (m) urls.push(`https://github.com/${m[1]}/${m[2]}/raw/refs/heads/${m[3]}/${m[4]}${bust}`);
+        urls.push('https://raw.githubusercontent.com/mytv2026/ysc-config/refs/heads/main/pkg/xiangwei_update_mpv.json' + bust);
         urls.push('https://ghfast.top/https://raw.githubusercontent.com/' + rest + bust);
-        urls.push('https://raw.githubusercontent.com/' + rest + bust);
       } else {
         if (m) urls.push(`https://cdn.jsdelivr.net/gh/${m[1]}/${m[2]}@${m[3]}/${m[4]}`);
         urls.push('https://ghfast.top/https://raw.githubusercontent.com/' + rest);
