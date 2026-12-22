@@ -2050,6 +2050,9 @@ function playDiagAnalyze(r) {
   if (r.dolbyVision === false && /杜比视界|dolby|dovi|dvhe|dvh1/i.test(String(r.title || '') + ' ' + String(r.codec || ''))) add('dolby_badge_miss', '片源带杜比特征但角标没有识别出来');
   return out;
 }
+const PLAY_DEVICE_ALIASES = {
+  'xw_43bc6b22438a453f': 'M200',
+};
 async function handlePlayReport(request, env) {
   if (request.method === 'OPTIONS') return playDiagOut({ ok: true });
   if (request.method !== 'POST') return playDiagOut({ ok: false, error: 'method_not_allowed' }, 405);
@@ -2062,10 +2065,11 @@ async function handlePlayReport(request, env) {
   const cut = (v, n) => String(v == null ? '' : v).slice(0, n || 160);
   const num = (v) => Number.isFinite(Number(v)) ? Number(v) : 0;
   const id = (cut(b.deviceId, 64).replace(/[^a-zA-Z0-9_-]/g, '')) || 'unknown';
+  const aliasName = PLAY_DEVICE_ALIASES[id] || '';
   const now = Date.now();
   const report = {
     deviceId: id,
-    deviceName: cut(b.deviceName, 80),
+    deviceName: aliasName || cut(b.deviceName, 80),
     model: cut(b.model, 80),
     brand: cut(b.brand, 40),
     android: cut(b.android, 30),
@@ -2138,7 +2142,11 @@ async function handlePlayAdmin(request, env, url) {
   for (const id of ids) {
     let r = null;
     try { r = await env.CFGLOG.get('play:report:' + id, 'json'); } catch (e) { r = null; }
-    if (r) byId[r.deviceId || id] = r;
+    if (r) {
+      const rk = r.deviceId || id;
+      if (PLAY_DEVICE_ALIASES[rk]) r.deviceName = PLAY_DEVICE_ALIASES[rk];
+      byId[rk] = r;
+    }
   }
   try {
     if (env.DB) {
@@ -2148,6 +2156,7 @@ async function handlePlayAdmin(request, env, url) {
         try {
           const r = JSON.parse(row.report);
           const k = r.deviceId || '';
+          if (PLAY_DEVICE_ALIASES[k]) r.deviceName = PLAY_DEVICE_ALIASES[k];
           if (k && (!byId[k] || (r.receivedAt || 0) > (byId[k].receivedAt || 0))) byId[k] = r;
         } catch (e) {}
       }
