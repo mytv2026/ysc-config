@@ -1,0 +1,17 @@
+#EXTM3U
+#EXTINF:-1 tvg-name="翡翠台" group-title="香港",翡翠台
+https://hrtv.118138.xyz/hr/57-h57-g5Y-w.m3u8
+#EXTINF:-1 tvg-name="TVB新闻台" group-title="香港",TVB新闻台
+https://hrtv.118138.xyz/hr/VFZC5paw6Ze75Y-w.m3u8
+#EXTINF:-1 tvg-name="凤凰香港" group-title="香港",凤凰香港
+https://hrtv.118138.xyz/hr/5Yek5Yew6aaZ5riv.m3u8
+#EXTINF:-1 tvg-name="有线18" group-title="香港",有线18
+https://hrtv.118138.xyz/hr/5pyJ57q_MTg.m3u8
+#EXTINF:-1 tvg-name="天映经典" group-title="香港",天映经典
+https://hrtv.118138.xyz/hr/5aSp5pig57uP5YW4.m3u8
+#EXTINF:-1 tvg-name="有线新闻" group-title="香港",有线新闻
+http://61.10.2.141/live_freedirect/freehd209_h.live/playlist.m3u
+#EXTINF:-1 tvg-name="有线财经信息台" group-title="香港",有线财经信息台
+http://61.10.2.141/live_freedirect/freehd208_h.live/playlist.m3u
+#EXTINF:-1 tvg-name="澳门资讯" group-title="澳门",澳门资讯
+https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/708901.m3u8
