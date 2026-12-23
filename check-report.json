@@ -1,26 +1,40 @@
 {
   "source": "doubao.json",
-  "version": "auto202612152155",
-  "updateTime": "2026-12-15 21:55 (北京时间)",
-  "checkedAt": "2026-12-15 22:00 (北京时间)",
-  "total": 156,
-  "directOk": 85,
-  "cspCount": 71,
+  "version": "auto202612231925",
+  "updateTime": "2026-12-23 19:25 (北京时间)",
+  "checkedAt": "2026-12-23 19:25 (北京时间)",
+  "total": 160,
+  "directOk": 83,
+  "cspCount": 77,
   "failedPriority": [],
   "failedOther": [],
   "jars": [
     {
-      "owner": "全局spider",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg",
+      "owner": "🐳斗鱼┃直播🐳",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261219.jpg",
       "ok": true,
-      "size": 7581608,
+      "size": 1080721,
       "md5ok": true
     },
     {
-      "owner": "🐲配置｜中心 · 内置",
-      "url": "https://ncstatic-file.clewm.net/rsrc/2026/1122/22/d095937888fa4f15887302c42bb4d0c4.png",
+      "owner": "韩剧TV｜初忆 · 内置",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_d095_20261122.png",
       "ok": true,
       "size": 1126692,
+      "md5ok": true
+    },
+    {
+      "owner": "🍀观影┃4K🍀 · 内置",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261221.jpg",
+      "ok": true,
+      "size": 1092019,
+      "md5ok": true
+    },
+    {
+      "owner": "🌞橘汁",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg",
+      "ok": true,
+      "size": 7581608,
       "md5ok": true
     }
   ],
