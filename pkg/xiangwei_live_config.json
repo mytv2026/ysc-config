@@ -1,10 +1,15 @@
 {
-  "version": 4,
+  "version": 5,
   "default": "https://live.m2027.icu/all.m3u",
   "sources": [
     {
-      "name": "频道库｜4000+线路（央视/卫视/地方归位）",
+      "name": "全量频道库｜央视/卫视/各省/港台（分类版）",
       "url": "https://live.m2027.icu/all.m3u",
+      "enabled": true
+    },
+    {
+      "name": "高画质频道｜1381路超清（已去歪歪虎牙斗鱼）",
+      "url": "https://live.m2027.icu/g/mxzxt6sd33k5.m3u",
       "enabled": true
     }
   ]
