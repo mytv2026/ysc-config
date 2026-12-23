@@ -2053,10 +2053,16 @@ function playDiagAnalyze(r) {
 const PLAY_DEVICE_ALIASES = {
   'xw_43bc6b22438a453f': 'M200',
 };
+let playReportsTableReady = false;
+async function ensurePlayReportsTable(env) {
+  if (playReportsTableReady) return;
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS play_reports (id TEXT PRIMARY KEY, report TEXT NOT NULL, updated_at INTEGER NOT NULL)').run();
+  playReportsTableReady = true;
+}
 async function handlePlayReport(request, env) {
   if (request.method === 'OPTIONS') return playDiagOut({ ok: true });
   if (request.method !== 'POST') return playDiagOut({ ok: false, error: 'method_not_allowed' }, 405);
-  if (!env || !env.CFGLOG) return playDiagOut({ ok: false, error: 'kv_not_bound' }, 500);
+  if (!env || !env.DB) return playDiagOut({ ok: false, error: 'db_not_bound' }, 500);
   const cl = Number(request.headers.get('content-length') || 0);
   if (cl > 32768) return playDiagOut({ ok: false, error: 'too_large' }, 413);
   let b = null;
@@ -2101,25 +2107,12 @@ async function handlePlayReport(request, env) {
     receivedAt: now
   };
   report.issues = playDiagAnalyze(report);
-  let stored = false;
   try {
-    await env.CFGLOG.put('play:report:' + id, JSON.stringify(report), { expirationTtl: 30 * 86400 });
-    let idx = {};
-    try { idx = (await env.CFGLOG.get('play:devices', 'json')) || {}; } catch (e) { idx = {}; }
-    idx[id] = { id, name: report.deviceName || report.model || id, model: report.model, ts: now, appVersion: report.appVersion, engine: report.engine, state: report.state, issueCount: report.issues.length };
-    const ids = Object.keys(idx).sort((a, c) => (idx[c].ts || 0) - (idx[a].ts || 0)).slice(0, 100);
-    const slim = {}; for (const k of ids) slim[k] = idx[k];
-    await env.CFGLOG.put('play:devices', JSON.stringify(slim));
-    stored = true;
-  } catch (e) {}
-  try {
-    if (env.DB) {
-      await env.DB.prepare('CREATE TABLE IF NOT EXISTS play_reports (id TEXT PRIMARY KEY, report TEXT NOT NULL, updated_at INTEGER NOT NULL)').run();
-      await env.DB.prepare('INSERT INTO play_reports (id, report, updated_at) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET report = excluded.report, updated_at = excluded.updated_at').bind(id, JSON.stringify(report), now).run();
-      stored = true;
-    }
-  } catch (e) {}
-  if (!stored) return playDiagOut({ ok: false, error: 'report_store_failed' }, 500);
+    await ensurePlayReportsTable(env);
+    await env.DB.prepare('INSERT INTO play_reports (id, report, updated_at) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET report = excluded.report, updated_at = excluded.updated_at').bind(id, JSON.stringify(report), now).run();
+  } catch (e) {
+    return playDiagOut({ ok: false, error: 'report_store_failed', detail: String((e && e.message) || e).slice(0, 160) }, 500);
+  }
   return playDiagOut({ ok: true, issues: report.issues, ts: now });
 }
 const PLAY_DIAG_KEY = 'xwdiag_20261222_7f3c9a1e5b8d4c20';
@@ -2132,25 +2125,27 @@ async function handlePlayAdmin(request, env, url) {
   const okAdmin = !!secret && (hk === secret || qk === secret || ck.indexOf('ak=' + secret) >= 0);
   const okDiag = pk === PLAY_DIAG_KEY || qk === PLAY_DIAG_KEY || hk === PLAY_DIAG_KEY;
   if (!okAdmin && !okDiag) return playDiagOut({ ok: false, error: 'forbidden' }, 403);
-  if (!env.CFGLOG) return playDiagOut({ ok: false, error: 'kv_not_bound' }, 500);
+  if (!env || (!env.CFGLOG && !env.DB)) return playDiagOut({ ok: false, error: 'storage_not_bound' }, 500);
   let limit = parseInt(url.searchParams.get('limit') || '10', 10) || 10;
   limit = Math.max(1, Math.min(30, limit));
-  let idx = {};
-  try { idx = (await env.CFGLOG.get('play:devices', 'json')) || {}; } catch (e) { idx = {}; }
-  const ids = Object.keys(idx).sort((a, c) => (idx[c].ts || 0) - (idx[a].ts || 0)).slice(0, limit);
   const byId = {};
-  for (const id of ids) {
-    let r = null;
-    try { r = await env.CFGLOG.get('play:report:' + id, 'json'); } catch (e) { r = null; }
-    if (r) {
-      const rk = r.deviceId || id;
-      if (PLAY_DEVICE_ALIASES[rk]) r.deviceName = PLAY_DEVICE_ALIASES[rk];
-      byId[rk] = r;
+  if (env.CFGLOG) {
+    let idx = {};
+    try { idx = (await env.CFGLOG.get('play:devices', 'json')) || {}; } catch (e) { idx = {}; }
+    const ids = Object.keys(idx).sort((a, c) => (idx[c].ts || 0) - (idx[a].ts || 0)).slice(0, limit);
+    for (const id of ids) {
+      let r = null;
+      try { r = await env.CFGLOG.get('play:report:' + id, 'json'); } catch (e) { r = null; }
+      if (r) {
+        const rk = r.deviceId || id;
+        if (PLAY_DEVICE_ALIASES[rk]) r.deviceName = PLAY_DEVICE_ALIASES[rk];
+        byId[rk] = r;
+      }
     }
   }
   try {
     if (env.DB) {
-      await env.DB.prepare('CREATE TABLE IF NOT EXISTS play_reports (id TEXT PRIMARY KEY, report TEXT NOT NULL, updated_at INTEGER NOT NULL)').run();
+      await ensurePlayReportsTable(env);
       const rs = await env.DB.prepare('SELECT report FROM play_reports ORDER BY updated_at DESC LIMIT ?').bind(limit).all();
       for (const row of (rs && rs.results) || []) {
         try {
