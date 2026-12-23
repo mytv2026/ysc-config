@@ -195,6 +195,7 @@ export default {
             const ts = Date.now() + i;
             const card = { code, days, note, on: true, created: ts, exp: days ? ts + days * 86400000 : 0, uses: 0, lastAt: 0, lastIp: '', lastUa: '', bindIp: '', seen: [], blockIps: [], lockWhy: '' };
             card.maxDev = maxDev;
+            card.xwDevs = [];
             if (lockIp) { card.lockIp = true; card.lockKey = ''; }
             if (did) card.did = did;
             if (cname) card.cfgName = cname;
@@ -217,7 +218,7 @@ export default {
           if (p === '/card/toggle') c.on = !c.on;
           if (p === '/card/rename') c.note = String(q.get('note') || q.get('v') || '').slice(0, 40);
           if (p === '/card/black') { c.ban = true; c.on = false; c.lockWhy = '手工禁卡'; }
-          if (p === '/card/unbind') { c.bindIp = ''; c.seen = []; c.ips = []; c.lockKey = ''; c.blockIps = []; c.lockWhy = ''; }
+          if (p === '/card/unbind') { c.bindIp = ''; c.seen = []; c.ips = []; c.xwDevs = []; c.lockKey = ''; c.blockIps = []; c.lockWhy = ''; }
           if (p === '/card/did') c.did = String(q.get('did') || '').slice(0, 40);
           if (p === '/card/cname') c.cfgName = String(q.get('v') || q.get('cname') || '').slice(0, 40);
           if (p === '/card/label') c.label = String(q.get('v') || q.get('label') || '').slice(0, 40);

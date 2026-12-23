@@ -221,6 +221,77 @@ async function cardGate(env, request, url) {
 }
 
 
+
+/* ================= 巷尾烟花卡密授权 ================= */
+function xwJson(obj, status) {
+  return new Response(JSON.stringify(obj), {
+    status: status || 200,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*' }
+  });
+}
+function xwCode(v) { return String(v || '').trim().toUpperCase().replace(/\s+/g, ''); }
+function xwToken() {
+  const b = new Uint8Array(24);
+  crypto.getRandomValues(b);
+  let out = '';
+  for (let i = 0; i < b.length; i++) out += b[i].toString(16).padStart(2, '0');
+  return out;
+}
+async function xwLicenseRoute(request, env, url) {
+  try {
+    let input = {};
+    if (request.method === 'POST') {
+      const txt = await request.text();
+      if (txt) { try { input = JSON.parse(txt); } catch (e) {} }
+    }
+    const q = url.searchParams;
+    const body = (input && typeof input === 'object') ? input : {};
+    const action = url.pathname.endsWith('/check') ? 'check' : 'activate';
+    const code = xwCode(body.code || body.t || q.get('code') || q.get('t'));
+    const deviceId = String(body.deviceId || q.get('deviceId') || '').trim().slice(0, 96);
+    const deviceName = String(body.deviceName || q.get('deviceName') || '').trim().slice(0, 60);
+    const token = String(body.token || q.get('token') || '').trim();
+    const deny = (error, msg, status) => xwJson({ ok: false, error, msg }, status || 403);
+    if (!code) return deny('code_required', '请输入卡密');
+    if (!deviceId) return deny('device_required', '设备信息异常，请重试');
+    let row = null;
+    try { row = await env.DB.prepare('SELECT data FROM cards WHERE code = ?').bind(code).first(); } catch (e) {}
+    if (!row) return deny('token_rejected', '卡密不存在，请检查后重试');
+    let card = null;
+    try { card = JSON.parse(row.data); } catch (e) {}
+    if (!card) return deny('token_rejected', '卡密数据异常，请联系管理员');
+    if (card.ban) return deny('card_banned', '这张卡已停用，请联系管理员');
+    if (card.on === false) return deny('card_disabled', '这张卡已作废，请联系管理员');
+    const now = Date.now();
+    if (card.exp && card.exp < now) return deny('card_expired', '这张卡已到期，请联系管理员续期');
+    card.xwDevs = Array.isArray(card.xwDevs) ? card.xwDevs.filter(x => x && x.id) : [];
+    const maxDev = Math.max(1, Number(card.maxDev || 4));
+    if (action === 'check') {
+      const dev = card.xwDevs.find(x => x.id === deviceId);
+      if (!dev || !dev.token || !token || dev.token !== token) return deny('token_rejected', '授权已失效，请重新输入卡密');
+      dev.last = now;
+      if (deviceName) dev.name = deviceName;
+      if (card.exp && card.exp < now) return deny('card_expired', '这张卡已到期，请联系管理员续期');
+      await env.DB.prepare('UPDATE cards SET data = ? WHERE code = ?').bind(JSON.stringify(card), code).run();
+      return xwJson({ ok: true, token: dev.token, exp: card.exp || 0, label: card.label || card.note || '', note: card.note || '', maxDev, serverTime: now });
+    }
+    let dev = card.xwDevs.find(x => x.id === deviceId);
+    if (!dev) {
+      if (card.xwDevs.length >= maxDev) return deny('device_limit', '设备数已满（' + maxDev + ' 台），请联系管理员解绑后再试');
+      dev = { id: deviceId, name: deviceName || '未知设备', token: xwToken(), t: now, last: now };
+      card.xwDevs.push(dev);
+    } else {
+      if (deviceName) dev.name = deviceName;
+      dev.last = now;
+      if (!dev.token) dev.token = xwToken();
+    }
+    await env.DB.prepare('UPDATE cards SET data = ? WHERE code = ?').bind(JSON.stringify(card), code).run();
+    return xwJson({ ok: true, token: dev.token, exp: card.exp || 0, label: card.label || card.note || '', note: card.note || '', maxDev, serverTime: now });
+  } catch (e) {
+    return xwJson({ ok: false, error: 'server_error', msg: '服务器繁忙，请稍后重试' }, 500);
+  }
+}
+
 /* ================= 通用 KV 缓存工具 ================= */
 const CFG_TTL = 300;       // 配置缓存 5 分钟
 const LM3U_TTL = 21600;    // 直播列表缓存 6 小时
@@ -2212,6 +2283,9 @@ export default {
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/xw/activate' || url.pathname === '/api/xw/check') {
+      return await xwLicenseRoute(request, env, url);
+    }
     // 已关闭的测试入口：主分支与历史提交快照统一 410，避免旧快照继续泄露配置
     let __testPath = url.pathname.replace(/\/\.\//g, '/').replace(/\/+/g, '/');
     try { __testPath = decodeURIComponent(__testPath); } catch (e) {}
