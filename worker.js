@@ -2610,6 +2610,8 @@ export default {
       }
       const isUpdateManifest = rest === 'mytv2026/mytv-update/main/latest.txt';
       const isXiangweiUpdate = /^mytv2026\/ysc-config\/(?:main|master|[0-9a-f]{7,40})\/pkg\/xiangwei_update_mpv\.json$/i.test(rest);
+      const isXiangweiLive = /^mytv2026\/ysc-config\/(?:main|master|[0-9a-f]{7,40})\/pkg\/xiangwei_live_config\.json$/i.test(rest);
+      const isXiangweiNoCache = isXiangweiUpdate || isXiangweiLive;
       if (isUpdateManifest) {
         try {
           const kvManifest = await env.CFGLOG.get('update:latest');
@@ -2622,10 +2624,10 @@ export default {
         const bust = '?t=' + Date.now();
         urls.push('https://raw.githubusercontent.com/' + rest + bust);
         urls.push('https://ghfast.top/https://raw.githubusercontent.com/' + rest + bust);
-      } else if (isXiangweiUpdate) {
+      } else if (isXiangweiNoCache) {
         const bust = '?t=' + Date.now();
         if (m) urls.push(`https://github.com/${m[1]}/${m[2]}/raw/refs/heads/${m[3]}/${m[4]}${bust}`);
-        urls.push('https://raw.githubusercontent.com/mytv2026/ysc-config/refs/heads/main/pkg/xiangwei_update_mpv.json' + bust);
+        urls.push('https://raw.githubusercontent.com/' + rest + bust);
         urls.push('https://ghfast.top/https://raw.githubusercontent.com/' + rest + bust);
       } else {
         if (m) urls.push(`https://cdn.jsdelivr.net/gh/${m[1]}/${m[2]}@${m[3]}/${m[4]}`);
@@ -2634,7 +2636,7 @@ export default {
       }
       for (const u of urls) {
         try {
-          const noCache = isUpdateManifest || isXiangweiUpdate;
+          const noCache = isUpdateManifest || isXiangweiNoCache;
           const up2 = await fetch(u, noCache ? {
             headers: { 'user-agent': 'ysc-config-worker', 'cache-control': 'no-cache' },
             cf: { cacheTtl: 0 },
@@ -2652,7 +2654,7 @@ export default {
             headers: {
               'content-type': up2.headers.get('content-type') || 'application/octet-stream',
               'access-control-allow-origin': '*',
-              'cache-control': (isUpdateManifest || isXiangweiUpdate) ? 'no-store' : 'public, max-age=86400'
+              'cache-control': (isUpdateManifest || isXiangweiNoCache) ? 'no-store' : 'public, max-age=86400'
             }
           });
         } catch (e) {}
