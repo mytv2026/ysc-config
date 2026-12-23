@@ -154,6 +154,7 @@ async function cardGate(env, request, url) {
   if (!row) return deny('卡号不存在，或已经失效', 'token_rejected');
   let card;
   try { card = JSON.parse(row.data); } catch (e) { return deny('卡号数据坏了', 'token_rejected'); }
+  if (card.tv) return deny('这是电视卡密，不能打开配置', 'token_rejected');
   if (card.on === false) {
     if (String(card.lockWhy || '').indexOf('设备超限') >= 0) return deny('设备已停用，请联系管理员', 'token_rejected');
     return deny('这张卡已经作废', 'token_rejected');
@@ -260,6 +261,7 @@ async function xwLicenseRoute(request, env, url) {
     let card = null;
     try { card = JSON.parse(row.data); } catch (e) {}
     if (!card) return deny('token_rejected', '卡密数据异常，请联系管理员');
+    if (!card.tv) return deny('not_tv_card', '这不是电视卡密，请使用电视卡密激活');
     if (card.ban) return deny('card_banned', '这张卡已停用，请联系管理员');
     if (card.on === false) return deny('card_disabled', '这张卡已作废，请联系管理员');
     const now = Date.now();

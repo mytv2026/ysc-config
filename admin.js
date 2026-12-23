@@ -153,7 +153,55 @@ export default {
       try {
         if (p === '/card/list') {
           const mode = await metaGet(env, 'mode', 'card');
-          return Response.json({ mode, cards: await cards(env) });
+          return Response.json({ mode, cards: (await cards(env)).filter((c) => !c.tv) });
+        }
+        if (p === '/tv/list') {
+          return Response.json({ ok: true, cards: (await cards(env)).filter((c) => c.tv === true) });
+        }
+        if (p === '/tv/new') {
+          const A = 'ABCDEFGHJKLMNPQRSTUVWXY23456789';
+          const g = (n) => Array.from({ length: n }, () => A[Math.floor(Math.random() * A.length)]).join('');
+          const n = Math.min(200, Math.max(1, parseInt(q.get('n') || '1', 10) || 1));
+          const days = Math.max(0, parseInt(q.get('days') || '0', 10) || 0);
+          const note = String(q.get('note') || '').slice(0, 40);
+          const forceCode = String(q.get('code') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+          let maxDev = parseInt(q.get('maxdev') || '0', 10) || 0;
+          if (!maxDev || maxDev < 1) maxDev = 1;
+          if (maxDev > 99) maxDev = 99;
+          const all = await cards(env);
+          const out = [];
+          for (let i = 0; i < n; i++) {
+            const code = forceCode || `TV-${g(4)}-${g(4)}-${g(4)}`;
+            const ts = Date.now() + i;
+            const card = { code, tv: true, days, note, on: true, created: ts, exp: days ? ts + days * 86400000 : 0, uses: 0, lastAt: 0, maxDev, xwDevs: [] };
+            if (all.some((x) => x.code === code)) { continue; }
+            await env.DB.prepare('INSERT INTO cards(code,data,created) VALUES(?,?,?)').bind(code, JSON.stringify(card), ts).run();
+            out.push(code);
+            all.push(card);
+          }
+          return Response.json({ ok: true, codes: out, cards: out.map((code) => all.find((x) => x.code === code)).filter(Boolean) });
+        }
+        if (p.startsWith('/tv/')) {
+          const code = String(q.get('code') || '').toUpperCase();
+          const all = await cards(env);
+          const c = all.find((x) => x.code === code);
+          if (!c || !c.tv) return Response.json({ ok: false, err: '电视卡密不存在' });
+          if (p === '/tv/del') { await env.DB.prepare('DELETE FROM cards WHERE code = ?').bind(code).run(); return Response.json({ ok: true }); }
+          if (p === '/tv/toggle') c.on = !c.on;
+          if (p === '/tv/rename') c.note = String(q.get('note') || q.get('v') || '').slice(0, 40);
+          if (p === '/tv/black') { c.ban = true; c.on = false; c.lockWhy = '手工禁卡'; }
+          if (p === '/tv/unbind') { c.xwDevs = []; }
+          if (p === '/tv/days') {
+            const n = Math.max(0, parseInt(q.get('days') || '0', 10) || 0);
+            c.days = n;
+            c.exp = n ? Date.now() + n * 86400000 : 0;
+          }
+          if (p === '/tv/maxdev') {
+            const n = parseInt(q.get('n') || '0', 10);
+            c.maxDev = isNaN(n) || n < 1 ? 1 : Math.min(99, n);
+          }
+          await save(env, c);
+          return Response.json({ ok: true, on: c.on });
         }
         if (p === '/cache/ghclear') {
           if (!env.CFGLOG) return Response.json({ ok: false, err: 'no kv' }, { status: 500 });
@@ -195,7 +243,6 @@ export default {
             const ts = Date.now() + i;
             const card = { code, days, note, on: true, created: ts, exp: days ? ts + days * 86400000 : 0, uses: 0, lastAt: 0, lastIp: '', lastUa: '', bindIp: '', seen: [], blockIps: [], lockWhy: '' };
             card.maxDev = maxDev;
-            card.xwDevs = [];
             if (lockIp) { card.lockIp = true; card.lockKey = ''; }
             if (did) card.did = did;
             if (cname) card.cfgName = cname;
@@ -214,11 +261,12 @@ export default {
           const code = String(q.get('code') || '').toUpperCase();
           const c = (await cards(env)).find((x) => x.code === code);
           if (!c) return Response.json({ ok: false, err: 'card not found' });
+          if (c.tv) return Response.json({ ok: false, err: '这是电视卡密，请到电视卡密页管理' });
           if (p === '/card/del') { await env.DB.prepare('DELETE FROM cards WHERE code = ?').bind(code).run(); return Response.json({ ok: true }); }
           if (p === '/card/toggle') c.on = !c.on;
           if (p === '/card/rename') c.note = String(q.get('note') || q.get('v') || '').slice(0, 40);
           if (p === '/card/black') { c.ban = true; c.on = false; c.lockWhy = '手工禁卡'; }
-          if (p === '/card/unbind') { c.bindIp = ''; c.seen = []; c.ips = []; c.xwDevs = []; c.lockKey = ''; c.blockIps = []; c.lockWhy = ''; }
+          if (p === '/card/unbind') { c.bindIp = ''; c.seen = []; c.ips = []; c.lockKey = ''; c.blockIps = []; c.lockWhy = ''; }
           if (p === '/card/did') c.did = String(q.get('did') || '').slice(0, 40);
           if (p === '/card/cname') c.cfgName = String(q.get('v') || q.get('cname') || '').slice(0, 40);
           if (p === '/card/label') c.label = String(q.get('v') || q.get('label') || '').slice(0, 40);
