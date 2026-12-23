@@ -1,96 +1,11 @@
 {
-  "version": 2,
-  "default": "https://live.m2027.icu/all.m3u",
+  "version": 3,
+  "default": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/xiangwei_test_empty.m3u",
   "sources": [
     {
-      "name": "频道库｜4000+线路（央视/卫视/地方归位）",
-      "url": "https://live.m2027.icu/all.m3u",
+      "name": "远程配置测试（空源）",
+      "url": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/xiangwei_test_empty.m3u",
       "enabled": true
-    },
-    {
-      "name": "巷尾烟花｜3元高清（78路）",
-      "url": "https://tv.m2027.icu/go/3y",
-      "enabled": false
-    },
-    {
-      "name": "巷尾烟花直播｜全频道（含3元高清）",
-      "url": "https://tv.m2027.icu/channels/pro.gz",
-      "enabled": false
-    },
-    {
-      "name": "直播｜全频道（备用）",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/live_all_clean.m3u",
-      "enabled": false
-    },
-    {
-      "name": "范明明（需开启V6网络）",
-      "url": "https://nos.netease.com/ysf/3d75a78a0fc7ede372c03598d6d10367.m3u",
-      "enabled": false
-    },
-    {
-      "name": "YY轮播",
-      "url": "https://sub.ottiptv.cc/yylunbo.m3u",
-      "enabled": false
-    },
-    {
-      "name": "虎牙一起看",
-      "url": "https://sub.ottiptv.cc/huyayqk.m3u",
-      "enabled": false
-    },
-    {
-      "name": "斗鱼一起看",
-      "url": "https://sub.ottiptv.cc/douyuyqk.m3u",
-      "enabled": false
-    },
-    {
-      "name": "Kimentanm",
-      "url": "https://cfg.m2027.icu/gh/Kimentanm/aptv/master/m3u/iptv.m3u",
-      "enabled": false
-    },
-    {
-      "name": "直播｜吉视/CGTN（备用）",
-      "url": "https://cfg.m2027.icu/live/yonsm.m3u",
-      "enabled": false
-    },
-    {
-      "name": "直播｜港澳台全量（576条）",
-      "url": "https://cfg.m2027.icu/live/xfytw.m3u",
-      "enabled": false
-    },
-    {
-      "name": "直播｜港澳台精选（新锋云）",
-      "url": "https://cfg.m2027.icu/live/xfy.m3u",
-      "enabled": false
-    },
-    {
-      "name": "👖裤佬抖音直播",
-      "url": "https://douyin.445569.xyz/live.m3u",
-      "enabled": false
-    },
-    {
-      "name": "👖裤佬酷狗直播",
-      "url": "https://kugou.445569.xyz/live.m3u",
-      "enabled": false
-    },
-    {
-      "name": "👖裤佬快手直播",
-      "url": "https://kuaishou.445569.xyz/list.m3u",
-      "enabled": false
-    },
-    {
-      "name": "👖裤佬全量直播（自存）",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/aptv/kulao.m3u",
-      "enabled": false
-    },
-    {
-      "name": "suxuang IPTV（自存）",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/aptv/suxuang.m3u",
-      "enabled": false
-    },
-    {
-      "name": "移动咪咕（仅移动网）",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/aptv/migu.m3u",
-      "enabled": false
     }
   ]
 }
