@@ -251,6 +251,7 @@ async function xwLicenseRoute(request, env, url) {
     const code = xwCode(body.code || body.t || q.get('code') || q.get('t'));
     const deviceId = String(body.deviceId || q.get('deviceId') || '').trim().slice(0, 96);
     const deviceName = String(body.deviceName || q.get('deviceName') || '').trim().slice(0, 60);
+    const deviceCode = String(body.deviceCode || q.get('deviceCode') || '').trim().toUpperCase().slice(0, 16);
     const token = String(body.token || q.get('token') || '').trim();
     const deny = (error, msg, status) => xwJson({ ok: false, error, msg }, status || 403);
     if (!code) return deny('code_required', '请输入卡密');
@@ -273,6 +274,7 @@ async function xwLicenseRoute(request, env, url) {
       if (!dev || !dev.token || !token || dev.token !== token) return deny('token_rejected', '授权已失效，请重新输入卡密');
       dev.last = now;
       if (deviceName) dev.name = deviceName;
+      if (deviceCode) dev.code = deviceCode;
       if (card.exp && card.exp < now) return deny('card_expired', '这张卡已到期，请联系管理员续期');
       await env.DB.prepare('UPDATE cards SET data = ? WHERE code = ?').bind(JSON.stringify(card), code).run();
       return xwJson({ ok: true, token: dev.token, exp: card.exp || 0, label: card.label || card.note || '', note: card.note || '', maxDev, serverTime: now });
@@ -280,10 +282,11 @@ async function xwLicenseRoute(request, env, url) {
     let dev = card.xwDevs.find(x => x.id === deviceId);
     if (!dev) {
       if (card.xwDevs.length >= maxDev) return deny('device_limit', '设备数已满（' + maxDev + ' 台），请联系管理员解绑后再试');
-      dev = { id: deviceId, name: deviceName || '未知设备', token: xwToken(), t: now, last: now };
+      dev = { id: deviceId, code: deviceCode || '', name: deviceName || '未知设备', token: xwToken(), t: now, last: now };
       card.xwDevs.push(dev);
     } else {
       if (deviceName) dev.name = deviceName;
+      if (deviceCode) dev.code = deviceCode;
       dev.last = now;
       if (!dev.token) dev.token = xwToken();
     }
