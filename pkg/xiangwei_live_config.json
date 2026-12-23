@@ -1,10 +1,10 @@
 {
-  "version": 3,
-  "default": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/xiangwei_test_empty.m3u",
+  "version": 4,
+  "default": "https://live.m2027.icu/all.m3u",
   "sources": [
     {
-      "name": "远程配置测试（空源）",
-      "url": "https://raw.githubusercontent.com/mytv2026/ysc-config/main/pkg/xiangwei_test_empty.m3u",
+      "name": "频道库｜4000+线路（央视/卫视/地方归位）",
+      "url": "https://live.m2027.icu/all.m3u",
       "enabled": true
     }
   ]
