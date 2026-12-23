@@ -159,30 +159,27 @@ export default {
           return Response.json({ ok: true, cards: (await cards(env)).filter((c) => c.tv === true) });
         }
         if (p === '/tv/new') {
-          const n = Math.min(200, Math.max(1, parseInt(q.get('n') || '1', 10) || 1));
           const days = 0;
-          const note = String(q.get('note') || '').slice(0, 40);
+          const deviceCode = String(q.get('deviceCode') || q.get('note') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
+          if (!deviceCode) return Response.json({ ok: false, err: '请先输入电视上的设备码' });
+          const note = deviceCode;
           const fc = String(q.get('code') || '').replace(/[^0-9]/g, '');
-          const forceCode = fc.length === 6 ? fc : '';
           const maxDev = 1;
           const all = await cards(env);
-          const out = [];
-          for (let i = 0; i < n; i++) {
-            let code = forceCode;
-            if (code) {
-              if (all.some((x) => x.code === code)) break;
-            } else {
-              let tries = 0;
-              do { code = String(Math.floor(100000 + Math.random() * 900000)); tries++; } while (all.some((x) => x.code === code) && tries < 200);
-              if (all.some((x) => x.code === code)) continue;
-            }
-            const ts = Date.now() + i;
-            const card = { code, tv: true, days, note, on: true, created: ts, exp: days ? ts + days * 86400000 : 0, uses: 0, lastAt: 0, maxDev, xwDevs: [] };
-            await env.DB.prepare('INSERT INTO cards(code,data,created) VALUES(?,?,?)').bind(code, JSON.stringify(card), ts).run();
-            out.push(code);
-            all.push(card);
+          const dup = all.find((x) => x.tv && (x.deviceCode === deviceCode || (Array.isArray(x.xwDevs) && x.xwDevs.some((d) => d && String(d.code || '').toUpperCase() === deviceCode))));
+          if (dup) return Response.json({ ok: false, err: '设备码 ' + deviceCode + ' 已有电视卡密：' + dup.code });
+          let code = fc.length === 6 ? fc : '';
+          if (code) {
+            if (all.some((x) => x.code === code)) return Response.json({ ok: false, err: '这个卡密已存在' });
+          } else {
+            let tries = 0;
+            do { code = String(Math.floor(100000 + Math.random() * 900000)); tries++; } while (all.some((x) => x.code === code) && tries < 200);
+            if (all.some((x) => x.code === code)) return Response.json({ ok: false, err: '生成失败，请重试' });
           }
-          return Response.json({ ok: true, codes: out, cards: out.map((code) => all.find((x) => x.code === code)).filter(Boolean) });
+          const ts = Date.now();
+          const card = { code, tv: true, days, note, deviceCode, on: true, created: ts, exp: 0, uses: 0, lastAt: 0, maxDev, xwDevs: [] };
+          await env.DB.prepare('INSERT INTO cards(code,data,created) VALUES(?,?,?)').bind(code, JSON.stringify(card), ts).run();
+          return Response.json({ ok: true, codes: [code], cards: [card] });
         }
         if (p.startsWith('/tv/')) {
           const code = String(q.get('code') || '').toUpperCase();

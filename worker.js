@@ -267,6 +267,9 @@ async function xwLicenseRoute(request, env, url) {
     if (card.on === false) return deny('card_disabled', '这张卡已作废，请联系管理员');
     const now = Date.now();
     card.xwDevs = Array.isArray(card.xwDevs) ? card.xwDevs.filter(x => x && x.id) : [];
+    if (card.deviceCode && String(card.deviceCode).toUpperCase() !== deviceCode) {
+      return deny('wrong_device', '这张电视卡密不属于这台电视，请核对设备码');
+    }
     const maxDev = 1;
     if (action === 'check') {
       const dev = card.xwDevs.find(x => x.id === deviceId);
