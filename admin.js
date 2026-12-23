@@ -160,13 +160,11 @@ export default {
         }
         if (p === '/tv/new') {
           const n = Math.min(200, Math.max(1, parseInt(q.get('n') || '1', 10) || 1));
-          const days = Math.max(0, parseInt(q.get('days') || '0', 10) || 0);
+          const days = 0;
           const note = String(q.get('note') || '').slice(0, 40);
           const fc = String(q.get('code') || '').replace(/[^0-9]/g, '');
           const forceCode = fc.length === 6 ? fc : '';
-          let maxDev = parseInt(q.get('maxdev') || '0', 10) || 0;
-          if (!maxDev || maxDev < 1) maxDev = 1;
-          if (maxDev > 99) maxDev = 99;
+          const maxDev = 1;
           const all = await cards(env);
           const out = [];
           for (let i = 0; i < n; i++) {
@@ -192,19 +190,11 @@ export default {
           const c = all.find((x) => x.code === code);
           if (!c || !c.tv) return Response.json({ ok: false, err: '电视卡密不存在' });
           if (p === '/tv/del') { await env.DB.prepare('DELETE FROM cards WHERE code = ?').bind(code).run(); return Response.json({ ok: true }); }
+          if (p === '/tv/unbind' || p === '/tv/maxdev' || p === '/tv/days') return Response.json({ ok: false, err: '电视卡密永久有效、绑定设备后不支持解绑或改设备数' });
           if (p === '/tv/toggle') c.on = !c.on;
           if (p === '/tv/rename') c.note = String(q.get('note') || q.get('v') || '').slice(0, 40);
           if (p === '/tv/black') { c.ban = true; c.on = false; c.lockWhy = '手工禁卡'; }
-          if (p === '/tv/unbind') { c.xwDevs = []; }
-          if (p === '/tv/days') {
-            const n = Math.max(0, parseInt(q.get('days') || '0', 10) || 0);
-            c.days = n;
-            c.exp = n ? Date.now() + n * 86400000 : 0;
-          }
-          if (p === '/tv/maxdev') {
-            const n = parseInt(q.get('n') || '0', 10);
-            c.maxDev = isNaN(n) || n < 1 ? 1 : Math.min(99, n);
-          }
+          c.days = 0; c.exp = 0; c.maxDev = 1;
           await save(env, c);
           return Response.json({ ok: true, on: c.on });
         }

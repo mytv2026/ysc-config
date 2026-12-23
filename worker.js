@@ -266,22 +266,20 @@ async function xwLicenseRoute(request, env, url) {
     if (card.ban) return deny('card_banned', '这张卡已停用，请联系管理员');
     if (card.on === false) return deny('card_disabled', '这张卡已作废，请联系管理员');
     const now = Date.now();
-    if (card.exp && card.exp < now) return deny('card_expired', '这张卡已到期，请联系管理员续期');
     card.xwDevs = Array.isArray(card.xwDevs) ? card.xwDevs.filter(x => x && x.id) : [];
-    const maxDev = Math.max(1, Number(card.maxDev || 4));
+    const maxDev = 1;
     if (action === 'check') {
       const dev = card.xwDevs.find(x => x.id === deviceId);
       if (!dev || !dev.token || !token || dev.token !== token) return deny('token_rejected', '授权已失效，请重新输入卡密');
       dev.last = now;
       if (deviceName) dev.name = deviceName;
       if (deviceCode) dev.code = deviceCode;
-      if (card.exp && card.exp < now) return deny('card_expired', '这张卡已到期，请联系管理员续期');
       await env.DB.prepare('UPDATE cards SET data = ? WHERE code = ?').bind(JSON.stringify(card), code).run();
-      return xwJson({ ok: true, token: dev.token, exp: card.exp || 0, label: card.label || card.note || '', note: card.note || '', maxDev, serverTime: now });
+      return xwJson({ ok: true, token: dev.token, exp: 0, label: card.label || card.note || '', note: card.note || '', maxDev, serverTime: now });
     }
     let dev = card.xwDevs.find(x => x.id === deviceId);
     if (!dev) {
-      if (card.xwDevs.length >= maxDev) return deny('device_limit', '设备数已满（' + maxDev + ' 台），请联系管理员解绑后再试');
+      if (card.xwDevs.length >= maxDev) return deny('device_limit', '这张卡已绑定其他电视，换电视请使用新的电视卡密');
       dev = { id: deviceId, code: deviceCode || '', name: deviceName || '未知设备', token: xwToken(), t: now, last: now };
       card.xwDevs.push(dev);
     } else {
@@ -291,7 +289,7 @@ async function xwLicenseRoute(request, env, url) {
       if (!dev.token) dev.token = xwToken();
     }
     await env.DB.prepare('UPDATE cards SET data = ? WHERE code = ?').bind(JSON.stringify(card), code).run();
-    return xwJson({ ok: true, token: dev.token, exp: card.exp || 0, label: card.label || card.note || '', note: card.note || '', maxDev, serverTime: now });
+    return xwJson({ ok: true, token: dev.token, exp: 0, label: card.label || card.note || '', note: card.note || '', maxDev, serverTime: now });
   } catch (e) {
     return xwJson({ ok: false, error: 'server_error', msg: '服务器繁忙，请稍后重试' }, 500);
   }
