@@ -2362,7 +2362,7 @@ export default {
       let lv = await env.CFGLOG.get('line_' + ln);
       let src = 'kv';
       if (!lv) {
-        const fb = { niuer: 'lines/niuer.json', super: 'lines/super.json', wangerxiao: 'line_wangerxiao.json' };
+        const fb = { niuer: 'lines/niuer.json', super: 'lines/super.json', wangerxiao: 'line_wangerxiao.json', ouge111: 'lines/ouge111.json' };
         if (fb[ln]) {
           try {
             const r = await fetch('https://raw.githubusercontent.com/mytv2026/ysc-config/main/' + fb[ln], { cf: { cacheTtl: 300, cacheEverything: true }, headers: { 'user-agent': 'ysc-config-worker' } });
