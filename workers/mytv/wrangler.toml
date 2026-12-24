@@ -1,0 +1,9 @@
+name = "mytv-config"
+main = "worker.mjs"
+compatibility_date = "2025-01-01"
+account_id = "65cc7671df402dca0a1f868f19685550"
+keep_vars = true
+
+[[kv_namespaces]]
+binding = "RADAR"
+id = "4e4d22efb6364de2a330789612794cc3"
