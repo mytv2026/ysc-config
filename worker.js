@@ -2359,9 +2359,19 @@ export default {
     if (url.pathname.indexOf('/line/') === 0) {
       const ln = url.pathname.slice(6).toLowerCase();
       if (!/^[a-z0-9_-]{1,40}$/.test(ln)) return new Response('bad line', { status: 400, headers: { 'content-type': 'text/plain; charset=utf-8' } });
-      const lv = await env.CFGLOG.get('line_' + ln);
+      let lv = await env.CFGLOG.get('line_' + ln);
+      let src = 'kv';
+      if (!lv) {
+        const fb = { niuer: 'lines/niuer.json', super: 'lines/super.json', wangerxiao: 'line_wangerxiao.json' };
+        if (fb[ln]) {
+          try {
+            const r = await fetch('https://raw.githubusercontent.com/mytv2026/ysc-config/main/' + fb[ln], { cf: { cacheTtl: 300, cacheEverything: true }, headers: { 'user-agent': 'ysc-config-worker' } });
+            if (r.ok) { const t = await r.text(); if (t && t.trim().startsWith('{')) { lv = t; src = 'repo'; } }
+          } catch (e) {}
+        }
+      }
       if (!lv) return new Response('line not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
-      return new Response(lv, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*', 'x-line': ln } });
+      return new Response(lv, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*', 'x-line': ln, 'x-line-src': src } });
     }
     if (url.pathname === '/live/tw/status') {
       const v = await env.CFGLOG.get('tw_status');
