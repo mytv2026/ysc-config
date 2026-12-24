@@ -1147,13 +1147,13 @@
       "quickSearch": 1
     },
     {
-      "key": "农民影视",
-      "name": "💡农民｜影视 · 内置",
+      "key": "1905",
+      "name": "💡1905丨影视 · 内置",
       "type": 3,
-      "api": "csp_AppTe",
+      "api": "csp_Web1905",
       "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png;md5;48781e447d9b36b1c2987524bcb4fabd",
-      "quickSearch": 1,
       "searchable": 1,
+      "quickSearch": 1,
       "filterable": 0
     },
     {
@@ -1206,14 +1206,14 @@
       "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png;md5;48781e447d9b36b1c2987524bcb4fabd"
     },
     {
-      "key": "柠檬",
-      "name": "💡柠檬｜影视 · 内置",
+      "key": "aikan",
+      "name": "💡爱看丨影视 · 内置",
       "type": 3,
-      "api": "csp_AppTe",
+      "api": "csp_Ikanbot",
       "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png;md5;48781e447d9b36b1c2987524bcb4fabd",
-      "quickSearch": 1,
       "searchable": 1,
-      "filterable": 0
+      "quickSearch": 1,
+      "filterable": 1
     },
     {
       "key": "ge_tengxun",
