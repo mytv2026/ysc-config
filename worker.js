@@ -2733,6 +2733,20 @@ export default {
           if (kvManifest) return new Response(kvManifest, { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'no-store' } });
         } catch (e) {}
       }
+      if (isXiangweiLive) {
+        return new Response(JSON.stringify({
+          version: 7,
+          default: 'https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_mytv_full_20261225.json.gz',
+          sources: [{
+            name: '我的电视直播｜全频道（含91高清）',
+            url: 'https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_mytv_full_20261225.json.gz',
+            enabled: true
+          }]
+        }), {
+          status: 200,
+          headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'no-store, max-age=0' }
+        });
+      }
       const urls = [];
       const m = rest.match(/^([^/]+)\/([^/]+)\/(main|master)\/(.+)$/);
       if (isUpdateManifest) {
