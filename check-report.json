@@ -1,11 +1,11 @@
 {
   "source": "doubao.json",
-  "version": "auto202612231925",
-  "updateTime": "2026-12-23 19:25 (北京时间)",
-  "checkedAt": "2026-12-23 19:25 (北京时间)",
-  "total": 160,
+  "version": "auto202612241848",
+  "updateTime": "2026-12-24 18:48 (北京时间)",
+  "checkedAt": "2026-12-24 18:46 (北京时间)",
+  "total": 162,
   "directOk": 83,
-  "cspCount": 77,
+  "cspCount": 79,
   "failedPriority": [],
   "failedOther": [],
   "jars": [
@@ -35,6 +35,13 @@
       "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg",
       "ok": true,
       "size": 7581608,
+      "md5ok": true
+    },
+    {
+      "owner": "💡厂长丨影视 · 内置",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png",
+      "ok": true,
+      "size": 1114404,
       "md5ok": true
     }
   ],
