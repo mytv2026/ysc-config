@@ -1,4 +1,5 @@
 import adminWorker from './admin.js';
+// admin tv card custom name editing 2026-12-24
 // deploy: reset admin secret 2026-12-15
 // extwatch switch+manual trigger in admin home 2026-12-18
 // admin card modal: copy current address button 2026-12-19
