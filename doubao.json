@@ -2007,25 +2007,14 @@
       "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png;md5;48781e447d9b36b1c2987524bcb4fabd"
     },
     {
-      "key": "苹果",
-      "name": "🍎苹果┃2K · 内置",
+      "key": "厂长影视",
+      "name": "💡厂长丨影视 · 内置",
       "type": 3,
-      "api": "csp_AppDrama",
+      "api": "csp_Czsapp",
+      "ext": "https://www.4kcz.com",
       "searchable": 1,
       "quickSearch": 0,
-      "filterable": 1,
-      "ext": {
-        "appName": "小苹果",
-        "commonKey": "ed5fdsgucxumegqa",
-        "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB",
-        "dataKey": "S0VNDTJHOFHHCNMRAW5IV2TOS2PBPQ==",
-        "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
-        "pkg": "com.juechufsh.android.xpg1",
-        "host": "",
-        "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt",
-        "version": "1.0.0.3",
-        "decrypt": "1"
-      },
+      "filterable": 0,
       "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png;md5;48781e447d9b36b1c2987524bcb4fabd"
     }
   ],
