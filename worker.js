@@ -1453,6 +1453,24 @@ async function live1080() {
   }
   return rows.join('\n') + '\n';
 }
+function groupCatalogSites(sites) {
+  if (!Array.isArray(sites)) return sites;
+  const isLamp = (s) => s && s.name && String(s.name).indexOf('💡') >= 0;
+  const isScan = (s) => s && s.name && String(s.name).indexOf('💡') < 0 && String(s.name).indexOf('免扫') >= 0;
+  const lamps = sites.filter(isLamp);
+  const scans = sites.filter(isScan);
+  if (!lamps.length && !scans.length) return sites;
+  const out = [];
+  let placed = false;
+  for (const s of sites) {
+    if (isLamp(s) || isScan(s)) {
+      if (!placed) { out.push(...lamps, ...scans); placed = true; }
+      continue;
+    }
+    out.push(s);
+  }
+  return out;
+}
 async function mergeExtras(env, text) {
   try {
     if (!env || !env.DB) return text;
@@ -1499,6 +1517,12 @@ async function mergeExtras(env, text) {
           d.sites = out;
           changed = true;
         }
+      }
+    } catch (e) {}
+    try {
+      if (Array.isArray(d.sites)) {
+        const grouped = groupCatalogSites(d.sites);
+        if (grouped.some((s, i) => s !== d.sites[i])) { d.sites = grouped; changed = true; }
       }
     } catch (e) {}
     try {
