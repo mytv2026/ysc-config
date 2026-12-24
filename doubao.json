@@ -1150,10 +1150,11 @@
       "key": "农民影视",
       "name": "💡农民｜影视 · 内置",
       "type": 3,
-      "api": "csp_Wwys",
-      "ext": "https://vip.wwgz.cn:5200",
+      "api": "csp_AppTe",
       "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png;md5;48781e447d9b36b1c2987524bcb4fabd",
-      "quickSearch": 0
+      "quickSearch": 1,
+      "searchable": 1,
+      "filterable": 0
     },
     {
       "key": "瓜子1影视",
@@ -1161,7 +1162,20 @@
       "type": 3,
       "api": "csp_Gz360",
       "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png;md5;48781e447d9b36b1c2987524bcb4fabd",
-      "quickSearch": 0
+      "quickSearch": 0,
+      "ext": {
+        "site": [
+          "https://sdapi.wjwyms.com",
+          "https://apinew.uozvr.com",
+          "https://api.w32z7vtd.com",
+          "https://apinew.qksov.com",
+          "https://apinew.qwepe.com",
+          "https://gzapi.45366fut.com",
+          "https://gzapi.n55zw7th.com",
+          "https://gzapi.tt9butrf.com",
+          "https://gzapi.unggfd5u.com"
+        ]
+      }
     },
     {
       "key": "WexAiGuaZi",
