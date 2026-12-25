@@ -161,8 +161,8 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612251852",
-  "updateTime": "2026-12-25 18:52 (北京时间)",
+  "version": "auto202612252056",
+  "updateTime": "2026-12-25 20:56 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
@@ -448,7 +448,7 @@
       "key": "AiNewGuanYing",
       "name": "🍀观影┃4K🍀 · 内置",
       "type": 3,
-      "api": "csp_AiNewGuanYingGuard",
+      "api": "csp_AiNewWoNiu4KGuard",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 0,
