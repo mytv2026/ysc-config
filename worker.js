@@ -2314,6 +2314,10 @@ export default {
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === '/__p9f2') {
+      const r = await fetch('https://purge.jsdelivr.net/gh/mytv2026/ysc-config@main/pkg/xiangwei_live_config.json', { headers: { 'User-Agent': 'Mozilla/5.0' } });
+      return new Response(await r.text(), { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+    }
     if (url.pathname === '/api/xw/activate' || url.pathname === '/api/xw/check') {
       return await xwLicenseRoute(request, env, url);
     }
