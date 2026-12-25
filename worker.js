@@ -2701,6 +2701,9 @@ export default {
     if (url.pathname.startsWith('/dl/')) {
       const dn = url.pathname.slice(4);
       if (!/^[A-Za-z0-9_.-]+$/.test(dn)) return new Response('bad', { status: 400, headers: { 'cache-control': 'no-store' } });
+      if (dn === 'xiangwei_pro_v10e_30001.apk') {
+        return new Response(null, { status: 302, headers: { location: 'https://aka.doubaocdn.com/s/EIufZ2Vauv', 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
+      }
       let ab = null;
       try { ab = await env.CFGLOG.get('dl:' + dn, 'arrayBuffer'); } catch (e) { ab = null; }
       if (!ab) return new Response('not found', { status: 404, headers: { 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
