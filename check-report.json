@@ -1,11 +1,11 @@
 {
   "source": "doubao.json",
-  "version": "auto202612241848",
-  "updateTime": "2026-12-24 18:48 (北京时间)",
-  "checkedAt": "2026-12-24 18:46 (北京时间)",
-  "total": 162,
-  "directOk": 83,
-  "cspCount": 79,
+  "version": "auto202612251852",
+  "updateTime": "2026-12-25 18:52 (北京时间)",
+  "checkedAt": "2026-12-25 18:45 (北京时间)",
+  "total": 174,
+  "directOk": 93,
+  "cspCount": 81,
   "failedPriority": [],
   "failedOther": [],
   "jars": [
@@ -17,17 +17,17 @@
       "md5ok": true
     },
     {
+      "owner": "💹夸克原盘 ② · 内置",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg",
+      "ok": true,
+      "size": 1117932,
+      "md5ok": true
+    },
+    {
       "owner": "韩剧TV｜初忆 · 内置",
       "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_d095_20261122.png",
       "ok": true,
       "size": 1126692,
-      "md5ok": true
-    },
-    {
-      "owner": "🍀观影┃4K🍀 · 内置",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261221.jpg",
-      "ok": true,
-      "size": 1092019,
       "md5ok": true
     },
     {
@@ -42,6 +42,13 @@
       "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png",
       "ok": true,
       "size": 1114404,
+      "md5ok": true
+    },
+    {
+      "owner": "🈯指南原盘 ⑤ · 内置",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_piandan_20261215.jpg",
+      "ok": true,
+      "size": 2998750,
       "md5ok": true
     }
   ],
