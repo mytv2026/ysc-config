@@ -2726,7 +2726,7 @@ export default {
       const isUpdateManifest = rest === 'mytv2026/mytv-update/main/latest.txt';
       const isXiangweiUpdate = /^mytv2026\/ysc-config\/(?:main|master|[0-9a-f]{7,40})\/pkg\/xiangwei_update_mpv\.json$/i.test(rest);
       const isXiangweiLive = /^mytv2026\/ysc-config\/(?:main|master|[0-9a-f]{7,40})\/pkg\/xiangwei_live_config\.json$/i.test(rest);
-      const isXiangweiTable = /^mytv2026\/ysc-config\/(?:main|master|[0-9a-f]{7,40})\/pkg\/xiangwei_mytv_full_20261225_v[2345]\.json\.gz$/i.test(rest);
+      const isXiangweiTable = /^mytv2026\/ysc-config\/(?:main|master|[0-9a-f]{7,40})\/pkg\/xiangwei_mytv_full_20261225(?:_v[2345])?\.json\.gz$/i.test(rest);
       const isXiangweiNoCache = isXiangweiUpdate || isXiangweiLive || isXiangweiTable;
       if (isUpdateManifest) {
         try {
