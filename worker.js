@@ -398,10 +398,6 @@ async function pyPut(env, name, body) {
   if (!cur.ok || cur.value !== body) {
     jobs.push(env.CFGLOG.put('py:' + name, body, { expirationTtl: PY_TTL }).catch(() => {}));
   }
-  const st = await kvRead(env, 'py_stale:' + name);
-  if (!st.ok || st.value !== body) {
-    jobs.push(env.CFGLOG.put('py_stale:' + name, body).catch(() => {}));
-  }
   if (name === 'mino.py') {
     const m = await kvRead(env, 'py_mino');
     if (!m.ok || m.value !== body) {
@@ -1046,20 +1042,22 @@ async function pickLine(ename, cache, force) {
 }
 // 取单台线路表：按频道名缓存 10 分钟。取数地址带秒级时间戳，CF 自带缓存永远不命中，必须自己缓存
 async function sourceJson(env, ename) {
-  const key = 'l91s:' + ename;
+  const key = 'https://cfg.m2027.icu/__l91s/' + encodeURIComponent(ename);
   try {
-    if (env && env.CFGLOG) {
-      const m = await env.CFGLOG.getWithMetadata(key);
-      if (m && m.value) {
-        const ts = (m.metadata && m.metadata.ts) || 0;
-        if (Math.floor(Date.now() / 1000) - ts < 600) return m.value;
-      }
+    const hit = await caches.default.match(new Request(key));
+    if (hit) {
+      const v = await hit.text();
+      if (v.indexOf('liveSource') >= 0) return v;
     }
   } catch (e) {}
   const r = await g91(sourceUrl(ename), 6000);
   const t = (r && r.text) || '';
-  if (t.indexOf('liveSource') >= 0 && env && env.CFGLOG) {
-    try { await env.CFGLOG.put(key, t, { metadata: { ts: Math.floor(Date.now() / 1000) } }); } catch (e) {}
+  if (t.indexOf('liveSource') >= 0) {
+    try {
+      await caches.default.put(new Request(key), new Response(t, {
+        headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=600' }
+      }));
+    } catch (e) {}
   }
   return t;
 }
@@ -1235,12 +1233,11 @@ const CY_ALIAS={cctv1hd:'cctv1',cctv2hd:'cctv2',cctv3hd:'cctv3',cctv4hd:'cctv4',
 const HOT91 = ['cctv1hd','cctv2hd','cctv3hd','cctv5hd','cctv6hd','cctv8hd','cctv9hd','cctv13hd','cctv17hd','hnwshd','zjwshd','jswshd','dfwshd','gdwshd','bjwshd','sdwshd','jlwshd','ybws','cqwshd','hnws'];
 async function prewarm91(env, ctx) {
   if (!env || !env.CFGLOG) return;
-  const now = Math.floor(Date.now() / 1000);
   try {
-    const m = await env.CFGLOG.getWithMetadata('l91warm');
-    if (m && m.value && now - ((m.metadata && m.metadata.ts) || 0) < 180) return;
+    const guard = new Request('https://cfg.m2027.icu/__l91warm');
+    if (await caches.default.match(guard)) return;
+    await caches.default.put(guard, new Response('1', { headers: { 'cache-control': 'public, max-age=180' } }));
   } catch (e) {}
-  try { await env.CFGLOG.put('l91warm', '1', { metadata: { ts: now } }); } catch (e) {}
   const job = Promise.all(HOT91.map(async (en) => { try { await sourceJson(env, en); } catch (e) {} }));
   if (ctx && ctx.waitUntil) ctx.waitUntil(job); else await job;
 }
@@ -1409,9 +1406,11 @@ async function liveM3u(extra, env) {
   }
   if (env && env.CFGLOG) {
     const jobs = [
-      env.CFGLOG.put(kvKey, body, { expirationTtl: LM3U_TTL }).catch(() => {}),
-      env.CFGLOG.put(staleKey, body).catch(() => {})
+      env.CFGLOG.put(kvKey, body, { expirationTtl: LM3U_TTL }).catch(() => {})
     ];
+    if (!stale) {
+      jobs.push(env.CFGLOG.put(staleKey, body).catch(() => {}));
+    }
     await Promise.allSettled(jobs);
   }
   try {
@@ -2272,7 +2271,11 @@ export default {
       return;
     }
     if (cron === '*/10 * * * *') {
-      try { await warmPyScripts(env); } catch (e) {}
+      try {
+        const st = new Date((event && event.scheduledTime) || Date.now());
+        if (st.getUTCMinutes() !== 10) return;
+        await warmPyScripts(env);
+      } catch (e) {}
       return;
     }
     try {
@@ -2669,7 +2672,6 @@ export default {
     }
     if (url.pathname.indexOf('/cctv/s/') === 0) {
       const ck = decodeURIComponent(url.pathname.slice(8));
-      try { if (ctx) ctx.waitUntil(env.CFGLOG.put('ua_play', (request.headers.get('user-agent') || 'none') + ' | ' + ck, { expirationTtl: 604800 })); } catch (e) {}
       if (!/^[A-Za-z0-9]+$/.test(ck)) return new Response('bad', { status: 400 });
       let target = null;
       const ch = CCTV_CH[ck];
@@ -3190,7 +3192,9 @@ export default {
       const writes = [];
       if (env && env.CFGLOG) {
         writes.push(env.CFGLOG.put(cfgKey, body, { expirationTtl: CFG_TTL }).catch(() => {}));
-        writes.push(env.CFGLOG.put(cfgStaleKey, body).catch(() => {}));
+        if (!cfgStale) {
+          writes.push(env.CFGLOG.put(cfgStaleKey, body).catch(() => {}));
+        }
       }
       // Cache API 只保留最后一层兜底
       try {

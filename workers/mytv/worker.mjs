@@ -1094,7 +1094,7 @@ function boxUnchanged(oldObj, newObj) {
 const BOX_DEVICE_FALLBACK = ['live592791890add65_2e36be','live00000000000000_c27a00','livecc764b43b903c2_31d157','live1936a52fe9f965_e1993f','live65f52b293e19dc_04acc2','live2acd4123a7f323_8888aa'];
 const BOX_KEEP_IDS = new Set(['live592791890add65_2e36be']);
 const BOX_FILE_TTL = 30 * 86400;
-const BOX_FILE_CHUNK = 4 * 1024 * 1024;
+const BOX_FILE_CHUNK = 16 * 1024 * 1024;
 const BOX_FILE_MAX_BYTES = 160 * 1024 * 1024;
 const BOX_FILE_MAX_CHUNKS = 40;
 function boxFileIdOk(id) { return /^[a-f0-9]{12,24}$/.test(String(id || '')); }
