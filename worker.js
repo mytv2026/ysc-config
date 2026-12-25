@@ -76,6 +76,8 @@ function trimJars(text) {
       if (!s || !s.jar) continue;
       // 2062 与 d095 是同一套类，统一改用现成的 d095，省一个包
       if (String(s.jar).indexOf('2062a4fae276455781c8fecdc35bb5c1') >= 0) { s.jar = D095; continue; }
+      // 自建仓库 pkg/ 下的 jar 已做哈希校验，全部保留，避免改名后误裁导致站点空白
+      if (String(s.jar).indexOf('https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/') === 0) continue;
       if (!allow.some((x) => String(s.jar).indexOf(x) >= 0)) delete s.jar;
     }
     return JSON.stringify(d);
