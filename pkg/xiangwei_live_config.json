@@ -1,10 +1,10 @@
 {
-  "version": 13,
-  "default": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_mytv_full_20261225_v5.json.gz",
+  "version": 14,
+  "default": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_mytv_full_20261225_v6.json.gz",
   "sources": [
     {
       "name": "我的电视直播｜全频道（含91高清）",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_mytv_full_20261225_v5.json.gz",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_mytv_full_20261225_v6.json.gz",
       "enabled": true
     },
     {
