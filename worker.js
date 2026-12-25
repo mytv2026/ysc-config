@@ -2726,7 +2726,7 @@ export default {
       const isUpdateManifest = rest === 'mytv2026/mytv-update/main/latest.txt';
       const isXiangweiUpdate = /^mytv2026\/ysc-config\/(?:main|master|[0-9a-f]{7,40})\/pkg\/xiangwei_update_mpv\.json$/i.test(rest);
       const isXiangweiLive = /^mytv2026\/ysc-config\/(?:main|master|[0-9a-f]{7,40})\/pkg\/xiangwei_live_config\.json$/i.test(rest);
-      const isXiangweiTable = /^mytv2026\/ysc-config\/(?:main|master|[0-9a-f]{7,40})\/pkg\/xiangwei_mytv_full_20261225_v[234]\.json\.gz$/i.test(rest);
+      const isXiangweiTable = /^mytv2026\/ysc-config\/(?:main|master|[0-9a-f]{7,40})\/pkg\/xiangwei_mytv_full_20261225_v[2345]\.json\.gz$/i.test(rest);
       const isXiangweiNoCache = isXiangweiUpdate || isXiangweiLive || isXiangweiTable;
       if (isUpdateManifest) {
         try {
@@ -2736,10 +2736,10 @@ export default {
       }
       if (isXiangweiLive) {
         return new Response(JSON.stringify({
-          version: 12,
-          default: 'https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_mytv_full_20261225_v4.json.gz',
+          version: 13,
+          default: 'https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_mytv_full_20261225_v5.json.gz',
           sources: [
-            { name: '我的电视直播｜全频道（含91高清）', url: 'https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_mytv_full_20261225_v4.json.gz', enabled: true },
+            { name: '我的电视直播｜全频道（含91高清）', url: 'https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_mytv_full_20261225_v5.json.gz', enabled: true },
             { name: '频道库｜4000+线路（央视/卫视/地方归位）', url: 'https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_pindao4000_20261225.m3u', enabled: true },
             { name: '巷尾烟花直播｜全频道（含3元高清）', url: 'https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_quanpindao_20261225.m3u', enabled: true },
             { name: '直播｜吉视/CGTN（备用）', url: 'https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_jishi_cgtn_20261225.m3u', enabled: true },
