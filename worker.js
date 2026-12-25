@@ -2734,6 +2734,16 @@ export default {
           if (kvManifest) return new Response(kvManifest, { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'no-store' } });
         } catch (e) {}
       }
+      if (isXiangweiUpdate) {
+        return new Response(JSON.stringify({
+          version: '3.1.12.1',
+          url: 'https://aka.doubaocdn.com/s/CkEgb3hoco',
+          notes: '3.1.12.1：后台改完直播源后客户端自动拿最新——去掉“本地有旧表就跳过重拉”的限制，配置请求改走自家地址，不再被 jsDelivr 旧缓存盖住；后台怎么配，重开或同步就能出来。界面不变，覆盖安装即可。'
+        }), {
+          status: 200,
+          headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'no-store, max-age=0' }
+        });
+      }
       if (isXiangweiLive) {
         return new Response(JSON.stringify({
           version: 14,
