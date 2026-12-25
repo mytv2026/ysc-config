@@ -1308,16 +1308,6 @@
       "quickSearch": 0
     },
     {
-      "key": "一起影视",
-      "name": "💡一起┃影视 · 内置",
-      "type": 3,
-      "api": "csp_AppYQK",
-      "searchable": 1,
-      "quickSearch": 0,
-      "filterable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png;md5;48781e447d9b36b1c2987524bcb4fabd"
-    },
-    {
       "key": "布布",
       "name": "💡布布┃影视 · 内置",
       "type": 3,
