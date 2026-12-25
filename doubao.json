@@ -161,8 +161,8 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612252324",
-  "updateTime": "2026-12-25 23:24 (北京时间)",
+  "version": "auto202612252332",
+  "updateTime": "2026-12-25 23:32 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
@@ -1016,15 +1016,6 @@
       "quickSearch": 0,
       "changeable": 0,
       "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261219.jpg;md5;27a4dc1c26a0a839ba248264a8e9245e"
-    },
-    {
-      "key": "config",
-      "name": "🐲配置｜中心 · 内置",
-      "type": 3,
-      "api": "csp_Config",
-      "searchable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg;md5;3d0a296fe2860674f5f7f5b4caf88baf",
-      "quickSearch": 0
     },
     {
       "key": "ge_Doubanaaaa",
