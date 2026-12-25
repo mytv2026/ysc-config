@@ -161,8 +161,8 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612252332",
-  "updateTime": "2026-12-25 23:32 (北京时间)",
+  "version": "auto202612252344",
+  "updateTime": "2026-12-25 23:44 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
@@ -1000,12 +1000,12 @@
       "key": "咕噜",
       "name": "🥤咕噜4K · 内置",
       "type": 3,
-      "api": "csp_Gulu",
+      "api": "csp_WexAiGuLuGuard",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
       "timeout": 60,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_d095_20261122.png;md5;e46c1929e35b2d71a2156fdc5f720ec9"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "ge_WexAiWenCai",
@@ -1326,7 +1326,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "filterable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_d095_20261122.png;md5;e46c1929e35b2d71a2156fdc5f720ec9"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png;md5;48781e447d9b36b1c2987524bcb4fabd"
     },
     {
       "key": "布布",
