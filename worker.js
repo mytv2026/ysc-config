@@ -2735,7 +2735,7 @@ export default {
       }
       if (isXiangweiLive) {
         return new Response(JSON.stringify({
-          version: 7,
+          version: 8,
           default: 'https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_mytv_full_20261225.json.gz',
           sources: [{
             name: '我的电视直播｜全频道（含91高清）',
