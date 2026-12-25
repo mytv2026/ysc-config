@@ -1,11 +1,11 @@
 {
   "source": "doubao.json",
-  "version": "auto202612251852",
-  "updateTime": "2026-12-25 18:52 (北京时间)",
-  "checkedAt": "2026-12-25 18:57 (北京时间)",
-  "total": 174,
+  "version": "auto202612252109",
+  "updateTime": "2026-12-25 21:09 (北京时间)",
+  "checkedAt": "2026-12-25 21:09 (北京时间)",
+  "total": 173,
   "directOk": 93,
-  "cspCount": 81,
+  "cspCount": 80,
   "failedPriority": [],
   "failedOther": [],
   "jars": [
@@ -17,7 +17,7 @@
       "md5ok": true
     },
     {
-      "owner": "💹夸克原盘 ② · 内置",
+      "owner": "🟢小丑原盘 ④ · 内置",
       "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg",
       "ok": true,
       "size": 1117932,
