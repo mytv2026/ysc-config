@@ -2783,9 +2783,9 @@ export default {
       }
       if (isXiangweiUpdate) {
         return new Response(JSON.stringify({
-          version: '3.1.13',
-          url: 'https://aka.doubaocdn.com/s/zwKUsvhwM5',
-          notes: '3.1.13：回退到 3.1.6 稳定版（修复 3.1.12.x 进主页闪退）。覆盖安装即可，不用卸载、不丢数据；安装后“关于”页显示 3.1.6，不再提示更新。'
+          version: '0.0.0',
+          url: '',
+          notes: '已关闭更新提示'
         }), {
           status: 200,
           headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'no-store, max-age=0' }
