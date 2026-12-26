@@ -2791,15 +2791,17 @@ export default {
       }
       if (isXiangweiLive) {
         return new Response(JSON.stringify({
-          version: 14,
-          default: 'https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_mytv_full_20261225_v6.json.gz',
+          version: 15,
+          default: "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_mytv_full_20261225_v6.json.gz",
           sources: [
-            { name: '我的电视直播｜全频道（含91高清）', url: 'https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_mytv_full_20261225_v6.json.gz', enabled: true },
-            { name: '频道库｜4000+线路（央视/卫视/地方归位）', url: 'https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_pindao4000_20261225.m3u', enabled: true },
-            { name: '巷尾烟花直播｜全频道（含3元高清）', url: 'https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_quanpindao_20261225.m3u', enabled: true },
-            { name: '直播｜吉视/CGTN（备用）', url: 'https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_jishi_cgtn_20261225.m3u', enabled: true },
-            { name: '直播｜港澳台全量（576条）', url: 'https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_gangao_quan_20261225.m3u', enabled: true },
-            { name: '直播｜港澳台精选（新锋云）', url: 'https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_gangao_jingxuan_20261225.m3u', enabled: true }
+            { name: "我的电视直播｜全频道（含91高清）", url: "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_mytv_full_20261225_v6.json.gz", enabled: true },
+            { name: "频道库｜4000+线路（央视/卫视/地方归位）", url: "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_pindao4000_20261225.m3u", enabled: true },
+            { name: "巷尾烟花直播｜全频道（含3元高清）", url: "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_quanpindao_20261225.m3u", enabled: true },
+            { name: "直播｜吉视/CGTN（备用）", url: "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_jishi_cgtn_20261225.m3u", enabled: true },
+            { name: "直播｜港澳台全量（576条）", url: "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_gangao_quan_20261225.m3u", enabled: true },
+            { name: "直播｜港澳台精选（新锋云）", url: "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_gangao_jingxuan_20261225.m3u", enabled: true },
+            { name: "直播｜酒店源（实测74台）", url: "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_hotel_20261226.m3u", enabled: true },
+            { name: "直播｜经典老电影与剧场（10台）", url: "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_classic_movies_20261226.m3u", enabled: true }
           ]
         }), {
           status: 200,

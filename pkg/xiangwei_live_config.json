@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "default": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_mytv_full_20261225_v6.json.gz",
   "sources": [
     {
@@ -30,6 +30,16 @@
     {
       "name": "直播｜港澳台精选（新锋云）",
       "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_gangao_jingxuan_20261225.m3u",
+      "enabled": true
+    },
+    {
+      "name": "直播｜酒店源（实测74台）",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_hotel_20261226.m3u",
+      "enabled": true
+    },
+    {
+      "name": "直播｜经典老电影与剧场（10台）",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_classic_movies_20261226.m3u",
       "enabled": true
     }
   ]
