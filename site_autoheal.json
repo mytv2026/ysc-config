@@ -1,8 +1,16 @@
 {
   "version": 1,
-  "updated": "2026-12-26 05:31:01",
+  "updated": "2026-12-26 07:01:02",
   "sites": {},
   "events": [],
   "active": 0,
-  "pending": {}
+  "pending": {
+    "py_155": {
+      "kind": "original",
+      "count": 1,
+      "first": "2026-12-26 07:01:02",
+      "last": "2026-12-26 07:01:02",
+      "reason": "脚本上游不可用: HTTP 520 / 7331B"
+    }
+  }
 }
