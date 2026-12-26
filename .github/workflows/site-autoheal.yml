@@ -2,7 +2,7 @@ name: 站源自愈巡检
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '4-59/5 * * * *'
   workflow_dispatch:
 
 permissions:
