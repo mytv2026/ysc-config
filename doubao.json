@@ -161,8 +161,8 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612261353",
-  "updateTime": "2026-12-26 13:53 (北京时间)",
+  "version": "auto202612261443",
+  "updateTime": "2026-12-26 14:43 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
@@ -570,6 +570,16 @@
       "searchable": 0,
       "quickSearch": 0,
       "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg;md5;3d0a296fe2860674f5f7f5b4caf88baf"
+    },
+    {
+      "key": "Xb6v",
+      "name": "🔋┆6V┆磁力",
+      "type": 3,
+      "api": "csp_Xb6v",
+      "searchable": 1,
+      "filterable": 1,
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_fish_20261215.jpg;md5;322eb74e7c0bb9d768e690f13ece6af1",
+      "timeout": 60
     },
     {
       "key": "WexAiGuLu",
@@ -1058,6 +1068,28 @@
       "filterable": 1,
       "timeout": 60,
       "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg;md5;3d0a296fe2860674f5f7f5b4caf88baf"
+    },
+    {
+      "key": "PanWebShareGuangYa",
+      "name": "😉┆光鸭┆4K",
+      "type": 3,
+      "api": "csp_PanWebShareGuangYa",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "style": {
+        "type": "list",
+        "ratio": 1.433
+      },
+      "ext": {
+        "site": [
+          "https://www.guangya.net"
+        ],
+        "cookie": ""
+      },
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_fish_20261215.jpg;md5;322eb74e7c0bb9d768e690f13ece6af1",
+      "timeout": 60
     },
     {
       "key": "ge_WexAiWenCai",
