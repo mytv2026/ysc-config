@@ -1,7 +1,202 @@
 {
   "version": 1,
-  "updated": "",
-  "sites": {},
-  "events": [],
-  "active": 0
+  "updated": "2026-12-26 04:42:37",
+  "sites": {
+    "洛雪": {
+      "state": "removed",
+      "since": "2026-12-26 04:42:37",
+      "original": {
+        "name": "洛雪",
+        "key": "洛雪",
+        "type": 3,
+        "api": "https://pan.szfx.top/down.php/5c0847922c8e8096eeb8687035667049.py"
+      },
+      "index": 39,
+      "prevKey": "tengxun",
+      "nextKey": "py_313",
+      "activeBackup": null,
+      "lastReason": "脚本拉取失败 fetch failed"
+    },
+    "py_189": {
+      "state": "removed",
+      "since": "2026-12-26 04:42:37",
+      "original": {
+        "key": "py_189",
+        "name": "[短]石榴短剧 · 12-07",
+        "type": 3,
+        "api": "https://cfg.m2027.icu/py/py_189.py",
+        "searchable": 1,
+        "quickSearch": 0
+      },
+      "index": 60,
+      "prevKey": "py_184",
+      "nextKey": "py_193",
+      "activeBackup": null,
+      "lastReason": "脚本上游不可用: fetch failed"
+    },
+    "py_193": {
+      "state": "removed",
+      "since": "2026-12-26 04:42:37",
+      "original": {
+        "key": "py_193",
+        "name": "[短]蚕驰短剧 · 12-07",
+        "type": 3,
+        "api": "https://cfg.m2027.icu/py/py_193.py",
+        "searchable": 1,
+        "quickSearch": 0
+      },
+      "index": 60,
+      "prevKey": "py_184",
+      "nextKey": "py_170",
+      "activeBackup": null,
+      "lastReason": "脚本上游不可用: fetch failed"
+    },
+    "py_175": {
+      "state": "removed",
+      "since": "2026-12-26 04:42:37",
+      "original": {
+        "key": "py_175",
+        "name": "[短]在线短剧 · 12-07",
+        "type": 3,
+        "api": "https://cfg.m2027.icu/py/py_175.py",
+        "searchable": 1,
+        "quickSearch": 0
+      },
+      "index": 64,
+      "prevKey": "py_174",
+      "nextKey": "py_176",
+      "activeBackup": null,
+      "lastReason": "脚本上游不可用: fetch failed"
+    },
+    "py_181": {
+      "state": "removed",
+      "since": "2026-12-26 04:42:37",
+      "original": {
+        "key": "py_181",
+        "name": "[短]樱桃短剧 · 12-07",
+        "type": 3,
+        "api": "https://cfg.m2027.icu/py/py_181.py",
+        "searchable": 1,
+        "quickSearch": 0
+      },
+      "index": 68,
+      "prevKey": "py_180",
+      "nextKey": "py_182",
+      "activeBackup": null,
+      "lastReason": "脚本上游不可用: fetch failed"
+    },
+    "红果": {
+      "state": "removed",
+      "since": "2026-12-26 04:42:37",
+      "original": {
+        "key": "红果",
+        "name": "红果",
+        "type": 3,
+        "api": "https://meow.668yun.top/api/s/75EKQrnPG4inVvDlqfph3ygaFWsZdMv5/红果.py"
+      },
+      "index": 72,
+      "prevKey": "DuanJuAiXingYa",
+      "nextKey": "帧屿嗅探",
+      "activeBackup": null,
+      "lastReason": "脚本拉取失败 This operation was aborted"
+    },
+    "py_044": {
+      "state": "removed",
+      "since": "2026-12-26 04:42:37",
+      "original": {
+        "key": "py_044",
+        "name": "[影]农民影视 · 12-07",
+        "type": 3,
+        "api": "https://cfg.m2027.icu/py/py_044.py",
+        "searchable": 1,
+        "quickSearch": 0
+      },
+      "index": 81,
+      "prevKey": "py_042",
+      "nextKey": "py_047",
+      "activeBackup": null,
+      "lastReason": "脚本上游不可用: This operation was aborted"
+    },
+    "ge_热播影视": {
+      "state": "removed",
+      "since": "2026-12-26 04:42:37",
+      "original": {
+        "key": "ge_热播影视",
+        "name": "🧩热播┃秒播 · 内置",
+        "type": 3,
+        "api": "csp_AppRJ",
+        "searchable": 1,
+        "quickSearch": 0,
+        "filterable": 0,
+        "ext": {
+          "url": "http://v.rbotv.cn"
+        },
+        "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_d095_20261122.png;md5;e46c1929e35b2d71a2156fdc5f720ec9"
+      },
+      "index": 110,
+      "prevKey": "ge_WexAiWenCai",
+      "nextKey": "ge_WexAiGuaZi",
+      "activeBackup": null,
+      "lastReason": "fetch failed"
+    }
+  },
+  "events": [
+    {
+      "ts": "2026-12-26 04:42:37",
+      "key": "洛雪",
+      "action": "remove",
+      "name": "洛雪",
+      "reason": "脚本拉取失败 fetch failed"
+    },
+    {
+      "ts": "2026-12-26 04:42:37",
+      "key": "py_189",
+      "action": "remove",
+      "name": "[短]石榴短剧 · 12-07",
+      "reason": "脚本上游不可用: fetch failed"
+    },
+    {
+      "ts": "2026-12-26 04:42:37",
+      "key": "py_193",
+      "action": "remove",
+      "name": "[短]蚕驰短剧 · 12-07",
+      "reason": "脚本上游不可用: fetch failed"
+    },
+    {
+      "ts": "2026-12-26 04:42:37",
+      "key": "py_175",
+      "action": "remove",
+      "name": "[短]在线短剧 · 12-07",
+      "reason": "脚本上游不可用: fetch failed"
+    },
+    {
+      "ts": "2026-12-26 04:42:37",
+      "key": "py_181",
+      "action": "remove",
+      "name": "[短]樱桃短剧 · 12-07",
+      "reason": "脚本上游不可用: fetch failed"
+    },
+    {
+      "ts": "2026-12-26 04:42:37",
+      "key": "红果",
+      "action": "remove",
+      "name": "红果",
+      "reason": "脚本拉取失败 This operation was aborted"
+    },
+    {
+      "ts": "2026-12-26 04:42:37",
+      "key": "py_044",
+      "action": "remove",
+      "name": "[影]农民影视 · 12-07",
+      "reason": "脚本上游不可用: This operation was aborted"
+    },
+    {
+      "ts": "2026-12-26 04:42:37",
+      "key": "ge_热播影视",
+      "action": "remove",
+      "name": "🧩热播┃秒播 · 内置",
+      "reason": "fetch failed"
+    }
+  ],
+  "active": 8
 }

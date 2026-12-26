@@ -161,8 +161,8 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612260919",
-  "updateTime": "2026-12-26 09:19 (北京时间)",
+  "version": "auto202612261242",
+  "updateTime": "2026-12-26 12:42 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
@@ -700,12 +700,6 @@
       "ext": "http://139.155.143.79:33332/lib/腾腾.js"
     },
     {
-      "name": "洛雪",
-      "key": "洛雪",
-      "type": 3,
-      "api": "https://pan.szfx.top/down.php/5c0847922c8e8096eeb8687035667049.py"
-    },
-    {
       "key": "py_313",
       "name": "[影]木偶4K网盘 · 12-07",
       "type": 3,
@@ -1035,22 +1029,6 @@
       "quickSearch": 1
     },
     {
-      "key": "py_189",
-      "name": "[短]石榴短剧 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_189.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_193",
-      "name": "[短]蚕驰短剧 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_193.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
       "key": "py_170",
       "name": "[短]28短剧 · 12-07",
       "type": 3,
@@ -1083,14 +1061,6 @@
       "quickSearch": 0
     },
     {
-      "key": "py_175",
-      "name": "[短]在线短剧 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_175.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
       "key": "py_176",
       "name": "[短]开心短剧 · 12-07",
       "type": 3,
@@ -1119,14 +1089,6 @@
       "name": "[短]果果短剧 · 12-07",
       "type": 3,
       "api": "https://cfg.m2027.icu/py/py_180.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_181",
-      "name": "[短]樱桃短剧 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_181.py",
       "searchable": 1,
       "quickSearch": 0
     },
@@ -1167,12 +1129,6 @@
       "changeable": 0,
       "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261219.jpg;md5;27a4dc1c26a0a839ba248264a8e9245e",
       "quickSearch": 0
-    },
-    {
-      "key": "红果",
-      "name": "红果",
-      "type": 3,
-      "api": "https://meow.668yun.top/api/s/75EKQrnPG4inVvDlqfph3ygaFWsZdMv5/红果.py"
     },
     {
       "key": "帧屿嗅探",
@@ -1245,14 +1201,6 @@
       "name": "[影]八戒影视 · 12-07",
       "type": 3,
       "api": "https://cfg.m2027.icu/py/py_042.py",
-      "searchable": 1,
-      "quickSearch": 0
-    },
-    {
-      "key": "py_044",
-      "name": "[影]农民影视 · 12-07",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/py_044.py",
       "searchable": 1,
       "quickSearch": 0
     },
@@ -1503,19 +1451,6 @@
       "quickSearch": 0,
       "changeable": 0,
       "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261219.jpg;md5;27a4dc1c26a0a839ba248264a8e9245e"
-    },
-    {
-      "key": "ge_热播影视",
-      "name": "🧩热播┃秒播 · 内置",
-      "type": 3,
-      "api": "csp_AppRJ",
-      "searchable": 1,
-      "quickSearch": 0,
-      "filterable": 0,
-      "ext": {
-        "url": "http://v.rbotv.cn"
-      },
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_d095_20261122.png;md5;e46c1929e35b2d71a2156fdc5f720ec9"
     },
     {
       "key": "ge_WexAiGuaZi",
