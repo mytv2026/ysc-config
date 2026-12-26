@@ -13,6 +13,7 @@ const TIMEOUT = 9000;
 const FAIL_TRIES = 3;
 const RESTORE_OK = 2;
 const BACKUP_OK = 2;
+const PENDING_RUNS = 2;
 const MAX_MASS_FAIL = 8; // 同一轮太多站同时失败，先判定为检测侧网络异常，不批量改配置
 
 const UAS = [
@@ -148,7 +149,8 @@ async function pageProbe(url) {
     } else if (r.status > 0) {
       sawSoft = { ok: null, reason: `HTTP ${r.status}`, detail: url.slice(0, 100) };
     } else {
-      last = { ok: false, reason: r.err || 'fetch_failed', detail: url.slice(0, 100) };
+      // 检测节点（尤其境外 GitHub 节点）可能连不上国内站，网络失败不直接判死
+      sawSoft = { ok: null, reason: `网络不可达/超时：${r.err || 'fetch_failed'}`, detail: url.slice(0, 100) };
     }
   }
   return sawSoft || last;
@@ -178,10 +180,10 @@ async function configUrlProbe(url) {
     } else if (r.status > 0) {
       last = { ok: false, reason: 'HTTP ' + r.status, detail: url.slice(0, 100) };
     } else {
-      last = { ok: false, reason: r.err || 'fetch_failed', detail: url.slice(0, 100) };
+      sawSoft = { ok: null, reason: `网络不可达/超时：${r.err || 'fetch_failed'}`, detail: url.slice(0, 100) };
     }
   }
-  return sawSoft || last || { ok: false, reason: 'fetch_failed' };
+  return sawSoft || last || { ok: null, reason: '网络不可达/超时' };
 }
 
 async function apiProbe(api) {
@@ -192,15 +194,29 @@ async function apiProbe(api) {
     if (!u.searchParams.has('pg')) u.searchParams.set('pg', '1');
     target = u.href;
   } catch (e) {}
-  let last = { ok: false, reason: 'fetch_failed' };
+  let lastFalse = null;
+  let sawSoft = null;
   for (const ua of UAS) {
     const r = await fetchText(target, { ua, maxBytes: 200000 });
     const good = r.ok && r.status === 200 && r.text.length >= 30 && /"(?:vod_id|vod_name)"|"list"\s*:\s*\[|vod_id/.test(r.text);
     if (good) return { ok: true, kind: 'api', status: r.status, detail: api.slice(0, 100) };
-    last = r.status ? { ok: false, reason: `接口无有效数据 HTTP ${r.status} / ${r.size}B`, detail: api.slice(0, 100) } : { ok: false, reason: r.err || 'fetch_failed', detail: api.slice(0, 100) };
-    if (r.status === 200 && r.text.length >= 30) break;
+    if (r.status === 200) {
+      if (/<html|<!doctype/i.test(r.text) || r.text.length < 30) {
+        sawSoft = { ok: null, reason: `返回页面而非接口数据（可能节点被拦） HTTP ${r.status} / ${r.size}B`, detail: api.slice(0, 100) };
+      } else {
+        lastFalse = { ok: false, reason: `接口无有效数据 HTTP ${r.status} / ${r.size}B`, detail: api.slice(0, 100) };
+      }
+      break;
+    }
+    if (r.status >= 500 && r.status < 600) {
+      lastFalse = { ok: false, reason: `接口 HTTP ${r.status} / ${r.size}B`, detail: api.slice(0, 100) };
+    } else if (r.status > 0) {
+      sawSoft = { ok: null, reason: `接口 HTTP ${r.status}（风控或网络限制，不判失效）`, detail: api.slice(0, 100) };
+    } else {
+      sawSoft = { ok: null, reason: `网络不可达/超时：${r.err || 'fetch_failed'}`, detail: api.slice(0, 100) };
+    }
   }
-  return last;
+  return sawSoft || lastFalse || { ok: null, reason: '接口不可判定' };
 }
 
 function collectExtUrls(ext) {
@@ -239,7 +255,7 @@ async function scriptSource(apiUrl) {
     }
   } catch (e) {}
   const r = await fetchText(apiUrl, { maxBytes: 600000 });
-  if (!r.ok || r.status !== 200 || r.size < 80) return { error: r.status ? `HTTP ${r.status}` : (r.err || 'fetch_failed') };
+  if (!r.ok || r.status !== 200 || r.size < 80) return { error: r.status ? `HTTP ${r.status}` : (r.err || 'fetch_failed'), status: r.status };
   return { text: r.text, remote: true, size: r.size };
 }
 
@@ -270,7 +286,10 @@ async function probeSite(site) {
   // py/js 脚本源
   if (/\.(?:py|js)(?:$|[?#])/i.test(api) || /\/py\/[^/]+\.py/i.test(api)) {
     const src = await scriptSource(api);
-    if (src.error) return { ok: false, reason: '脚本拉取失败 ' + src.error, detail: api.slice(0, 100) };
+    if (src.error) {
+      if (src.status >= 500) return { ok: false, reason: '脚本拉取失败 ' + src.error, detail: api.slice(0, 100) };
+      return { ok: null, reason: '脚本拉取不可确认 ' + src.error, detail: api.slice(0, 100) };
+    }
     // 外部脚本拉取 200 即视为脚本源可达（内部实际解析较复杂，避免误判）
     if (src.remote) return { ok: true, kind: 'script', detail: api.slice(0, 100) };
     const targets = extractTargetsFromScript(src.text);
@@ -394,6 +413,7 @@ async function main() {
   const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : { version: 1, updated: '', sites: {}, events: [] };
   if (!state.sites) state.sites = {};
   if (!state.events) state.events = [];
+  if (!state.pending) state.pending = {};
 
   const keys = [];
   for (const s of cfg.sites) {
@@ -438,16 +458,33 @@ async function main() {
   // 汇总所有初始失败（普通源 + 正在用备用但备用也挂的）
   const actions = [];
   let healthy = 0, unknown = 0, failedNormal = 0, activeChecks = 0;
+  let pendingChanged = false;
+  const tsNow = new Date().toISOString().replace('T', ' ').slice(0, 19);
+  const notePending = (key, kind, reason) => {
+    const p = state.pending[key];
+    const count = p && p.kind === kind ? (Number(p.count) || 0) + 1 : 1;
+    state.pending[key] = { kind, count, first: p && p.kind === kind ? (p.first || tsNow) : tsNow, last: tsNow, reason: reason || '' };
+    pendingChanged = true;
+    return count;
+  };
+  const clearPending = (key) => {
+    if (state.pending[key]) { delete state.pending[key]; pendingChanged = true; }
+  };
 
   for (const key of keys) {
     const x = results.get(key);
     if (!x) continue;
     if (x.mode === 'normal') {
       const site = x.site;
-      if (x.r.ok === true) { healthy++; continue; }
-      if (x.r.ok === null) { unknown++; continue; }
+      if (x.r.ok === true) { healthy++; clearPending(key); continue; }
+      if (x.r.ok === null) { unknown++; clearPending(key); continue; }
       failedNormal++;
-      // 尝试备用源
+      const cnt = notePending(key, 'original', x.r.reason);
+      if (cnt < PENDING_RUNS) {
+        console.log(`  待确认 ${key} ${cnt}/${PENDING_RUNS}：${x.r.reason || ''}`);
+        continue;
+      }
+      // 连续两轮确认失效，尝试备用源
       let picked = null, pickedProbe = null;
       for (const cand of (backups[key] || [])) {
         if (!cand || !cand.api || sameSiteConfig(site, cand)) continue;
@@ -458,13 +495,20 @@ async function main() {
       else actions.push({ type: 'remove', key, site, why: x.r.reason || '原源失败，无可用备用源' });
     } else if (x.mode === 'recover') {
       activeChecks++;
+      clearPending(key);
       actions.push({ type: 'restore', key, from: 'backup', why: '原源已恢复' });
     } else if (x.mode === 'backup') {
       activeChecks++;
       if (x.origR.ok === true) {
+        clearPending(key);
         actions.push({ type: 'restore', key, from: 'backup', why: '原源已恢复' });
       } else if (x.curR.ok === false) {
         failedNormal++;
+        const cnt = notePending(key, 'backup', x.curR.reason);
+        if (cnt < PENDING_RUNS) {
+          console.log(`  备用待确认 ${key} ${cnt}/${PENDING_RUNS}：${x.curR.reason || ''}`);
+          continue;
+        }
         let picked = null, pickedProbe = null;
         for (const cand of (backups[key] || [])) {
           if (!cand || !cand.api || sameSiteConfig(x.curSite, cand)) continue;
@@ -477,10 +521,14 @@ async function main() {
         unknown++;
       } else {
         healthy++;
+        clearPending(key);
       }
     } else if (x.mode === 'removed') {
       activeChecks++;
-      if (x.origR.ok === true) actions.push({ type: 'restore', key, from: 'removed', why: '原源已恢复' });
+      if (x.origR.ok === true) {
+        clearPending(key);
+        actions.push({ type: 'restore', key, from: 'removed', why: '原源已恢复' });
+      }
     } else if (x.mode === 'st-missing') {
       // 状态与配置不一致：若配置里确实没了，尝试按记录恢复/重建
       actions.push({ type: 'repair-missing', key });
@@ -497,21 +545,17 @@ async function main() {
   // 防大面积误判：一轮超过阈值直接不动配置
   if (failedNormal > MAX_MASS_FAIL) {
     console.log(`本轮有 ${failedNormal} 个源同时失败（超过 ${MAX_MASS_FAIL}），疑似检测网络异常，本轮不改配置。`);
-    process.exit(0);
-  }
-
-  if (!actions.length) {
-    if (APPLY && !state.updated) { /* 无动作不写状态 */ }
-    console.log('没有需要修改的站源。');
     return;
   }
+
   if (!APPLY) {
-    console.log('预演完成，未改文件。加 --apply 才会应用。');
+    if (!actions.length) console.log('没有达到确认次数的站源，预演未改文件。');
+    else console.log('预演完成，未改文件。加 --apply 才会应用。');
     return;
   }
 
   let cfgChanged = false;
-  let stateChanged = false;
+  let stateChanged = pendingChanged;
   const ts = new Date().toISOString().replace('T', ' ').slice(0, 19);
   const event = (key, action, extra) => pushEvent(state, { ts, key, action, ...extra });
 
@@ -521,6 +565,7 @@ async function main() {
     const site = findSite(cfg, key);
     if (a.type === 'swap') {
       if (!site) continue;
+      delete state.pending[key];
       const idx = cfg.sites.findIndex((s) => s && s.key === key);
       state.sites[key] = {
         state: 'backup',
@@ -537,6 +582,7 @@ async function main() {
       console.log(`已换源 ${key} ← ${String(a.backup.api || '').slice(0, 80)}`);
     } else if (a.type === 'remove') {
       if (!site) continue;
+      delete state.pending[key];
       const idx = cfg.sites.findIndex((s) => s && s.key === key);
       state.sites[key] = {
         state: 'removed',
@@ -552,6 +598,7 @@ async function main() {
       console.log(`已暂下架 ${key}（无可用备用源）`);
     } else if (a.type === 'swap2') {
       if (!site || !st) continue;
+      delete state.pending[key];
       st.activeBackup = clone(a.backup);
       st.since = ts;
       st.lastReason = a.why || '';
@@ -561,6 +608,7 @@ async function main() {
       console.log(`已切下一备用源 ${key} ← ${String(a.backup.api || '').slice(0, 80)}`);
     } else if (a.type === 'remove2') {
       if (!site || !st) continue;
+      delete state.pending[key];
       const idx = cfg.sites.findIndex((s) => s && s.key === key);
       if (idx >= 0) {
         const anchors = anchorsOf(cfg, idx);
@@ -576,6 +624,7 @@ async function main() {
       }
     } else if (a.type === 'restore') {
       if (!st) continue;
+      delete state.pending[key];
       const name = st.original?.name || key;
       if (a.from === 'backup') {
         if (site) {
@@ -615,6 +664,7 @@ async function main() {
     writeFileSync(STATE, JSON.stringify(state, null, 2) + '\n');
   }
   console.log(`完成：配置${cfgChanged ? '已更新' : '未变'}，状态${stateChanged ? '已记录' : '未变'}`);
+  if (!actions.length && stateChanged) { /* 仅记录待确认次数，不改配置 */ }
 }
 
 main().catch((e) => {
