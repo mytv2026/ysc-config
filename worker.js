@@ -267,6 +267,8 @@ async function xwLicenseRoute(request, env, url) {
     if (card.ban) return deny('card_banned', '这张卡已停用，请联系管理员');
     if (card.on === false) return deny('card_disabled', '这张卡已作废，请联系管理员');
     const now = Date.now();
+    const cardExp = Number(card.exp) > 0 ? Number(card.exp) : 0;
+    if (cardExp && cardExp < now) return deny('token_expired', '这张卡已到期，请联系管理员');
     card.xwDevs = Array.isArray(card.xwDevs) ? card.xwDevs.filter(x => x && x.id) : [];
     if (card.deviceCode && String(card.deviceCode).toUpperCase() !== deviceCode) {
       return deny('wrong_device', '这张电视卡密不属于这台电视，请核对设备码');
@@ -279,7 +281,7 @@ async function xwLicenseRoute(request, env, url) {
       if (deviceName) dev.name = deviceName;
       if (deviceCode) dev.code = deviceCode;
       await env.DB.prepare('UPDATE cards SET data = ? WHERE code = ?').bind(JSON.stringify(card), code).run();
-      return xwJson({ ok: true, token: dev.token, exp: 0, label: card.label || card.note || '', note: card.note || '', maxDev, serverTime: now });
+      return xwJson({ ok: true, token: dev.token, exp: cardExp, label: card.label || card.note || '', note: card.note || '', maxDev, serverTime: now });
     }
     let dev = card.xwDevs.find(x => x.id === deviceId);
     if (!dev) {
@@ -293,7 +295,7 @@ async function xwLicenseRoute(request, env, url) {
       if (!dev.token) dev.token = xwToken();
     }
     await env.DB.prepare('UPDATE cards SET data = ? WHERE code = ?').bind(JSON.stringify(card), code).run();
-    return xwJson({ ok: true, token: dev.token, exp: 0, label: card.label || card.note || '', note: card.note || '', maxDev, serverTime: now });
+    return xwJson({ ok: true, token: dev.token, exp: cardExp, label: card.label || card.note || '', note: card.note || '', maxDev, serverTime: now });
   } catch (e) {
     return xwJson({ ok: false, error: 'server_error', msg: '服务器繁忙，请稍后重试' }, 500);
   }

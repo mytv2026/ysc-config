@@ -196,7 +196,7 @@ export default {
           return Response.json({ ok: true, cards: (await cards(env)).filter((c) => c.tv === true) });
         }
         if (p === '/tv/new') {
-          const days = 0;
+          const days = Math.min(36500, Math.max(0, parseInt(q.get('days') || '0', 10) || 0));
           const deviceCode = String(q.get('deviceCode') || q.get('note') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
           if (!deviceCode) return Response.json({ ok: false, err: '请先输入电视上的设备码' });
           const note = deviceCode;
@@ -214,7 +214,8 @@ export default {
             if (all.some((x) => x.code === code)) return Response.json({ ok: false, err: '生成失败，请重试' });
           }
           const ts = Date.now();
-          const card = { code, tv: true, days, note, deviceCode, on: true, created: ts, exp: 0, uses: 0, lastAt: 0, maxDev, xwDevs: [] };
+          const exp = days ? ts + days * 86400000 : 0;
+          const card = { code, tv: true, days, note, deviceCode, on: true, created: ts, exp, uses: 0, lastAt: 0, maxDev, xwDevs: [] };
           await env.DB.prepare('INSERT INTO cards(code,data,created) VALUES(?,?,?)').bind(code, JSON.stringify(card), ts).run();
           return Response.json({ ok: true, codes: [code], cards: [card] });
         }
@@ -224,13 +225,25 @@ export default {
           const c = all.find((x) => x.code === code);
           if (!c || !c.tv) return Response.json({ ok: false, err: '电视卡密不存在' });
           if (p === '/tv/del') { await env.DB.prepare('DELETE FROM cards WHERE code = ?').bind(code).run(); return Response.json({ ok: true }); }
-          if (p === '/tv/unbind' || p === '/tv/maxdev' || p === '/tv/days') return Response.json({ ok: false, err: '电视卡密永久有效、绑定设备后不支持解绑或改设备数' });
+          if (p === '/tv/unbind' || p === '/tv/maxdev') return Response.json({ ok: false, err: '电视卡密绑定设备后不支持解绑或改设备数' });
+          if (p === '/tv/days') {
+            const rawDays = String(q.get('days') === null ? '' : q.get('days')).trim();
+            if (!/^\d+$/.test(rawDays)) return Response.json({ ok: false, err: '请输入有效天数，0 为永久' });
+            const days = Math.min(36500, parseInt(rawDays, 10));
+            c.days = days;
+            c.exp = days ? Date.now() + days * 86400000 : 0;
+            await save(env, c);
+            return Response.json({ ok: true, days: c.days, exp: c.exp });
+          }
           if (p === '/tv/toggle') c.on = !c.on;
           if (p === '/tv/rename') c.note = String(q.get('note') || q.get('v') || '').slice(0, 40);
           if (p === '/tv/black') { c.ban = true; c.on = false; c.lockWhy = '手工禁卡'; }
-          c.days = 0; c.exp = 0; c.maxDev = 1;
+          c.maxDev = 1;
+          c.days = Math.max(0, parseInt(c.days || '0', 10) || 0);
+          if (c.days) { if (!Number(c.exp)) c.exp = Date.now() + c.days * 86400000; }
+          else c.exp = 0;
           await save(env, c);
-          return Response.json({ ok: true, on: c.on });
+          return Response.json({ ok: true, on: c.on, days: c.days, exp: c.exp });
         }
         if (p === '/cache/ghclear') {
           if (!env.CFGLOG) return Response.json({ ok: false, err: 'no kv' }, { status: 500 });
