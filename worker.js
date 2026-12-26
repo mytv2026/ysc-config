@@ -2490,6 +2490,16 @@ export default {
       // 新版管理台（试跑用，别给日常入口）：源码在 mytv2026/ysc-admin
       return adminWorker.fetch(new Request(request.url.replace('/admin2', '/admin'), request), env, ctx);
     }
+    if (url.pathname === '/autoheal/status') {
+      let on = true;
+      try {
+        if (env.CFGLOG) {
+          const v = await env.CFGLOG.get('site_autoheal_on');
+          if (v === '0') on = false;
+        }
+      } catch (e) {}
+      return Response.json({ ok: true, on: on }, { headers: { 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
+    }
     if (url.pathname === '/health') {
       const c = await loadConfig();
       let sites = 0, updated = '';

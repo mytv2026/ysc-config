@@ -22,15 +22,31 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: 检查后台自动换源开关
+        id: gate
+        run: |
+          body=$(curl -sS --max-time 20 -A 'okhttp/5.4.0' "https://cfg.m2027.icu/autoheal/status?ts=$(date +%s)" || true)
+          on=$(printf '%s' "$body" | python3 -c 'import sys,json; j=json.load(sys.stdin); print("1" if j.get("on") else "0")' 2>/dev/null || true)
+          if [ "$on" = "1" ]; then
+            echo "自动换源开关：开启"
+            echo "enabled=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "自动换源开关：关闭或状态读取失败，本轮跳过"
+            echo "enabled=0" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: 准备 Node
+        if: steps.gate.outputs.enabled == '1'
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
       - name: 检查并自动换源/恢复
+        if: steps.gate.outputs.enabled == '1'
         run: node site-autoheal.mjs --apply
 
       - name: 保存换源和恢复记录
+        if: steps.gate.outputs.enabled == '1'
         run: |
           if git diff --quiet -- doubao.json site_autoheal.json 2>/dev/null; then
             echo "没有变化，不提交"

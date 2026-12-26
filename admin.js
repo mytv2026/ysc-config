@@ -599,6 +599,17 @@ export default {
           try { list = JSON.parse(await metaGet(env, 'extra_sites', '[]')); } catch (e) { list = []; }
           return Response.json({ ok: true, list: Array.isArray(list) ? list : [] });
         }
+        if (p === '/site/autoheal') {
+          const v = String(q.get('v') ?? '').trim();
+          if (v === '0' || v === '1') {
+            if (!env.CFGLOG) return Response.json({ ok: false, err: 'no kv' }, { status: 500 });
+            await env.CFGLOG.put('site_autoheal_on', v);
+            return Response.json({ ok: true, on: v === '1' });
+          }
+          let on = true;
+          try { if (env.CFGLOG) { const cur = await env.CFGLOG.get('site_autoheal_on'); if (cur === '0') on = false; } } catch (e) {}
+          return Response.json({ ok: true, on });
+        }
         if (p === '/site/del') {
           let list = [];
           try { list = JSON.parse(await metaGet(env, 'extra_sites', '[]')); } catch (e) { list = []; }
