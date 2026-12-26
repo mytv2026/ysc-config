@@ -1,5 +1,5 @@
 {
-  "spider": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/wex_20261218.jpg;md5;7fc76759d759b57c3b88278243182e6a",
+  "spider": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
   "parses": [],
   "doh": [
     {
@@ -161,8 +161,8 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612270116",
-  "updateTime": "2026-12-27 01:16 (北京时间)",
+  "version": "auto202612270119",
+  "updateTime": "2026-12-27 01:19 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
@@ -284,7 +284,7 @@
       "quickSearch": 0,
       "filterable": 0,
       "ext": "https://cdn.waimaimingtang.com/file/images/bwc/20260414181247-ae51abfbfe.txt",
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "MyPan",
@@ -297,7 +297,7 @@
       "style": {
         "type": "list"
       },
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 0
     },
     {
@@ -311,7 +311,7 @@
       "style": {
         "type": "list"
       },
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 0
     },
     {
@@ -325,7 +325,7 @@
       "style": {
         "type": "list"
       },
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 0
     },
     {
@@ -432,7 +432,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "ge_玩偶",
@@ -442,7 +442,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "AiNewGuanYing",
@@ -461,7 +461,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "ge_AiQwMkv",
@@ -471,7 +471,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "ge_AiNewPianKu",
@@ -490,7 +490,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "小丑",
@@ -499,7 +499,7 @@
       "api": "csp_AiNewZhiNan4KGuard",
       "searchable": 1,
       "quickSearch": 1,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "changeable": 0
     },
     {
@@ -532,7 +532,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "ge_AiNewKuaiYing",
@@ -542,7 +542,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "独播影视",
@@ -561,7 +561,7 @@
         "config": "AppV7Dsx",
         "proxyImg": false
       },
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "changeable": 0,
       "timeout": 120,
       "quickSearch": 0
@@ -578,7 +578,7 @@
       },
       "searchable": 0,
       "quickSearch": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261226.jpg;md5;9e2b0a82749e6b7057b73038fcf459b7"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg;md5;3d0a296fe2860674f5f7f5b4caf88baf"
     },
     {
       "key": "Xb6v",
@@ -598,7 +598,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "bili_new_ys",
@@ -613,7 +613,7 @@
         "type": "rect",
         "ratio": 1.433
       },
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "bili_new_hj",
@@ -863,7 +863,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "ge_AiNewMuOu",
@@ -873,7 +873,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "ge_AiNewDuoDuo",
@@ -883,7 +883,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "AiNewJuTou",
@@ -893,7 +893,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "ge_AiNewLibvio",
@@ -903,7 +903,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "花卷",
@@ -913,7 +913,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "AiNewHuBan",
@@ -923,7 +923,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "玩偶",
@@ -933,7 +933,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "AiQwMkv",
@@ -943,7 +943,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "蜗牛",
@@ -953,7 +953,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "AiNewMuOu",
@@ -963,7 +963,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "AiNewDuoDuo",
@@ -973,7 +973,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "AiNewKuaiYing",
@@ -983,7 +983,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "AiNewLibvio",
@@ -993,7 +993,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "欧歌",
@@ -1013,7 +1013,7 @@
           "https://woog.430520.xyz"
         ]
       },
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261226.jpg;md5;9e2b0a82749e6b7057b73038fcf459b7"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg;md5;3d0a296fe2860674f5f7f5b4caf88baf"
     },
     {
       "key": "咕噜",
@@ -1024,7 +1024,7 @@
       "quickSearch": 1,
       "filterable": 1,
       "timeout": 60,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "MGtv",
@@ -1076,7 +1076,7 @@
       "quickSearch": 1,
       "filterable": 1,
       "timeout": 60,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261226.jpg;md5;9e2b0a82749e6b7057b73038fcf459b7"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg;md5;3d0a296fe2860674f5f7f5b4caf88baf"
     },
     {
       "key": "PanWebShareGuangYa",
@@ -1108,7 +1108,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "config",
@@ -1116,7 +1116,7 @@
       "type": 3,
       "api": "csp_Config",
       "searchable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261226.jpg;md5;9e2b0a82749e6b7057b73038fcf459b7",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg;md5;3d0a296fe2860674f5f7f5b4caf88baf",
       "quickSearch": 0
     },
     {
@@ -1129,7 +1129,7 @@
       "quickSearch": 0,
       "filterable": 0,
       "ext": "https://cdn.waimaimingtang.com/file/images/bwc/20260414181247-ae51abfbfe.txt",
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "csp_wogg1",
@@ -1152,7 +1152,7 @@
           "threads": 16
         }
       },
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261226.jpg;md5;9e2b0a82749e6b7057b73038fcf459b7",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg;md5;3d0a296fe2860674f5f7f5b4caf88baf",
       "quickSearch": 0
     },
     {
@@ -1196,7 +1196,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "ge_WexAiDuBoKu",
@@ -1206,7 +1206,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "ge_AppV7 | 追剧达人",
@@ -1220,7 +1220,7 @@
         "proxyImg": false
       },
       "timeout": 120,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 1
     },
     {
@@ -1334,7 +1334,7 @@
       "style": {
         "type": "list"
       },
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 0
     },
     {
@@ -1344,7 +1344,7 @@
       "api": "csp_SportAiKanqiuGuard",
       "searchable": 1,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 0
     },
     {
@@ -1357,7 +1357,7 @@
       "style": {
         "type": "list"
       },
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 0
     },
     {
@@ -1368,7 +1368,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "WexAiDuBoKu",
@@ -1378,7 +1378,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "WexAiWenCai",
@@ -1388,7 +1388,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "AppV7 | 追剧达人",
@@ -1402,7 +1402,7 @@
         "proxyImg": false
       },
       "timeout": 120,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 0
     },
     {
@@ -1417,7 +1417,7 @@
         "proxyImg": false
       },
       "timeout": 120,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 0
     },
     {
@@ -1492,7 +1492,7 @@
       "style": {
         "type": "list"
       },
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 0
     },
     {
@@ -1505,7 +1505,7 @@
       "style": {
         "type": "list"
       },
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 0
     },
     {
@@ -1518,7 +1518,7 @@
       "style": {
         "type": "list"
       },
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 0
     },
     {
@@ -1528,7 +1528,7 @@
       "api": "csp_SportAiKanqiuGuard",
       "searchable": 1,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 0
     },
     {
@@ -1541,7 +1541,7 @@
       "style": {
         "type": "list"
       },
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 0
     },
     {
@@ -1554,7 +1554,7 @@
       "style": {
         "type": "list"
       },
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 0
     },
     {
@@ -1741,7 +1741,7 @@
       "api": "csp_ManJuAiXiFanGuard",
       "searchable": 1,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 0
     },
     {
@@ -1752,7 +1752,7 @@
       "api": "csp_DuanJuAiXingYaGuard",
       "searchable": 1,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 0
     },
     {
@@ -1858,7 +1858,7 @@
       "api": "csp_LiveAiHuYaGuard",
       "searchable": 1,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 0
     },
     {
@@ -1868,7 +1868,7 @@
       "api": "csp_LiveAiDouYuGuard",
       "searchable": 1,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261226_24fix2.jpg;md5;fa8fc9407c17843982061d4d9173b1f1",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
       "quickSearch": 0
     },
     {
@@ -1906,7 +1906,7 @@
       "searchable": 1,
       "filterable": 1,
       "ext": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/external/ext_fishdrive_9353fcbb.json",
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261226.jpg;md5;9e2b0a82749e6b7057b73038fcf459b7",
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg;md5;3d0a296fe2860674f5f7f5b4caf88baf",
       "quickSearch": 0
     },
     {
@@ -1917,7 +1917,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "filterable": 1,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261226.jpg;md5;9e2b0a82749e6b7057b73038fcf459b7"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg;md5;3d0a296fe2860674f5f7f5b4caf88baf"
     },
     {
       "key": "sun_juzhi",
@@ -1927,7 +1927,7 @@
       "searchable": 1,
       "quickSearch": 0,
       "filterable": 1,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261226.jpg;md5;9e2b0a82749e6b7057b73038fcf459b7"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg;md5;3d0a296fe2860674f5f7f5b4caf88baf"
     },
     {
       "key": "韩剧",

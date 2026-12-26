@@ -1,11 +1,11 @@
 {
   "source": "doubao.json",
-  "version": "auto202612270020",
-  "updateTime": "2026-12-27 00:20 (北京时间)",
-  "checkedAt": "2026-12-27 00:25 (北京时间)",
-  "total": 180,
+  "version": "auto202612270119",
+  "updateTime": "2026-12-27 01:19 (北京时间)",
+  "checkedAt": "2026-12-27 01:20 (北京时间)",
+  "total": 181,
   "directOk": 98,
-  "cspCount": 82,
+  "cspCount": 83,
   "failedPriority": [],
   "failedOther": [],
   "jars": [
@@ -25,9 +25,9 @@
     },
     {
       "owner": "🌞橘汁",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261226.jpg",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg",
       "ok": true,
-      "size": 7519666,
+      "size": 7581608,
       "md5ok": true
     },
     {
