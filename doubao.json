@@ -161,8 +161,8 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612270102",
-  "updateTime": "2026-12-27 01:02 (北京时间)",
+  "version": "auto202612270108",
+  "updateTime": "2026-12-27 01:08 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
@@ -446,7 +446,17 @@
     },
     {
       "key": "AiNewGuanYing",
-      "name": "🍀观影┃4K🍀 · 内置",
+      "name": "💓‍观影┃4K💓‍",
+      "type": 3,
+      "api": "csp_AiNewGuanYingGuard",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0,
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/wex_20261218.jpg;md5;7fc76759d759b57c3b88278243182e6a"
+    },
+    {
+      "key": "AiNewGuanYingBak",
+      "name": "🍀观影┃4K🍀 · 备用 · 内置",
       "type": 3,
       "api": "csp_AiNewGuanYingGuard",
       "searchable": 1,
