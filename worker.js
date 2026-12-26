@@ -447,7 +447,25 @@ async function warmPyScripts(env) {
   return { total: names.length, ok };
 }
 
-async function loadConfig() {
+async function loadConfig(env) {
+  try {
+    const h = { 'user-agent': 'ysc-config-worker', 'accept': 'application/vnd.github+json' };
+    if (env && env.GH_TOKEN) h['authorization'] = 'Bearer ' + env.GH_TOKEN;
+    const r = await fetch('https://api.github.com/repos/mytv2026/ysc-config/contents/doubao.json?ref=main&t=' + Date.now(), {
+      headers: h,
+      signal: AbortSignal.timeout(9000)
+    });
+    if (r.ok) {
+      const j = await r.json();
+      if (j && j.content) {
+        const bin = atob(String(j.content).replace(/\s+/g, ''));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const t = new TextDecoder().decode(bytes);
+        if (t.length > 1000 && t.indexOf('"sites"') > 0) return { text: t, source: 'github' };
+      }
+    }
+  } catch (e) {}
   for (const u of MIRRORS) {
     try {
       const uu = u + (u.indexOf('?') >= 0 ? '&' : '?') + 'v=' + Math.floor(Date.now() / 60000);
@@ -3143,8 +3161,8 @@ export default {
         }
       } catch (e) {}
     }
-    if (!c) c = await loadConfig();
-    if (c.source === 'fallback') c = await loadConfig();
+    if (!c) c = await loadConfig(env);
+    if (c.source === 'fallback') c = await loadConfig(env);
     if (c.source === 'fallback') {
       if (cfgStale) return cfgResponse(cfgStale, 'kv-stale', true);
       if (ccNow) {
