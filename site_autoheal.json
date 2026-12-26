@@ -1,16 +1,8 @@
 {
   "version": 1,
-  "updated": "2026-12-26 05:29:02",
+  "updated": "2026-12-26 05:31:01",
   "sites": {},
   "events": [],
   "active": 0,
-  "pending": {
-    "py_171": {
-      "kind": "original",
-      "count": 1,
-      "first": "2026-12-26 05:29:02",
-      "last": "2026-12-26 05:29:02",
-      "reason": "脚本上游不可用: HTTP 502 / 441B"
-    }
-  }
+  "pending": {}
 }
