@@ -2783,9 +2783,9 @@ export default {
       }
       if (isXiangweiUpdate) {
         return new Response(JSON.stringify({
-          version: '0.0.0',
-          url: '',
-          notes: '已关闭更新提示'
+          version: '3.0.2',
+          url: 'https://aka.doubaocdn.com/s/YBz6Qbpy1G',
+          notes: '3.0.2：补上画面比例 16:9——播放器“画面”里选 16:9 后，不同比例的视频统一按 16:9 画面显示，不再有的大有的小。其他界面与功能不变，覆盖安装即可，不丢数据。'
         }), {
           status: 200,
           headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'no-store, max-age=0' }
