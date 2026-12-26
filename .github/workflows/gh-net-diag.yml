@@ -1,0 +1,31 @@
+name: 网络诊断
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 测试 curl 与 node fetch
+        run: |
+          urls=(
+            "https://pan.szfx.top/down.php/5c0847922c8e8096eeb8687035667049.py"
+            "https://meow.668yun.top/api/s/75EKQrnPG4inVvDlqfph3ygaFWsZdMv5/%E7%BA%A2%E6%9E%9C.py"
+            "https://xaaxs.com"
+            "https://carbonnine.com"
+            "https://www.essoog.com"
+            "https://www.gmhxt.com"
+            "https://vip.wwgz.cn:5200"
+            "http://v.rbotv.cn"
+          )
+          for u in "${urls[@]}"; do
+            echo "==== $u"
+            curl -L -sS --max-time 15 -A 'okhttp/5.4.0' -o /tmp/curl_body -w 'curl: http=%{http_code} size=%{size_download} err=%{errormsg}\n' "$u" || echo "curl_exit=$?"
+            node -e '
+              const u=process.argv[1];
+              const ac=new AbortController(); const tm=setTimeout(()=>ac.abort(),15000);
+              fetch(u,{headers:{"User-Agent":"okhttp/5.4.0"},signal:ac.signal,redirect:"follow"}).then(async r=>{const t=await r.text(); console.log("node: http="+r.status+" size="+t.length)}).catch(e=>console.log("node: ERR "+e.message+" cause="+(e.cause&&e.cause.code||""))).finally(()=>clearTimeout(tm));
+            ' "$u"
+          done
