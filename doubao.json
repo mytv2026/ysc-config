@@ -161,8 +161,8 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612260845",
-  "updateTime": "2026-12-26 08:45 (北京时间)",
+  "version": "auto202612260909",
+  "updateTime": "2026-12-26 09:09 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
@@ -2011,7 +2011,7 @@
       "api": "csp_SoAiQuanPanGuard",
       "searchable": 1,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_universal3.jpg;md5;3d0a296fe2860674f5f7f5b4caf88baf"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
       "key": "金牌影视",
