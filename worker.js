@@ -3119,11 +3119,7 @@ export default {
         }
         const st = await kvRead(env, cfgStaleKey);
         if (st.ok && cfgOk(st.value)) cfgStale = st.value;
-        // 读 KV 失败且已有 stale：直接返回 stale
-        if (!primary.ok && cfgStale) {
-          if (cfgRobot) return robotReject();
-          return cfgResponse(cfgStale, 'kv-stale', true);
-        }
+        // 读 KV 失败时不再直接返回旧缓存，优先从 GitHub 拉最新配置
         // KV 不可用、stale 也没有时，才用 Cache API 做最后兜底
         if (!primary.ok && !cfgStale) {
           try {
@@ -3164,43 +3160,39 @@ export default {
         } catch (e) {}
       }
     }
-    let body;
+    let exactBody = '';
     try {
-      body = trimJars(await stampDates(env, stampLogo(await mergeExtras(env, c.text), await logoVer(env))));
-    } catch (e) {
-      if (cfgStale) return cfgResponse(cfgStale, 'kv-stale', true);
-      if (ccNow) {
-        try {
-          const last = await caches.default.match(new Request('https://cfg.m2027.icu/__cfglast/' + ccNow));
-          if (last) return new Response(last.body, {
-            headers: {
-              'content-type': 'application/json; charset=utf-8',
-              'cache-control': 'public, max-age=300',
-              'access-control-allow-origin': '*',
-              'x-config-stale': '1'
-            }
-          });
-        } catch (e2) {}
-      }
-      body = c.text;
-    }
-    body = body.replace(/https:\/\/raw\.githubusercontent\.com\//g, 'https://cfg.m2027.icu/gh/');
-    body = body.replace(/https:\/\/cfg\.m2027\.icu\/img(?![a-z0-9_\-])/gi, 'https://img27.icu');
-    try {
-      const o = JSON.parse(body);
-      if (Array.isArray(o.lives)) {
-        const norm = (u) => String(u || '').replace(/^https?:\/\/raw\.githubusercontent\.com\//i, 'https://cfg.m2027.icu/gh/').replace(/\s+$/, '').toLowerCase();
-        const seen = new Set();
-        const out = [];
-        for (const l of o.lives) {
-          if (!l || !l.url) continue;
-          const k = norm(l.url);
-          if (seen.has(k)) continue;
-          seen.add(k); out.push(l);
-        }
-        if (out.length !== o.lives.length) { o.lives = out; body = JSON.stringify(o); }
-      }
+      const ej = JSON.parse(c.text);
+      if (ej && ej.repoExact === true) { delete ej.repoExact; exactBody = JSON.stringify(ej); }
     } catch (e) {}
+    let body;
+    if (exactBody) {
+      // 标记 repoExact 的配置按仓库原文下发，不叠加 D1 附加站、不改站名/顺序/logo
+      body = exactBody;
+    } else {
+      try {
+        body = trimJars(await stampDates(env, stampLogo(await mergeExtras(env, c.text), await logoVer(env))));
+      } catch (e) {
+        body = c.text;
+      }
+      body = body.replace(/https:\/\/raw\.githubusercontent\.com\//g, 'https://cfg.m2027.icu/gh/');
+      body = body.replace(/https:\/\/cfg\.m2027\.icu\/img(?![a-z0-9_\-])/gi, 'https://img27.icu');
+      try {
+        const o = JSON.parse(body);
+        if (Array.isArray(o.lives)) {
+          const norm = (u) => String(u || '').replace(/^https?:\/\/raw\.githubusercontent\.com\//i, 'https://cfg.m2027.icu/gh/').replace(/\s+$/, '').toLowerCase();
+          const seen = new Set();
+          const out = [];
+          for (const l of o.lives) {
+            if (!l || !l.url) continue;
+            const k = norm(l.url);
+            if (seen.has(k)) continue;
+            seen.add(k); out.push(l);
+          }
+          if (out.length !== o.lives.length) { o.lives = out; body = JSON.stringify(o); }
+        }
+      } catch (e) {}
+    }
     try {
       const ccode = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
       if (ccode) {
