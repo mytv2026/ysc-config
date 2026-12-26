@@ -1,0 +1,51 @@
+name: 站源自愈巡检
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-autoheal
+  cancel-in-progress: false
+
+jobs:
+  heal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: 拉取仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 准备 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 检查并自动换源/恢复
+        run: node site-autoheal.mjs --apply
+
+      - name: 保存换源和恢复记录
+        run: |
+          if git diff --quiet -- doubao.json site_autoheal.json 2>/dev/null; then
+            echo "没有变化，不提交"
+            exit 0
+          fi
+          git config user.name "ysc-autoheal"
+          git config user.email "ysc-autoheal@users.noreply.github.com"
+          git add doubao.json site_autoheal.json
+          git commit -m "站源自愈：自动换源/恢复"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "推送失败" >&2
+          exit 1
