@@ -7,6 +7,24 @@ import OLDU from './oldui.js';
 const REMOTE = 'https://raw.githubusercontent.com/mytv2026/ysc-config/main/doubao.json';
 const YEAR = 31536000;
 
+async function dispatchAutoheal(env) {
+  if (!env || !env.GH_TOKEN) return false;
+  try {
+    const r = await fetch('https://api.github.com/repos/mytv2026/ysc-config/actions/workflows/site-autoheal.yml/dispatches', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + env.GH_TOKEN,
+        'Accept': 'application/vnd.github+json',
+        'User-Agent': 'ysc-admin',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ ref: 'main' }),
+      signal: AbortSignal.timeout(15000)
+    });
+    return r.ok;
+  } catch (e) { return false; }
+}
+
 function parseCookie(req) {
   const c = req.headers.get('cookie') || '';
   const m = c.match(/(?:^|; )ak=([^;]+)/);
@@ -604,7 +622,9 @@ export default {
           if (v === '0' || v === '1') {
             if (!env.CFGLOG) return Response.json({ ok: false, err: 'no kv' }, { status: 500 });
             await env.CFGLOG.put('site_autoheal_on', v);
-            return Response.json({ ok: true, on: v === '1' });
+            let kicked = false;
+            if (v === '1') { try { kicked = await dispatchAutoheal(env); } catch (e) {} }
+            return Response.json({ ok: true, on: v === '1', kicked: kicked });
           }
           let on = true;
           try { if (env.CFGLOG) { const cur = await env.CFGLOG.get('site_autoheal_on'); if (cur === '0') on = false; } } catch (e) {}

@@ -519,6 +519,25 @@ async function selfHeal(text, env) {
 }
 
 
+async function dispatchAutoheal(env) {
+  if (!env || !env.GH_TOKEN) return false;
+  try {
+    const r = await fetch('https://api.github.com/repos/mytv2026/ysc-config/actions/workflows/site-autoheal.yml/dispatches', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + env.GH_TOKEN,
+        'Accept': 'application/vnd.github+json',
+        'User-Agent': 'ysc-autoheal',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ ref: 'main' }),
+      signal: AbortSignal.timeout(15000)
+    });
+    return r.ok;
+  } catch (e) { return false; }
+}
+
+
 async function dispatchSync(env) {
   if (!env || !env.GH_TOKEN) return false;
   try {
@@ -2274,6 +2293,14 @@ export default {
       return;
     }
     if (cron === '*/10 * * * *') {
+      try {
+        let autoheal = true;
+        if (env && env.CFGLOG) {
+          const v = await env.CFGLOG.get('site_autoheal_on');
+          if (v === '0') autoheal = false;
+        }
+        if (autoheal) await dispatchAutoheal(env);
+      } catch (e) {}
       try {
         const st = new Date((event && event.scheduledTime) || Date.now());
         if (st.getUTCMinutes() !== 10) return;
