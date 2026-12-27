@@ -161,8 +161,8 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612271150",
-  "updateTime": "2026-12-27 11:50 (北京时间)",
+  "version": "auto202612271247",
+  "updateTime": "2026-12-27 12:47 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
@@ -1902,11 +1902,11 @@
       "key": "emby4k",
       "name": "📺Emby4K · 内置",
       "type": 3,
-      "api": "https://cfg.m2027.icu/py/emby4k.py",
+      "api": "http://47.94.247.112:2468/box/tenants/a7/py/py-efb5b692fd10f542.py?v=efb5b692",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
-      "timeout": 60
+      "filterable": 1
     },
     {
       "key": "ge_Fishdrive",
