@@ -1,42 +1,7 @@
 {
   "version": 1,
-  "updated": "2026-12-27 11:51:01",
-  "sites": {
-    "py_171": {
-      "state": "removed",
-      "since": "2026-12-27 08:51:25",
-      "original": {
-        "key": "py_171",
-        "name": "[短]55短剧 · 12-07",
-        "type": 3,
-        "api": "https://cfg.m2027.icu/py/py_171.py",
-        "searchable": 1,
-        "quickSearch": 0
-      },
-      "index": 104,
-      "prevKey": "py_170",
-      "nextKey": "py_173",
-      "activeBackup": null,
-      "lastReason": "脚本上游不可用: HTTP 502 / 441B"
-    },
-    "py_155": {
-      "state": "removed",
-      "since": "2026-12-27 11:51:01",
-      "original": {
-        "key": "py_155",
-        "name": "[漫]共和国动漫 · 12-07",
-        "type": 3,
-        "api": "https://cfg.m2027.icu/py/py_155.py",
-        "searchable": 1,
-        "quickSearch": 0
-      },
-      "index": 121,
-      "prevKey": "py_154",
-      "nextKey": "py_156",
-      "activeBackup": null,
-      "lastReason": "脚本上游不可用: HTTP 520 / 7332B"
-    }
-  },
+  "updated": "2026-12-27 12:01:10",
+  "sites": {},
   "events": [
     {
       "ts": "2026-12-26 07:50:55",
@@ -191,8 +156,22 @@
       "action": "remove",
       "name": "[漫]共和国动漫 · 12-07",
       "reason": "脚本上游不可用: HTTP 520 / 7332B"
+    },
+    {
+      "ts": "2026-12-27 12:01:10",
+      "key": "py_171",
+      "action": "restore",
+      "name": "[短]55短剧 · 12-07",
+      "reason": "原源已恢复"
+    },
+    {
+      "ts": "2026-12-27 12:01:10",
+      "key": "py_155",
+      "action": "restore",
+      "name": "[漫]共和国动漫 · 12-07",
+      "reason": "原源已恢复"
     }
   ],
-  "active": 2,
+  "active": 0,
   "pending": {}
 }

@@ -161,8 +161,8 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612271951",
-  "updateTime": "2026-12-27 19:51 (北京时间)",
+  "version": "auto202612272001",
+  "updateTime": "2026-12-27 20:01 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
@@ -1407,6 +1407,14 @@
       "quickSearch": 0
     },
     {
+      "key": "py_171",
+      "name": "[短]55短剧 · 12-07",
+      "type": 3,
+      "api": "https://cfg.m2027.icu/py/py_171.py",
+      "searchable": 1,
+      "quickSearch": 0
+    },
+    {
       "key": "py_173",
       "name": "[短]全能短剧 · 12-07",
       "type": 3,
@@ -1532,6 +1540,14 @@
       "name": "[漫]MiFun动漫 · 12-07",
       "type": 3,
       "api": "https://cfg.m2027.icu/py/py_154.py",
+      "searchable": 1,
+      "quickSearch": 0
+    },
+    {
+      "key": "py_155",
+      "name": "[漫]共和国动漫 · 12-07",
+      "type": 3,
+      "api": "https://cfg.m2027.icu/py/py_155.py",
       "searchable": 1,
       "quickSearch": 0
     },
