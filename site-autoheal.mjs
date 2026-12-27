@@ -1,7 +1,8 @@
 // 自动站源自愈：失效自动换到验证可用的备用源，原源恢复后自动换回。
+// 加固策略：没有可用备用源时保持原样等待恢复，不自动下架，避免配置版本和站点列表反复跳动。
 // 用法：
 //   node site-autoheal.mjs            只检查并打印计划，不改文件
-//   node site-autoheal.mjs --apply    应用换源/下架/恢复并写入记录
+//   node site-autoheal.mjs --apply    应用换源/恢复并写入记录（不再自动下架）
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const CFG = 'doubao.json';
@@ -462,6 +463,10 @@ async function main() {
   const tsNow = new Date().toISOString().replace('T', ' ').slice(0, 19);
   const notePending = (key, kind, reason) => {
     const p = state.pending[key];
+    // 已超过确认阈值、但因为没有备用源而保持原样时，不再每5分钟改写状态文件
+    if (p && p.kind === kind && (Number(p.count) || 0) >= PENDING_RUNS) {
+      return Number(p.count) || PENDING_RUNS;
+    }
     const count = p && p.kind === kind ? (Number(p.count) || 0) + 1 : 1;
     state.pending[key] = { kind, count, first: p && p.kind === kind ? (p.first || tsNow) : tsNow, last: tsNow, reason: reason || '' };
     pendingChanged = true;
@@ -492,7 +497,7 @@ async function main() {
         if (br.ok === true) { picked = cand; pickedProbe = br; break; }
       }
       if (picked) actions.push({ type: 'swap', key, site, backup: picked, why: x.r.reason || '原源失败', probe: pickedProbe });
-      else actions.push({ type: 'remove', key, site, why: x.r.reason || '原源失败，无可用备用源' });
+      else console.log(`  保持原站 ${key}：无可用备用源，暂不自动下架，等待恢复`);
     } else if (x.mode === 'recover') {
       activeChecks++;
       clearPending(key);
@@ -516,7 +521,7 @@ async function main() {
           if (br.ok === true) { picked = cand; pickedProbe = br; break; }
         }
         if (picked) actions.push({ type: 'swap2', key, backup: picked, why: '备用源也失效: ' + (x.curR.reason || '') });
-        else actions.push({ type: 'remove2', key, why: '原源和备用源都不可用' });
+        else console.log(`  保持备用 ${key}：原源和备用源都不可用，暂不自动下架，等待恢复`);
       } else if (x.curR.ok === null) {
         unknown++;
       } else {
