@@ -1016,8 +1016,7 @@ function mergeExtraLives(baseObj, items) {
 
 
 // ===== box check (tv.m2027.icu) =====
-const BOX_ENROLL_KEY = '757535979900cdd29a365afce485e34c';
-const BOX_ADMIN_KEY = 'j57f-84r9-skhr-mn73';
+/* 登记密钥与管理密钥只放 Worker Secret（BOX_ENROLL_KEY / BOX_ADMIN_KEY），不再写入公开仓库 */
 const BOX_TTL = 60 * 86400;
 
 function boxJson(data, status = 200) {
@@ -1064,10 +1063,12 @@ async function boxAuth(request, env, id) {
   return dev;
 }
 
-function boxAdminOk(request, url) {
+function boxAdminOk(request, url, env) {
+  const secret = String((env && env.BOX_ADMIN_KEY) || '').trim();
+  if (!secret) return false;
   const h = request.headers.get('x-box-admin') || '';
   const q = url.searchParams.get('key') || '';
-  return boxEq(h || q, BOX_ADMIN_KEY);
+  return boxEq(h || q, secret);
 }
 
 function boxSafeStr(v, max = 200) {
@@ -1502,7 +1503,8 @@ async function handleBoxRequest(request, env, url) {
     }
 
     if (url.pathname === '/box/register' && request.method === 'POST') {
-      if (!boxEq(request.headers.get('x-box-enroll') || '', BOX_ENROLL_KEY)) return new Response('Not Found', { status: 404 });
+      const enrollKey = String((env && env.BOX_ENROLL_KEY) || '').trim();
+      if (!enrollKey || !boxEq(request.headers.get('x-box-enroll') || '', enrollKey)) return new Response('Not Found', { status: 404 });
       const { data, err } = await boxReadJson(request, 64 * 1024);
       if (err) return boxJson({ ok: false, error: err }, 400);
       const id = boxSafeStr(data.deviceId, 64);
@@ -1671,7 +1673,7 @@ async function handleBoxRequest(request, env, url) {
     }
 
     if (url.pathname.startsWith('/box/admin/')) {
-      if (!boxAdminOk(request, url)) return new Response('Not Found', { status: 404 });
+      if (!boxAdminOk(request, url, env)) return new Response('Not Found', { status: 404 });
 
       if (url.pathname === '/box/admin/devices' && request.method === 'GET') {
         let ids = [];
