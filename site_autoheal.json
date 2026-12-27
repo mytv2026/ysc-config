@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-27 09:41:00",
+  "updated": "2026-12-27 09:51:10",
   "sites": {
     "py_171": {
       "state": "removed",
@@ -170,13 +170,5 @@
     }
   ],
   "active": 1,
-  "pending": {
-    "PanWebShareGuangYa": {
-      "kind": "original",
-      "count": 1,
-      "first": "2026-12-27 09:41:00",
-      "last": "2026-12-27 09:41:00",
-      "reason": "HTTP 520 / 7345B"
-    }
-  }
+  "pending": {}
 }
