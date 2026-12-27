@@ -161,8 +161,8 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612271310",
-  "updateTime": "2026-12-27 13:10 (北京时间)",
+  "version": "auto202612271334",
+  "updateTime": "2026-12-27 13:34 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
@@ -329,22 +329,14 @@
       "quickSearch": 0
     },
     {
-      "key": "ge_闪电",
-      "name": "🌩️闪电┃网盘 · 内置",
+      "key": "oldmovies",
+      "name": "📼经典老电影 · 内置",
       "type": 3,
-      "api": "csp_PanWebShare",
+      "api": "https://cfg.m2027.icu/py/oldmovies.py",
       "searchable": 1,
-      "quickSearch": 0,
-      "filterable": 1,
+      "quickSearch": 1,
       "changeable": 1,
-      "timeout": 60,
-      "ext": {
-        "site": [
-          "http://go.sduc.store",
-          "http://sd.sduc.live"
-        ]
-      },
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_d095_20261122.png;md5;e46c1929e35b2d71a2156fdc5f720ec9"
+      "timeout": 60
     },
     {
       "key": "py_mino",
@@ -354,16 +346,6 @@
       "searchable": 1,
       "quickSearch": 0,
       "timeout": 15
-    },
-    {
-      "key": "oldmovies",
-      "name": "📼经典老电影 · 内置",
-      "type": 3,
-      "api": "https://cfg.m2027.icu/py/oldmovies.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "timeout": 60
     },
     {
       "key": "py_166",
