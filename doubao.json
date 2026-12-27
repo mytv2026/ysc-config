@@ -161,8 +161,8 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612271041",
-  "updateTime": "2026-12-27 10:41 (北京时间)",
+  "version": "auto202612271051",
+  "updateTime": "2026-12-27 10:51 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
@@ -471,6 +471,16 @@
       "api": "https://cfg.m2027.icu/py/panku4k.py",
       "searchable": 1,
       "quickSearch": 1,
+      "timeout": 60
+    },
+    {
+      "key": "k4zhuanqu",
+      "name": "🎞️4K专区 · 内置",
+      "type": 3,
+      "api": "https://cfg.m2027.icu/py/k4zhuanqu.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
       "timeout": 60
     },
     {
@@ -1887,6 +1897,16 @@
       "searchable": 1,
       "quickSearch": 0,
       "ext": "{\"server\": \"https://emby.bangumi.ca:443\", \"username\": \"www392194001\", \"password\": \"\", \"proxy\": \"\"}"
+    },
+    {
+      "key": "emby4k",
+      "name": "📺Emby4K · 内置",
+      "type": 3,
+      "api": "https://cfg.m2027.icu/py/emby4k.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "timeout": 60
     },
     {
       "key": "ge_Fishdrive",
