@@ -161,8 +161,8 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612271729",
-  "updateTime": "2026-12-27 17:29 (北京时间)",
+  "version": "auto202612271735",
+  "updateTime": "2026-12-27 17:35 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
@@ -322,13 +322,12 @@
       "type": 3,
       "ext": {
         "site": [
-          "https://www.whhyn.com",
           "https://www.zxfmj.com"
         ]
       },
       "searchable": 0,
       "quickSearch": 0,
-      "jar": "https://ncstatic-file.clewm.net/rsrc/2026/1122/22/d095937888fa4f15887302c42bb4d0c4.png;md5;e46c1929e35b2d71a2156fdc5f720ec9"
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261227.jpg;md5;9e2b0a82749e6b7057b73038fcf459b7"
     },
     {
       "key": "FoFo影院",
