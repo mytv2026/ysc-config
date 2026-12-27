@@ -1,7 +1,25 @@
 {
   "version": 1,
-  "updated": "2026-12-27 00:00:57",
-  "sites": {},
+  "updated": "2026-12-27 00:09:52",
+  "sites": {
+    "py_155": {
+      "state": "removed",
+      "since": "2026-12-27 00:09:52",
+      "original": {
+        "key": "py_155",
+        "name": "[漫]共和国动漫 · 12-07",
+        "type": 3,
+        "api": "https://cfg.m2027.icu/py/py_155.py",
+        "searchable": 1,
+        "quickSearch": 0
+      },
+      "index": 133,
+      "prevKey": "py_154",
+      "nextKey": "py_156",
+      "activeBackup": null,
+      "lastReason": "脚本上游不可用: HTTP 520 / 7332B"
+    }
+  },
   "events": [
     {
       "ts": "2026-12-26 07:50:55",
@@ -86,16 +104,15 @@
       "action": "restore",
       "name": "[漫]共和国动漫 · 12-07",
       "reason": "原源已恢复"
-    }
-  ],
-  "active": 0,
-  "pending": {
-    "py_155": {
-      "kind": "original",
-      "count": 1,
-      "first": "2026-12-27 00:00:57",
-      "last": "2026-12-27 00:00:57",
+    },
+    {
+      "ts": "2026-12-27 00:09:52",
+      "key": "py_155",
+      "action": "remove",
+      "name": "[漫]共和国动漫 · 12-07",
       "reason": "脚本上游不可用: HTTP 520 / 7332B"
     }
-  }
+  ],
+  "active": 1,
+  "pending": {}
 }
