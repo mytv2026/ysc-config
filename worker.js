@@ -1,4 +1,4 @@
-import adminWorker from './admin.js';
+import adminWorker, { adminAuthOk, adminSameOrigin, adminKeyEqual } from './admin.js';
 // admin tv card custom name editing 2026-12-24
 // deploy: reset admin secret 2026-12-15
 // extwatch switch+manual trigger in admin home 2026-12-18
@@ -2259,15 +2259,13 @@ async function handlePlayReport(request, env) {
   }
   return playDiagOut({ ok: true, issues: report.issues, ts: now });
 }
-const PLAY_DIAG_KEY = 'xwdiag_20261222_7f3c9a1e5b8d4c20';
+async function adminLiveOk(request, env, url) {
+  return await adminAuthOk(request, env) && adminSameOrigin(request, url);
+}
 async function handlePlayAdmin(request, env, url) {
-  const secret = (env && env.ADMIN_SECRET) || '';
-  const ck = request.headers.get('cookie') || '';
-  const hk = request.headers.get('x-admin-key') || '';
-  const qk = url.searchParams.get('key') || '';
-  const pk = request.headers.get('x-play-key') || '';
-  const okAdmin = !!secret && (hk === secret || qk === secret || ck.indexOf('ak=' + secret) >= 0);
-  const okDiag = pk === PLAY_DIAG_KEY || qk === PLAY_DIAG_KEY || hk === PLAY_DIAG_KEY;
+  const diagKey = String((env && env.PLAY_DIAG_KEY) || '');
+  const okAdmin = await adminAuthOk(request, env);
+  const okDiag = !!diagKey && await adminKeyEqual(request.headers.get('x-play-key') || '', diagKey);
   if (!okAdmin && !okDiag) return playDiagOut({ ok: false, error: 'forbidden' }, 403);
   if (!env || (!env.CFGLOG && !env.DB)) return playDiagOut({ ok: false, error: 'storage_not_bound' }, 500);
   let limit = parseInt(url.searchParams.get('limit') || '10', 10) || 10;
@@ -2457,22 +2455,19 @@ export default {
       return new Response(v || '{}', { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
     }
     if (url.pathname === '/admin/live/tw/run') {
-      const ck = request.headers.get('cookie') || '';
-      if (!env.ADMIN_SECRET || ck.indexOf('ak=' + env.ADMIN_SECRET) < 0) return new Response('forbidden', { status: 403 });
+      if (!(await adminLiveOk(request, env, url))) return new Response('forbidden', { status: 403 });
       await twCheck(env);
       const v = await env.CFGLOG.get('tw_status');
       return new Response(v || '{}', { headers: { 'content-type': 'application/json; charset=utf-8' } });
     }
     if (url.pathname === '/admin/live/src/list') {
-      const ck = request.headers.get('cookie') || '';
-      if (!env.ADMIN_SECRET || ck.indexOf('ak=' + env.ADMIN_SECRET) < 0) return new Response('forbidden', { status: 403 });
+      if (!(await adminLiveOk(request, env, url))) return new Response('forbidden', { status: 403 });
       let rot = null;
       try { const v = await env.CFGLOG.get('src_rot'); if (v) rot = JSON.parse(v); } catch (e) {}
       return Response.json({ ok: true, list: (rot && rot.list) || [], idx: (rot && rot.idx) || 0 });
     }
     if (url.pathname === '/admin/live/src/add' || url.pathname === '/admin/live/src/del') {
-      const ck = request.headers.get('cookie') || '';
-      if (!env.ADMIN_SECRET || ck.indexOf('ak=' + env.ADMIN_SECRET) < 0) return new Response('forbidden', { status: 403 });
+      if (!(await adminLiveOk(request, env, url))) return new Response('forbidden', { status: 403 });
       let b = null;
       try { b = await request.json(); } catch (e) { b = null; }
       let rot = null;
@@ -2494,8 +2489,7 @@ export default {
       return Response.json({ ok: true, list: rot.list });
     }
     if (url.pathname === '/admin/live/pool') {
-      const ck = request.headers.get('cookie') || '';
-      if (!env.ADMIN_SECRET || ck.indexOf('ak=' + env.ADMIN_SECRET) < 0) return new Response('forbidden', { status: 403 });
+      if (!(await adminLiveOk(request, env, url))) return new Response('forbidden', { status: 403 });
       let pool = {};
       try { const v = await env.CFGLOG.get('cand_pool'); if (v) pool = JSON.parse(v); } catch (e) {}
       const nm = url.searchParams.get('name') || '';
@@ -2505,8 +2499,7 @@ export default {
       return Response.json({ ok: true, counts: out });
     }
     if (url.pathname === '/admin/live/harvest/run') {
-      const ck = request.headers.get('cookie') || '';
-      if (!env.ADMIN_SECRET || ck.indexOf('ak=' + env.ADMIN_SECRET) < 0) return new Response('forbidden', { status: 403 });
+      if (!(await adminLiveOk(request, env, url))) return new Response('forbidden', { status: 403 });
       let n = parseInt(url.searchParams.get('n') || '1', 10) || 1;
       if (n > 6) n = 6;
       const out = [];
@@ -2516,9 +2509,7 @@ export default {
       return Response.json({ ok: true, harvest: out, test: t });
     }
     if (url.pathname === '/admin/live/scan/run') {
-      const ck = request.headers.get('cookie') || '';
-      const want = 'ak=' + (env.ADMIN_SECRET || '');
-      if (!env.ADMIN_SECRET || ck.indexOf(want) < 0) return new Response('forbidden', { status: 403 });
+      if (!(await adminLiveOk(request, env, url))) return new Response('forbidden', { status: 403 });
       let part = 0;
       try { part = parseInt(url.searchParams.get('part') || '0', 10) || 0; } catch (e) { part = 0; }
       const r = await scanCore(env, part);

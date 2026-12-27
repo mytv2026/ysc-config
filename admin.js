@@ -6,6 +6,11 @@ import OLDU from './oldui.js';
 
 const REMOTE = 'https://raw.githubusercontent.com/mytv2026/ysc-config/main/doubao.json';
 const YEAR = 31536000;
+const LOGIN_MAX_FAILS = 6;
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_LOCK_MS = 15 * 60 * 1000;
+const loginFails = new Map();
+const enc = new TextEncoder();
 
 async function dispatchAutoheal(env) {
   if (!env || !env.GH_TOKEN) return false;
@@ -28,7 +33,100 @@ async function dispatchAutoheal(env) {
 function parseCookie(req) {
   const c = req.headers.get('cookie') || '';
   const m = c.match(/(?:^|; )ak=([^;]+)/);
-  return m ? decodeURIComponent(m[1]) : '';
+  if (!m) return '';
+  try { return decodeURIComponent(m[1]); } catch (e) { return ''; }
+}
+
+function b64url(bytes) {
+  let s = '';
+  for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function b64urlBytes(s) {
+  s = String(s || '').replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  const raw = atob(s);
+  const out = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+function adminToday() {
+  return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(5, 10).replace('-', '');
+}
+async function hmacKey(secret) {
+  return crypto.subtle.importKey('raw', enc.encode(String(secret)), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+}
+export async function adminKeyEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || !a || !b) return false;
+  const ah = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(a)));
+  const bh = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(b)));
+  let diff = ah.length ^ bh.length;
+  for (let i = 0; i < ah.length; i++) diff |= ah[i] ^ bh[i];
+  return diff === 0;
+}
+async function makeSession(secret) {
+  const exp = Date.now() + YEAR * 1000;
+  const msg = 'v1.' + exp;
+  const sig = await crypto.subtle.sign('HMAC', await hmacKey(secret), enc.encode(msg));
+  return msg + '.' + b64url(new Uint8Array(sig));
+}
+export async function adminVerifySession(secret, token) {
+  if (!secret || !token) return false;
+  const m = /^v1\.(\d{10,16})\.([A-Za-z0-9_-]{20,100})$/.exec(String(token));
+  if (!m) return false;
+  const exp = Number(m[1]);
+  const now = Date.now();
+  if (!Number.isSafeInteger(exp) || exp <= now || exp > now + (YEAR + 86400) * 1000) return false;
+  try {
+    const key = await hmacKey(secret);
+    return await crypto.subtle.verify('HMAC', key, b64urlBytes(m[2]), enc.encode('v1.' + m[1]));
+  } catch (e) { return false; }
+}
+export async function adminAuthOk(request, env) {
+  const secret = String((env && env.ADMIN_SECRET) || '');
+  if (!secret) return false;
+  const token = parseCookie(request);
+  if (token && await adminVerifySession(secret, token)) return true;
+  const hk = request.headers.get('x-admin-key') || '';
+  if (hk && (await adminKeyEqual(hk, secret) || await adminKeyEqual(hk, secret + adminToday()))) return true;
+  return false;
+}
+export function adminSameOrigin(request, url) {
+  const site = request.headers.get('sec-fetch-site');
+  if (site && site !== 'same-origin' && site !== 'none') return false;
+  const origin = request.headers.get('origin');
+  if (origin && origin !== url.origin) return false;
+  const ref = request.headers.get('referer');
+  if (ref) {
+    try { if (new URL(ref).origin !== url.origin) return false; } catch (e) { return false; }
+  }
+  return true;
+}
+function clientIp(request) {
+  return (request.headers.get('cf-connecting-ip') || 'unknown').trim() || 'unknown';
+}
+function loginLockSeconds(ip) {
+  const e = loginFails.get(ip);
+  if (!e) return 0;
+  const now = Date.now();
+  if (e.until && e.until > now) return Math.ceil((e.until - now) / 1000);
+  if (e.until || now - e.first > LOGIN_WINDOW_MS) loginFails.delete(ip);
+  return 0;
+}
+function loginFailAdd(ip) {
+  const now = Date.now();
+  let e = loginFails.get(ip);
+  if (!e || e.until || now - e.first > LOGIN_WINDOW_MS) e = { n: 0, first: now, until: 0 };
+  e.n += 1;
+  if (e.n >= LOGIN_MAX_FAILS) e.until = now + LOGIN_LOCK_MS;
+  loginFails.set(ip, e);
+  if (loginFails.size > 500) {
+    for (const [k, v] of loginFails) {
+      if ((v.until && v.until <= now) || (!v.until && now - v.first > LOGIN_WINDOW_MS)) loginFails.delete(k);
+    }
+    if (loginFails.size > 1000) loginFails.clear();
+  }
+  return e;
 }
 
 function loginPage(msg) {
@@ -158,31 +256,49 @@ async function metaSet(env, k, v) {
   try { await env.DB.prepare('INSERT INTO meta(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v = excluded.v').bind(k, String(v)).run(); } catch (e) {}
 }
 
-export default {
-  async fetch(request, env, ctx) {
+async function handleAdmin(request, env, ctx) {
     const url = new URL(request.url);
-    const secret = env.ADMIN_SECRET || 'm2027guard'; // 优先使用 Worker Secret，未配置时回退
-    const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(5, 10).replace('-', '');
+    const secret = String((env && env.ADMIN_SECRET) || '');
+    const today = adminToday();
 
     if (url.pathname === '/admin/logout') {
-      return new Response('', { status: 302, headers: { location: '/admin/login', 'set-cookie': 'ak=; Path=/; Max-Age=0; HttpOnly; Secure' } });
+      return new Response('', { status: 302, headers: { location: '/admin/login', 'set-cookie': 'ak=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0' } });
     }
 
     if (url.pathname === '/admin/login') {
+      if (!secret) {
+        return new Response(loginPage('后台密钥未配置，暂时无法登录'), { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } });
+      }
       if (request.method === 'POST') {
-        const form = await request.formData();
-        const key = String(form.get('key') || '').trim();
-        const ok = secret && (key === secret || key === secret + today);
-        if (!ok) return new Response(loginPage('密钥不对，再试一次'), { headers: { 'content-type': 'text/html; charset=utf-8' } });
-        return new Response('', { status: 302, headers: { location: '/admin', 'set-cookie': `ak=${encodeURIComponent(secret)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${YEAR}` } });
+        const ip = clientIp(request);
+        const lock = loginLockSeconds(ip);
+        if (lock) {
+          return new Response(loginPage('试错次数太多，请稍后再试'), { status: 429, headers: { 'content-type': 'text/html; charset=utf-8', 'retry-after': String(lock) } });
+        }
+        let key = '';
+        try { const form = await request.formData(); key = String(form.get('key') || '').trim(); } catch (e) { key = ''; }
+        const ok = await adminKeyEqual(key, secret) || await adminKeyEqual(key, secret + today);
+        if (!ok) {
+          const st = loginFailAdd(ip);
+          const locked = !!st.until;
+          const headers = { 'content-type': 'text/html; charset=utf-8' };
+          if (locked) headers['retry-after'] = String(Math.ceil(LOGIN_LOCK_MS / 1000));
+          return new Response(loginPage(locked ? '试错次数太多，请 15 分钟后再试' : '密钥不对，再试一次'), { status: locked ? 429 : 200, headers });
+        }
+        loginFails.delete(ip);
+        const token = await makeSession(secret);
+        return new Response('', { status: 302, headers: { location: '/admin', 'set-cookie': `ak=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${YEAR}` } });
       }
       return new Response(loginPage(''), { headers: { 'content-type': 'text/html; charset=utf-8' } });
     }
 
     if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {
-      const k = url.searchParams.get('key') || request.headers.get('x-admin-key') || parseCookie(request);
-      if (!secret || (k !== secret && k !== secret + today)) {
+      if (!(await adminAuthOk(request, env))) {
         return new Response('', { status: 302, headers: { location: '/admin/login' } });
+      }
+      if (!adminSameOrigin(request, url)) {
+        const rootNav = request.method === 'GET' && (url.pathname === '/admin' || url.pathname === '/admin/');
+        if (!rootNav) return Response.json({ ok: false, err: 'forbidden' }, { status: 403 });
       }
 
       const p = url.pathname.replace('/admin', '') || '/';
@@ -714,8 +830,9 @@ export default {
         }
 
         if (p === '/') {
-          const mode = await metaGet(env, 'mode', 'card');
-          const body = OLDU.replace('__ADMIN_KEY__', secret).replace('__ADMIN_MODE__', mode);
+          const modeRaw = String(await metaGet(env, 'mode', 'card') || 'card');
+          const mode = modeRaw.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 20) || 'card';
+          const body = OLDU.replace('__ADMIN_KEY__', '').replace('__ADMIN_MODE__', mode);
           return new Response(body, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
         }
       } catch (e) {
@@ -725,5 +842,22 @@ export default {
     }
 
     return new Response('Not Found', { status: 404 });
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    let res;
+    try {
+      res = await handleAdmin(request, env, ctx);
+    } catch (e) {
+      res = new Response('Server Error', { status: 500, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+    }
+    const headers = new Headers(res.headers);
+    headers.set('x-frame-options', 'DENY');
+    headers.set('content-security-policy', "frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
+    headers.set('x-content-type-options', 'nosniff');
+    headers.set('referrer-policy', 'no-referrer');
+    if (!headers.has('cache-control')) headers.set('cache-control', 'no-store');
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
   },
 };

@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - 'worker.js'
+      - 'admin.js'
+      - 'oldui.js'
       - 'wrangler.toml'
       - 'workers/mytv/worker.mjs'
       - 'workers/mytv/wrangler.toml'
