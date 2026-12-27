@@ -161,8 +161,8 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612272001",
-  "updateTime": "2026-12-27 20:01 (北京时间)",
+  "version": "auto202612272009",
+  "updateTime": "2026-12-27 20:09 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
@@ -288,7 +288,7 @@
       "key": "fojia",
       "name": "🙏佛家 · 内置",
       "type": 3,
-      "api": "https://cfg.m2027.icu/py/fojia1.py",
+      "api": "https://cfg.m2027.icu/py/fojia2.py",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
