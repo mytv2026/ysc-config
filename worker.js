@@ -2093,7 +2093,27 @@ async function biliCookie(env) {
     return ck;
   } catch (e) { return ''; }
 }
-async function biliCookieRoute(env) {
+async function biliCardOk(env, url) {
+  let mode = 'card';
+  try { const r = await env.DB.prepare("SELECT v FROM meta WHERE k = 'mode'").first(); if (r && r.v) mode = r.v; } catch (e) {}
+  if (mode !== 'card') return true;
+  const raw = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
+  if (!raw) return false;
+  let lookupCode = raw, row = null;
+  try { row = await env.DB.prepare('SELECT data FROM cards WHERE code = ?').bind(raw).first(); } catch (e) {}
+  if (!row && typeof CARD_ALIAS !== 'undefined' && CARD_ALIAS[raw]) {
+    lookupCode = CARD_ALIAS[raw];
+    try { row = await env.DB.prepare('SELECT data FROM cards WHERE code = ?').bind(lookupCode).first(); } catch (e) {}
+  }
+  if (!row) return false;
+  try {
+    const c = JSON.parse(row.data);
+    if (!c || c.tv || c.on === false || c.ban || (c.exp && c.exp < Date.now())) return false;
+    return true;
+  } catch (e) { return false; }
+}
+async function biliCookieRoute(env, request, url) {
+  if (!(await biliCardOk(env, url))) return new Response('forbidden', { status: 403, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
   const ck = await biliCookie(env);
   return new Response(ck, { status: ck ? 200 : 404, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
 }
@@ -2101,6 +2121,7 @@ async function biliMpdRoute(request, env, url) {
   const baseHdr = { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' };
   const id = String(url.searchParams.get('id') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48);
   if (!id) return new Response('bad id', { status: 400, headers: baseHdr });
+  if (!(await biliCardOk(env, url))) return new Response('forbidden', { status: 403, headers: baseHdr });
   if (request.method === 'POST' || request.method === 'PUT') {
     const body = await request.text();
     if (body.length < 100 || body.length > 500000) return new Response('bad mpd size', { status: 400, headers: baseHdr });
@@ -2170,7 +2191,7 @@ async function apkReport(request, env, url) {
 
 
 // ===== TAO安全管家：好应用分享（APK 上传到 KV，随机链接取回） =====
-const TAO_SHARE_KEY = "4622b70c52ed45046e2a7c8f03f49280";
+/* TAO 分享密钥只放 Worker Secret（TAO_SHARE_KEY），不再写入公开仓库 */
 function taoShareJson(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -2184,14 +2205,16 @@ function taoShareEq(a, b) {
   for (let i = 0; i < n; i++) diff |= (x.charCodeAt(i) || 0) ^ (y.charCodeAt(i) || 0);
   return diff === 0;
 }
-function taoShareAuth(request) {
-  return taoShareEq(request.headers.get('x-tao-share-key') || '', TAO_SHARE_KEY);
+function taoShareAuth(request, env) {
+  const key = String((env && env.TAO_SHARE_KEY) || '').trim();
+  if (!key) return false;
+  return taoShareEq(request.headers.get('x-tao-share-key') || '', key);
 }
 async function handleTaoShare(request, env, url) {
   if (!env.CFGLOG) return taoShareJson({ ok: false, error: 'kv_not_bound' }, 500);
   try {
     if (url.pathname === '/taosec/share' && request.method === 'POST') {
-      if (!taoShareAuth(request)) return taoShareJson({ ok: false, error: 'unauthorized' }, 401);
+      if (!taoShareAuth(request, env)) return taoShareJson({ ok: false, error: 'unauthorized' }, 401);
       const maxBytes = 24 * 1024 * 1024;
       const len = Number(request.headers.get('content-length') || 0);
       if (!len || len <= 0) return taoShareJson({ ok: false, error: 'empty' }, 400);
@@ -2217,7 +2240,7 @@ async function handleTaoShare(request, env, url) {
       return taoShareJson({ ok: true, id, url: meta.url, size: meta.size });
     }
     if (url.pathname === '/taosec/list' && request.method === 'GET') {
-      if (!taoShareAuth(request)) return taoShareJson({ ok: false, error: 'unauthorized' }, 401);
+      if (!taoShareAuth(request, env)) return taoShareJson({ ok: false, error: 'unauthorized' }, 401);
       const r = await env.CFGLOG.list({ prefix: 'tao:meta:', limit: 60 });
       const arr = [];
       for (const k of (r.keys || [])) {
@@ -2499,7 +2522,7 @@ export default {
         return new Response('cms upstream error', { status: 502, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
       }
     }
-    if (url.pathname === '/bili/cookie') { return await biliCookieRoute(env); }
+    if (url.pathname === '/bili/cookie') { return await biliCookieRoute(env, request, url); }
     if (url.pathname === '/bili/mpd' || url.pathname === '/bili/mpd.mpd') { return await biliMpdRoute(request, env, url); }
     if (url.pathname === '/dc' || url.pathname === '/dc.json') {
       const code = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
@@ -2719,6 +2742,7 @@ export default {
       return new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=600', 'access-control-allow-origin': '*' } });
     }
     if (url.pathname === '/cctv/t') {
+      if (!(await adminAuthOk(request, env))) return new Response('Not Found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
       const tu = url.searchParams.get('u');
       if (!tu || !/^https?:\/\//i.test(tu)) return new Response('no u');
       try {
@@ -2728,6 +2752,7 @@ export default {
       } catch (e) { return new Response('err ' + e.message); }
     }
     if (url.pathname === '/hb/t') {
+      if (!(await adminAuthOk(request, env))) return new Response('Not Found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
       let msg = '';
       for (const host of ['61.136.172.236:9901', '183.11.239.36:808']) {
         try {
