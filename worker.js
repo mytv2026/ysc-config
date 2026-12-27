@@ -148,6 +148,24 @@ function guardDecoy(status) {
   const html = '<!doctype html><html><head><meta charset="utf-8"><title>503 Service Temporarily Unavailable</title></head><body><center><h1>503 Service Temporarily Unavailable</h1></center><hr><center>nginx</center></body></html>';
   return new Response(html, { status: 503, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'retry-after': '120' } });
 }
+function acceptsGzip(request) {
+  const ae = request.headers.get('accept-encoding') || '';
+  const m = ae.match(/(?:^|,)\s*gzip\s*(?:;\s*q=([0-9.]+))?/i);
+  if (!m) return false;
+  return !(m[1] && parseFloat(m[1]) <= 0);
+}
+async function gzipBytes(ab) {
+  try {
+    const stream = new Response(ab).body.pipeThrough(new CompressionStream('gzip'));
+    return await new Response(stream).arrayBuffer();
+  } catch (e) { return null; }
+}
+function isCompressibleGh(rest, ct) {
+  const p = String(rest || '').split('?')[0].toLowerCase();
+  if (/\.(gz|zip|rar|7z|png|jpe?g|webp|gif|apk|jar|mp4|mkv|mp3|m4a|woff2?|ttf|ico|pdf)$/i.test(p)) return false;
+  if (/\.(m3u8?|json|txt|py|js|css|html?|xml|md|csv|yml|yaml|webmanifest)$/i.test(p)) return true;
+  return /text\/|json|javascript|css|xml|mpegurl/i.test(String(ct || ''));
+}
 async function guardAdminAuthed(request, env) {
   try { return await adminAuthOk(request, env); } catch (e) { return false; }
 }
@@ -2971,14 +2989,23 @@ export default {
           if (!up2.ok) continue;
           const ab = await up2.arrayBuffer();
           if (!ab.byteLength) continue;
-          return new Response(ab, {
-            status: 200,
-            headers: {
-              'content-type': up2.headers.get('content-type') || 'application/octet-stream',
-              'access-control-allow-origin': '*',
-              'cache-control': (isUpdateManifest || isXiangweiNoCache) ? 'no-store' : 'public, max-age=86400'
+          const ct = up2.headers.get('content-type') || 'application/octet-stream';
+          const noStore = isUpdateManifest || isXiangweiNoCache;
+          let outBody = ab;
+          const outHdr = {
+            'content-type': ct,
+            'access-control-allow-origin': '*',
+            'cache-control': noStore ? 'no-store' : 'public, max-age=86400'
+          };
+          if (!noStore && ab.byteLength > 1024 && acceptsGzip(request) && isCompressibleGh(rest, ct)) {
+            const gz = await gzipBytes(ab);
+            if (gz && gz.byteLength < ab.byteLength) {
+              outBody = gz;
+              outHdr['content-encoding'] = 'gzip';
+              outHdr['vary'] = 'Accept-Encoding';
             }
-          });
+          }
+          return new Response(outBody, { status: 200, headers: outHdr });
         } catch (e) {}
       }
       return new Response('not found', {
@@ -3025,7 +3052,7 @@ export default {
       const headers = {
         'content-type': 'text/plain; charset=utf-8',
         'access-control-allow-origin': '*',
-        'cache-control': source === 'kv' ? 'public, max-age=300' : 'public, max-age=60',
+        'cache-control': source === 'kv' ? 'public, max-age=300, stale-while-revalidate=86400' : 'public, max-age=60',
         'x-py-source': source
       };
       if (source === 'stale' || source === 'cache') headers['x-py-stale'] = '1';
