@@ -1,38 +1,7 @@
 {
   "version": 1,
-  "updated": "2026-12-27 08:51:25",
+  "updated": "2026-12-27 09:01:13",
   "sites": {
-    "PanWebShareGuangYa": {
-      "state": "removed",
-      "since": "2026-12-27 08:51:25",
-      "original": {
-        "key": "PanWebShareGuangYa",
-        "name": "😉┆光鸭┆4K · 12-15",
-        "type": 3,
-        "api": "csp_PanWebShareGuangYa",
-        "searchable": 1,
-        "quickSearch": 1,
-        "filterable": 1,
-        "changeable": 1,
-        "style": {
-          "type": "list",
-          "ratio": 1.433
-        },
-        "ext": {
-          "site": [
-            "https://www.guangya.net"
-          ],
-          "cookie": ""
-        },
-        "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_fish_20261215.jpg;md5;322eb74e7c0bb9d768e690f13ece6af1",
-        "timeout": 60
-      },
-      "index": 55,
-      "prevKey": "tengxun",
-      "nextKey": "csp_wogg1",
-      "activeBackup": null,
-      "lastReason": "HTTP 520 / 7343B"
-    },
     "py_171": {
       "state": "removed",
       "since": "2026-12-27 08:51:25",
@@ -191,8 +160,15 @@
       "action": "remove",
       "name": "[短]55短剧 · 12-07",
       "reason": "脚本上游不可用: HTTP 502 / 441B"
+    },
+    {
+      "ts": "2026-12-27 09:01:13",
+      "key": "PanWebShareGuangYa",
+      "action": "restore",
+      "name": "😉┆光鸭┆4K · 12-15",
+      "reason": "原源已恢复"
     }
   ],
-  "active": 2,
+  "active": 1,
   "pending": {}
 }

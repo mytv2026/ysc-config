@@ -161,8 +161,8 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612271651",
-  "updateTime": "2026-12-27 16:51 (北京时间)",
+  "version": "auto202612271701",
+  "updateTime": "2026-12-27 17:01 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
@@ -833,6 +833,28 @@
       "order_num": 0,
       "api": "http://139.155.143.79:33332/lib/drpy22.min.js",
       "ext": "http://139.155.143.79:33332/lib/腾腾.js"
+    },
+    {
+      "key": "PanWebShareGuangYa",
+      "name": "😉┆光鸭┆4K · 12-15",
+      "type": 3,
+      "api": "csp_PanWebShareGuangYa",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "style": {
+        "type": "list",
+        "ratio": 1.433
+      },
+      "ext": {
+        "site": [
+          "https://www.guangya.net"
+        ],
+        "cookie": ""
+      },
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_fish_20261215.jpg;md5;322eb74e7c0bb9d768e690f13ece6af1",
+      "timeout": 60
     },
     {
       "key": "csp_wogg1",
