@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-27 09:51:10",
+  "updated": "2026-12-27 11:21:02",
   "sites": {
     "py_171": {
       "state": "removed",
@@ -170,5 +170,13 @@
     }
   ],
   "active": 1,
-  "pending": {}
+  "pending": {
+    "py_155": {
+      "kind": "original",
+      "count": 1,
+      "first": "2026-12-27 11:21:02",
+      "last": "2026-12-27 11:21:02",
+      "reason": "脚本上游不可用: HTTP 520 / 7333B"
+    }
+  }
 }
