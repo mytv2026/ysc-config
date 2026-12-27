@@ -148,23 +148,15 @@ function guardDecoy(status) {
   const html = '<!doctype html><html><head><meta charset="utf-8"><title>503 Service Temporarily Unavailable</title></head><body><center><h1>503 Service Temporarily Unavailable</h1></center><hr><center>nginx</center></body></html>';
   return new Response(html, { status: 503, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'retry-after': '120' } });
 }
-function acceptsGzip(request) {
-  const ae = request.headers.get('accept-encoding') || '';
-  const m = ae.match(/(?:^|,)\s*gzip\s*(?:;\s*q=([0-9.]+))?/i);
-  if (!m) return false;
-  return !(m[1] && parseFloat(m[1]) <= 0);
-}
-async function gzipBytes(ab) {
-  try {
-    const stream = new Response(ab).body.pipeThrough(new CompressionStream('gzip'));
-    return await new Response(stream).arrayBuffer();
-  } catch (e) { return null; }
-}
-function isCompressibleGh(rest, ct) {
+function ghNormalizeCT(rest, ct) {
   const p = String(rest || '').split('?')[0].toLowerCase();
-  if (/\.(gz|zip|rar|7z|png|jpe?g|webp|gif|apk|jar|mp4|mkv|mp3|m4a|woff2?|ttf|ico|pdf)$/i.test(p)) return false;
-  if (/\.(m3u8?|json|txt|py|js|css|html?|xml|md|csv|yml|yaml|webmanifest)$/i.test(p)) return true;
-  return /text\/|json|javascript|css|xml|mpegurl/i.test(String(ct || ''));
+  if (/\.(m3u8?|txt|py|md|csv|yml|yaml)$/i.test(p)) return 'text/plain; charset=utf-8';
+  if (/\.json$/i.test(p)) return 'application/json; charset=utf-8';
+  if (/\.html?$/i.test(p)) return 'text/html; charset=utf-8';
+  if (/\.js$/i.test(p)) return 'application/javascript; charset=utf-8';
+  if (/\.css$/i.test(p)) return 'text/css; charset=utf-8';
+  if (/\.xml$/i.test(p)) return 'application/xml; charset=utf-8';
+  return ct || 'application/octet-stream';
 }
 async function guardAdminAuthed(request, env) {
   try { return await adminAuthOk(request, env); } catch (e) { return false; }
@@ -2989,23 +2981,16 @@ export default {
           if (!up2.ok) continue;
           const ab = await up2.arrayBuffer();
           if (!ab.byteLength) continue;
-          const ct = up2.headers.get('content-type') || 'application/octet-stream';
+          const ct = ghNormalizeCT(rest, up2.headers.get('content-type'));
           const noStore = isUpdateManifest || isXiangweiNoCache;
-          let outBody = ab;
-          const outHdr = {
-            'content-type': ct,
-            'access-control-allow-origin': '*',
-            'cache-control': noStore ? 'no-store' : 'public, max-age=86400'
-          };
-          if (!noStore && ab.byteLength > 1024 && acceptsGzip(request) && isCompressibleGh(rest, ct)) {
-            const gz = await gzipBytes(ab);
-            if (gz && gz.byteLength < ab.byteLength) {
-              outBody = gz;
-              outHdr['content-encoding'] = 'gzip';
-              outHdr['vary'] = 'Accept-Encoding';
+          return new Response(ab, {
+            status: 200,
+            headers: {
+              'content-type': ct,
+              'access-control-allow-origin': '*',
+              'cache-control': noStore ? 'no-store' : 'public, max-age=86400'
             }
-          }
-          return new Response(outBody, { status: 200, headers: outHdr });
+          });
         } catch (e) {}
       }
       return new Response('not found', {
