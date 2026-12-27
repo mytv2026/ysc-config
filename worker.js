@@ -134,6 +134,80 @@ function ipLockKey(ip) {
   return head.slice(0, 4).map((x) => { const n = parseInt(x || '0', 16); return isNaN(n) ? '0' : n.toString(16); }).join(':');
 }
 
+/* ================= 防扫描 / 防探测加固 ================= */
+const SCAN_UA_RE = /(?:curl\/|wget\/|python(?:-requests|-urllib)?\/|python-requests|go-http-client|java\/|libwww-perl|scrapy|httpie|postmanruntime|insomnia|masscan|nmap|nikto|sqlmap|acunetix|nessus|openvas|wpscan|dirbuster|gobuster|ffuf|feroxbuster|nuclei|xray|whatweb|zgrab|shodan|censys|internetmeasurement|l9scan|winhttp|powershell|node-fetch|undici)/i;
+const SCAN_PATH_RE = /^\/(?:\.(?:env|git|aws|ssh|svn|hg|DS_Store|htaccess|htpasswd)|wp-(?:admin|login\.php|content|includes)|xmlrpc\.php|phpmyadmin|pma(?:\/|$)|admin\.php|config\.(?:json|php|yml|yaml|bak)|backup(?:\.|s|$)|db\.sql|dump\.sql|phpinfo\.php|cgi-bin|vendor\/phpunit|actuator|server-status|server-info|console|manager\/html|jenkins|druid|solr|owa|autodiscover|ecp|_ignition|telescope|horizon|phpunit|composer\.(?:json|lock)|package\.json|yarn\.lock|docker-compose|Dockerfile|\.well-known\/security\.txt|robots\.txt|favicon\.ico|sitemap\.xml|graphql|api\/graphql|swagger|openapi|v2\/api-docs|debug|trace)(?:\/|\.|$)/i;
+
+function guardCstNow() {
+  return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 19).replace('T', ' ');
+}
+function guardDecoy(status) {
+  if (status === 404) {
+    return new Response('Not Found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store, max-age=0' } });
+  }
+  const html = '<!doctype html><html><head><meta charset="utf-8"><title>503 Service Temporarily Unavailable</title></head><body><center><h1>503 Service Temporarily Unavailable</h1></center><hr><center>nginx</center></body></html>';
+  return new Response(html, { status: 503, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'retry-after': '120' } });
+}
+async function guardAdminAuthed(request, env) {
+  try { return await adminAuthOk(request, env); } catch (e) { return false; }
+}
+async function guardLog(env, ctx, request, type, detail) {
+  const ip = String(request.headers.get('cf-connecting-ip') || '').trim();
+  const dk = 'guardlog:' + type + ':' + (ip || 'noip');
+  try {
+    if (env && env.CFGLOG) {
+      if (await env.CFGLOG.get(dk)) return false;
+      await env.CFGLOG.put(dk, '1', { expirationTtl: 600 });
+    }
+  } catch (e) {}
+  try {
+    if (env && env.DB) {
+      const p = env.DB.prepare('INSERT INTO logs(t,ip,ua,type,detail,at) VALUES(?,?,?,?,?,?)')
+        .bind(guardCstNow(), ip, String(request.headers.get('user-agent') || '').slice(0, 200), type, String(detail || '').slice(0, 200), Date.now())
+        .run().catch(() => {});
+      if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
+    }
+  } catch (e) {}
+  return true;
+}
+async function guardRequest(request, env, ctx, url) {
+  const path = url.pathname;
+  const ua = request.headers.get('user-agent') || '';
+  const ip = String(request.headers.get('cf-connecting-ip') || '').trim();
+  if (path === '/admin2' || path.startsWith('/admin2/')) return guardDecoy(404);
+  const adminPath = path === '/admin' || path.startsWith('/admin/');
+  const adminOk = adminPath && await guardAdminAuthed(request, env);
+  if (!adminOk && ip && env && env.CFGLOG) {
+    try {
+      if (await env.CFGLOG.get('ban_ip:' + ip)) {
+        await guardLog(env, ctx, request, '黑名单', request.method + ' ' + path);
+        return guardDecoy(403);
+      }
+    } catch (e) {}
+  }
+  if (adminOk) return null;
+  if (SCAN_PATH_RE.test(path)) {
+    await guardLog(env, ctx, request, '扫描探测', request.method + ' ' + path);
+    return guardDecoy(404);
+  }
+  if (SCAN_UA_RE.test(ua) && path !== '/health' && path !== '/autoheal/status') {
+    await guardLog(env, ctx, request, '脚本UA', ua.slice(0, 100) + ' ' + path);
+    return guardDecoy(503);
+  }
+  if (adminPath && ip && env && env.CFGLOG) {
+    try {
+      const k = 'adm_probe:' + ip;
+      const n = parseInt((await env.CFGLOG.get(k)) || '0', 10) || 0;
+      if (n >= 30) {
+        await guardLog(env, ctx, request, '后台探测', request.method + ' ' + path);
+        return guardDecoy(404);
+      }
+      await env.CFGLOG.put(k, String(n + 1), { expirationTtl: 600 });
+    } catch (e) {}
+  }
+  return null;
+}
+
 async function cardGate(env, request, url) {
   // 卡密模式：没卡 / 卡不对 / 卡失效 → 拦住
   let mode = 'card';
@@ -141,10 +215,22 @@ async function cardGate(env, request, url) {
   if (mode !== 'card') return null;
 
   const code = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
-  const deny = (txt, err) => new Response(err ? JSON.stringify({ status: 'error', error: err, msg: txt }) : txt, {
-    status: err ? 403 : 503,
-    headers: { 'content-type': err ? 'application/json; charset=utf-8' : 'text/plain; charset=utf-8', 'cache-control': 'no-store' }
-  });
+  const failIp = String(request.headers.get('cf-connecting-ip') || '').trim();
+  const deny = async (txt, err) => {
+    if (err && failIp && env && env.CFGLOG) {
+      try {
+        const k = 'cfg_fail:' + failIp;
+        const n = parseInt((await env.CFGLOG.get(k)) || '0', 10) || 0;
+        if (n >= 25) return guardDecoy(503);
+        await env.CFGLOG.put(k, String(n + 1), { expirationTtl: 900 });
+        if (n === 0) guardLog(env, null, request, '验卡', txt + ' / ' + url.pathname).catch(() => {});
+      } catch (e) {}
+    }
+    return new Response(err ? JSON.stringify({ status: 'error', error: err, msg: txt }) : txt, {
+      status: err ? 403 : 503,
+      headers: { 'content-type': err ? 'application/json; charset=utf-8' : 'text/plain; charset=utf-8', 'cache-control': 'no-store' }
+    });
+  };
   if (!code) return deny('未带卡密，请用带卡地址打开', 'token_rejected');
   let lookupCode = code;
   let row = null;
@@ -242,6 +328,13 @@ function xwToken() {
 }
 async function xwLicenseRoute(request, env, url) {
   try {
+    const xip = String(request.headers.get('cf-connecting-ip') || '').trim();
+    if (xip && env && env.CFGLOG) {
+      const xk = 'xw_rl:' + xip;
+      const xn = parseInt((await env.CFGLOG.get(xk)) || '0', 10) || 0;
+      if (xn >= 120) return xwJson({ ok: false, error: 'rate_limited', msg: '访问过于频繁，请稍后再试' }, 429);
+      await env.CFGLOG.put(xk, String(xn + 1), { expirationTtl: 300 });
+    }
     let input = {};
     if (request.method === 'POST') {
       const txt = await request.text();
@@ -2366,6 +2459,8 @@ export default {
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const __guard = await guardRequest(request, env, ctx, url);
+    if (__guard) return __guard;
     if (url.pathname === '/api/xw/activate' || url.pathname === '/api/xw/check') {
       return await xwLicenseRoute(request, env, url);
     }

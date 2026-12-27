@@ -129,6 +129,19 @@ function loginFailAdd(ip) {
   return e;
 }
 
+function adminCstNow() {
+  return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 19).replace('T', ' ');
+}
+async function adminLog(env, request, type, detail) {
+  try {
+    if (!env || !env.DB) return;
+    const ip = String(request.headers.get('cf-connecting-ip') || '').trim();
+    const ua = String(request.headers.get('user-agent') || '').slice(0, 200);
+    await env.DB.prepare('INSERT INTO logs(t,ip,ua,type,detail,at) VALUES(?,?,?,?,?,?)')
+      .bind(adminCstNow(), ip, ua, type, String(detail || '').slice(0, 200), Date.now()).run();
+  } catch (e) {}
+}
+
 function loginPage(msg) {
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多仓管理台 · 登录</title>
 <style>
@@ -272,24 +285,31 @@ async function handleAdmin(request, env, ctx) {
       if (request.method === 'POST') {
         const ip = clientIp(request);
         const lock = loginLockSeconds(ip);
-        if (lock) {
-          return new Response(loginPage('试错次数太多，请稍后再试'), { status: 429, headers: { 'content-type': 'text/html; charset=utf-8', 'retry-after': String(lock) } });
+        let kvFails = 0;
+        try { kvFails = parseInt((await env.CFGLOG.get('login_fail:' + ip)) || '0', 10) || 0; } catch (e) {}
+        const lockSec = lock || (kvFails >= 8 ? 900 : 0);
+        if (lockSec) {
+          await adminLog(env, request, '后台登录', '失败次数过多，已限流');
+          return new Response(loginPage('试错次数太多，请稍后再试'), { status: 429, headers: { 'content-type': 'text/html; charset=utf-8', 'retry-after': String(lockSec), 'cache-control': 'no-store' } });
         }
         let key = '';
         try { const form = await request.formData(); key = String(form.get('key') || '').trim(); } catch (e) { key = ''; }
         const ok = await adminKeyEqual(key, secret) || await adminKeyEqual(key, secret + today);
         if (!ok) {
+          try { await env.CFGLOG.put('login_fail:' + ip, String(kvFails + 1), { expirationTtl: 900 }); } catch (e) {}
+          await adminLog(env, request, '后台登录', '密钥错误');
           const st = loginFailAdd(ip);
-          const locked = !!st.until;
-          const headers = { 'content-type': 'text/html; charset=utf-8' };
+          const locked = !!st.until || kvFails + 1 >= 8;
+          const headers = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' };
           if (locked) headers['retry-after'] = String(Math.ceil(LOGIN_LOCK_MS / 1000));
           return new Response(loginPage(locked ? '试错次数太多，请 15 分钟后再试' : '密钥不对，再试一次'), { status: locked ? 429 : 200, headers });
         }
         loginFails.delete(ip);
+        try { await env.CFGLOG.delete('login_fail:' + ip); } catch (e) {}
         const token = await makeSession(secret);
         return new Response('', { status: 302, headers: { location: '/admin', 'set-cookie': `ak=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${YEAR}` } });
       }
-      return new Response(loginPage(''), { headers: { 'content-type': 'text/html; charset=utf-8' } });
+      return new Response(loginPage(''), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
     }
 
     if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) {
@@ -479,10 +499,13 @@ async function handleAdmin(request, env, ctx) {
           const ip = String(q.get('ip') || '').trim();
           if (!ip) { const rows = (await env.DB.prepare('SELECT ip,at FROM bans').all()).results || []; return Response.json({ ok: true, list: rows }); }
           await env.DB.prepare('INSERT INTO bans(ip,at) VALUES(?,?) ON CONFLICT(ip) DO UPDATE SET at = excluded.at').bind(ip, Date.now()).run();
+          try { await env.CFGLOG.put('ban_ip:' + ip, '1'); } catch (e) {}
           return Response.json({ ok: true });
         }
         if (p === '/unban') {
-          await env.DB.prepare('DELETE FROM bans WHERE ip = ?').bind(String(q.get('ip') || '').trim()).run();
+          const ip = String(q.get('ip') || '').trim();
+          await env.DB.prepare('DELETE FROM bans WHERE ip = ?').bind(ip).run();
+          try { await env.CFGLOG.delete('ban_ip:' + ip); } catch (e) {}
           return Response.json({ ok: true });
         }
 
@@ -857,6 +880,7 @@ export default {
     headers.set('content-security-policy', "frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
     headers.set('x-content-type-options', 'nosniff');
     headers.set('referrer-policy', 'no-referrer');
+    headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()');
     if (!headers.has('cache-control')) headers.set('cache-control', 'no-store');
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
   },
