@@ -1,7 +1,56 @@
 {
   "version": 1,
-  "updated": "2026-12-27 08:41:11",
-  "sites": {},
+  "updated": "2026-12-27 08:51:25",
+  "sites": {
+    "PanWebShareGuangYa": {
+      "state": "removed",
+      "since": "2026-12-27 08:51:25",
+      "original": {
+        "key": "PanWebShareGuangYa",
+        "name": "😉┆光鸭┆4K · 12-15",
+        "type": 3,
+        "api": "csp_PanWebShareGuangYa",
+        "searchable": 1,
+        "quickSearch": 1,
+        "filterable": 1,
+        "changeable": 1,
+        "style": {
+          "type": "list",
+          "ratio": 1.433
+        },
+        "ext": {
+          "site": [
+            "https://www.guangya.net"
+          ],
+          "cookie": ""
+        },
+        "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_fish_20261215.jpg;md5;322eb74e7c0bb9d768e690f13ece6af1",
+        "timeout": 60
+      },
+      "index": 55,
+      "prevKey": "tengxun",
+      "nextKey": "csp_wogg1",
+      "activeBackup": null,
+      "lastReason": "HTTP 520 / 7343B"
+    },
+    "py_171": {
+      "state": "removed",
+      "since": "2026-12-27 08:51:25",
+      "original": {
+        "key": "py_171",
+        "name": "[短]55短剧 · 12-07",
+        "type": 3,
+        "api": "https://cfg.m2027.icu/py/py_171.py",
+        "searchable": 1,
+        "quickSearch": 0
+      },
+      "index": 104,
+      "prevKey": "py_170",
+      "nextKey": "py_173",
+      "activeBackup": null,
+      "lastReason": "脚本上游不可用: HTTP 502 / 441B"
+    }
+  },
   "events": [
     {
       "ts": "2026-12-26 07:50:55",
@@ -128,23 +177,22 @@
       "action": "restore",
       "name": "[漫]共和国动漫 · 12-07",
       "reason": "原源已恢复"
-    }
-  ],
-  "active": 0,
-  "pending": {
-    "PanWebShareGuangYa": {
-      "kind": "original",
-      "count": 1,
-      "first": "2026-12-27 08:41:11",
-      "last": "2026-12-27 08:41:11",
+    },
+    {
+      "ts": "2026-12-27 08:51:25",
+      "key": "PanWebShareGuangYa",
+      "action": "remove",
+      "name": "😉┆光鸭┆4K · 12-15",
       "reason": "HTTP 520 / 7343B"
     },
-    "py_171": {
-      "kind": "original",
-      "count": 1,
-      "first": "2026-12-27 08:41:11",
-      "last": "2026-12-27 08:41:11",
+    {
+      "ts": "2026-12-27 08:51:25",
+      "key": "py_171",
+      "action": "remove",
+      "name": "[短]55短剧 · 12-07",
       "reason": "脚本上游不可用: HTTP 502 / 441B"
     }
-  }
+  ],
+  "active": 2,
+  "pending": {}
 }
