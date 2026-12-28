@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-28 11:11:14",
+  "updated": "2026-12-28 13:41:22",
   "sites": {},
   "events": [
     {
@@ -180,6 +180,13 @@
       "first": "2026-12-28 11:01:25",
       "last": "2026-12-28 11:11:14",
       "reason": "脚本拉取失败 HTTP 567"
+    },
+    "PanWebShareGuangYa": {
+      "kind": "original",
+      "count": 1,
+      "first": "2026-12-28 13:41:22",
+      "last": "2026-12-28 13:41:22",
+      "reason": "HTTP 520 / 7343B"
     }
   }
 }
