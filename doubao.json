@@ -161,8 +161,8 @@
   ],
   "name": "mino影视",
   "logo": "https://cfg.m2027.icu/logo.png?v=mxheh3t2",
-  "version": "auto202612281113",
-  "updateTime": "2026-12-28 11:13 (北京时间)",
+  "version": "auto202612281133",
+  "updateTime": "2026-12-28 11:33 (北京时间)",
   "lives": [
     {
       "name": "直播｜全频道（备用）",
@@ -320,7 +320,7 @@
       "key": "oldmovies",
       "name": "📼经典老电影 · 内置",
       "type": 3,
-      "api": "https://cfg.m2027.icu/py/oldmovies27.py",
+      "api": "https://cfg.m2027.icu/py/oldmovies28.py",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
