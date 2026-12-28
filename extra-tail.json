@@ -1,41 +1,41 @@
 {
- "sites": [
-  {
-   "key": "yingtan4k",
-   "name": "[影]哈基米｜影探4K",
-   "type": 3,
-   "api": "https://cfg.m2027.icu/py/yingtan4k2.py",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "mgtv_py",
-   "name": "[影]免扫4K｜芒果",
-   "type": 3,
-   "api": "http://139.155.143.79:33332/zy/芒果TV.py",
-   "searchable": 1,
-   "quickSearch": 0,
-   "filterable": 1
-  },
-  {
-   "key": "bili_py",
-   "name": "[影]免扫4K｜哔哩",
-   "type": 3,
-   "api": "http://139.155.143.79:33332/zy/哔哩视频.py",
-   "searchable": 1,
-   "quickSearch": 0,
-   "filterable": 1
-  },
-  {
-   "key": "tengteng_js",
-   "name": "[影]免扫4K｜腾腾",
-   "type": 3,
-   "api": "http://139.155.143.79:33332/lib/drpy22.min.js",
-   "ext": "http://139.155.143.79:33332/lib/腾腾.js",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  }
- ]
+  "sites": [
+    {
+      "key": "yingtan4k",
+      "name": "[影]哈基米｜影探4K",
+      "type": 3,
+      "api": "https://cfg.m2027.icu/py/yingtan4k2.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
+      "key": "mgtv_py",
+      "name": "[影]免扫4K｜芒果",
+      "type": 3,
+      "api": "http://139.155.143.79:33332/zy/%E8%8A%92%E6%9E%9CTV.py",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 1
+    },
+    {
+      "key": "bili_py",
+      "name": "[影]免扫4K｜哔哩",
+      "type": 3,
+      "api": "http://139.155.143.79:33332/zy/%E5%93%94%E5%93%A9%E8%A7%86%E9%A2%91.py",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 1
+    },
+    {
+      "key": "tengteng_js",
+      "name": "[影]免扫4K｜腾腾",
+      "type": 3,
+      "api": "http://139.155.143.79:33332/lib/drpy22.min.js",
+      "ext": "http://139.155.143.79:33332/lib/腾腾.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    }
+  ]
 }

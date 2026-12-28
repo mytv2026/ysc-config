@@ -51,9 +51,7 @@
         "type": "rect",
         "ratio": 1.433
       },
-      "ext": {
-        "json": "https://support-chat.rongcloud.cn/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBYkE9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--47a8ff0e68559a89a9a75b37d09a2b0854dc5a8a/bili001.txt"
-      },
+      "ext": "{\"json\":\"https://support-chat.rongcloud.cn/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBYkE9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--47a8ff0e68559a89a9a75b37d09a2b0854dc5a8a/bili001.txt\"}",
       "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
     {
@@ -70,7 +68,7 @@
       "key": "MGtv",
       "name": "📽️蓝光4K-M",
       "type": 3,
-      "api": "http://139.155.143.79:33332/zy/芒果TV.py",
+      "api": "http://139.155.143.79:33332/zy/%E8%8A%92%E6%9E%9CTV.py",
       "searchable": 1,
       "quickSearch": 0,
       "filterable": 1
@@ -79,7 +77,7 @@
       "key": "bilibili1",
       "name": "📽️蓝光4K-B",
       "type": 3,
-      "api": "http://139.155.143.79:33332/zy/哔哩视频.py",
+      "api": "http://139.155.143.79:33332/zy/%E5%93%94%E5%93%A9%E8%A7%86%E9%A2%91.py",
       "searchable": 1,
       "quickSearch": 0,
       "filterable": 1
@@ -337,10 +335,7 @@
       "api": "csp_WexAppV7Guard",
       "searchable": 1,
       "changeable": 0,
-      "ext": {
-        "config": "AppV7Zjdr",
-        "proxyImg": false
-      },
+      "ext": "{\"config\":\"AppV7Zjdr\",\"proxyImg\":false}",
       "timeout": 120,
       "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227"
     },
@@ -387,7 +382,7 @@
       "key": "红果",
       "name": "红果",
       "type": 3,
-      "api": "https://meow.668yun.top/api/s/75EKQrnPG4inVvDlqfph3ygaFWsZdMv5/红果.py"
+      "api": "https://meow.668yun.top/api/s/75EKQrnPG4inVvDlqfph3ygaFWsZdMv5/%E7%BA%A2%E6%9E%9C.py"
     },
     {
       "key": "Doubanaaaa",

@@ -299,10 +299,7 @@
       "api": "csp_WexAppV7Guard",
       "searchable": 1,
       "changeable": 0,
-      "ext": {
-        "config": "AppV7Dsx",
-        "proxyImg": false
-      },
+      "ext": "{\"config\":\"AppV7Dsx\",\"proxyImg\":false}",
       "timeout": 120
     },
     {
@@ -312,10 +309,7 @@
       "api": "csp_WexAppV7Guard",
       "searchable": 1,
       "changeable": 0,
-      "ext": {
-        "config": "AppV7Fz",
-        "proxyImg": false
-      },
+      "ext": "{\"config\":\"AppV7Fz\",\"proxyImg\":false}",
       "timeout": 120
     },
     {
@@ -325,10 +319,7 @@
       "api": "csp_WexAppV7Guard",
       "searchable": 1,
       "changeable": 0,
-      "ext": {
-        "config": "AppV7Zjdr",
-        "proxyImg": false
-      },
+      "ext": "{\"config\":\"AppV7Zjdr\",\"proxyImg\":false}",
       "timeout": 120
     },
     {
@@ -338,10 +329,7 @@
       "api": "csp_WexAppV7Guard",
       "searchable": 1,
       "changeable": 0,
-      "ext": {
-        "config": "AppV7Xyz",
-        "proxyImg": false
-      },
+      "ext": "{\"config\":\"AppV7Xyz\",\"proxyImg\":false}",
       "timeout": 120
     },
     {
@@ -351,10 +339,7 @@
       "api": "csp_WexAppV7Guard",
       "searchable": 1,
       "changeable": 0,
-      "ext": {
-        "config": "AppV7Mtq",
-        "proxyImg": false
-      },
+      "ext": "{\"config\":\"AppV7Mtq\",\"proxyImg\":false}",
       "timeout": 120
     },
     {
@@ -364,10 +349,7 @@
       "api": "csp_WexAppV7Guard",
       "searchable": 1,
       "changeable": 0,
-      "ext": {
-        "config": "AppV7Xhr",
-        "proxyImg": false
-      },
+      "ext": "{\"config\":\"AppV7Xhr\",\"proxyImg\":false}",
       "timeout": 120
     },
     {
@@ -784,9 +766,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 0,
-      "ext": {
-        "embynumber": 0
-      }
+      "ext": "{\"embynumber\":0}"
     },
     {
       "key": "AList",
@@ -837,9 +817,7 @@
         "type": "rect",
         "ratio": 1.433
       },
-      "ext": {
-        "json": "https://support-chat.rongcloud.cn/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBYkE9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--47a8ff0e68559a89a9a75b37d09a2b0854dc5a8a/bili001.txt"
-      }
+      "ext": "{\"json\":\"https://support-chat.rongcloud.cn/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBYkE9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--47a8ff0e68559a89a9a75b37d09a2b0854dc5a8a/bili001.txt\"}"
     },
     {
       "key": "bilixiqu",
@@ -854,9 +832,7 @@
         "type": "rect",
         "ratio": 1.433
       },
-      "ext": {
-        "json": "https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaImage/183E562_773_xiqu_20251130182006749newMediaImage.txt"
-      }
+      "ext": "{\"json\":\"https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaImage/183E562_773_xiqu_20251130182006749newMediaImage.txt\"}"
     },
     {
       "key": "biliych",
@@ -871,9 +847,7 @@
         "type": "rect",
         "ratio": 1.433
       },
-      "ext": {
-        "json": "https://support-chat.rongcloud.cn/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBYkU9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--3083f43a14e6b59f4bfe248478a3a8765b34bfdd/bilisong.txt"
-      }
+      "ext": "{\"json\":\"https://support-chat.rongcloud.cn/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBYkU9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--3083f43a14e6b59f4bfe248478a3a8765b34bfdd/bilisong.txt\"}"
     },
     {
       "key": "少儿教育",
@@ -887,9 +861,7 @@
       "searchable": 0,
       "quickSearch": 0,
       "changeable": 0,
-      "ext": {
-        "json": "https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaImage/3C3AB7A_773_ertong_20250828171550247newMediaImage.txt"
-      }
+      "ext": "{\"json\":\"https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaImage/3C3AB7A_773_ertong_20250828171550247newMediaImage.txt\"}"
     },
     {
       "key": "小学课堂",
@@ -903,9 +875,7 @@
       "searchable": 0,
       "quickSearch": 0,
       "changeable": 0,
-      "ext": {
-        "json": "https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaImage/4A3AA71_773_xiaoxue_20250828171535645newMediaImage.txt"
-      }
+      "ext": "{\"json\":\"https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaImage/4A3AA71_773_xiaoxue_20250828171535645newMediaImage.txt\"}"
     },
     {
       "key": "初中课堂",
@@ -919,9 +889,7 @@
       "searchable": 0,
       "quickSearch": 0,
       "changeable": 0,
-      "ext": {
-        "json": "https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaImage/19B1839_773_chuzhong_20250828171521929newMediaImage.txt"
-      }
+      "ext": "{\"json\":\"https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaImage/19B1839_773_chuzhong_20250828171521929newMediaImage.txt\"}"
     },
     {
       "key": "高中教育",
@@ -935,9 +903,7 @@
       "searchable": 0,
       "quickSearch": 0,
       "changeable": 0,
-      "ext": {
-        "json": "https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaImage/345A587_773_gaozhong_20250828171449997newMediaImage.txt"
-      }
+      "ext": "{\"json\":\"https://storage.7x24cc.com/storage-server/presigned/ss1/a6-online-fileupload/newMediaImage/345A587_773_gaozhong_20250828171449997newMediaImage.txt\"}"
     },
     {
       "key": "SoAiHaiYin",
