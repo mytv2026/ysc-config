@@ -2,7 +2,7 @@ APTV 测试源留存（2026-12-21 检查）
 =====================================
 已下载快照（目录 pkg/aptv/）：
 - kimentanm.m3u  来源 https://bit.ly/iptv-aptv（122 条）
-- kulao.m3u      来源 https://iptv.445569.xyz/live.m3u（2539 条）
+- kulao.m3u      来源 https://iptv.445569.xyz/live.m3u（2539 条；2026-12-28 起该域名 NXDOMAIN，已保留自存备份）
 - suxuang.m3u    来源 https://bit.ly/suxuang-v4（1274 条）
 - migu.m3u       来源 https://raw.githubusercontent.com/YanG-1989/m3u/refs/heads/main/Migu.m3u（43 条，仅中国移动网络）
 
