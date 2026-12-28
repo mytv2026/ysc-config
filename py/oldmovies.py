@@ -70,6 +70,34 @@ TAG_LABEL = [('xiaopin', '小品'), ('errenzhuan_tv', '二人转电视剧'), ('l
              ('war', '战争片'), ('wuxia', '武侠经典'), ('tv', '电视剧'), ('comedy', '喜剧'), ('romance', '爱情'), ('bw', '黑白老片'), ('changying', '长影经典'), ('gd', '广电经典'), ('movie', '电影')]
 
 
+def _year_num(x):
+    mm = re.search(r'(?:19|20)\d{2}', str(x.get('y') or ''))
+    return int(mm.group(0)) if mm else 0
+
+
+_SRC_CHOICES = [{'n': '全部', 'v': 'all'}, {'n': '暴风', 'v': 'bf'}, {'n': '巨量', 'v': 'jl'},
+                {'n': '魔都', 'v': 'md'}, {'n': '量子', 'v': 'lz'}, {'n': '哔哩哔哩', 'v': 'bil'}]
+_ERA_CHOICES = [{'n': '全部', 'v': 'all'}, {'n': '1980年前', 'v': 'pre80'}, {'n': '80年代', 'v': '80s'},
+                {'n': '90年代', 'v': '90s'}, {'n': '00年代', 'v': '00s'}, {'n': '10年代后', 'v': '10s'}]
+_SORT_CHOICES = [{'n': '默认', 'v': 'default'}, {'n': '年份新到旧', 'v': 'year_desc'},
+                 {'n': '年份旧到新', 'v': 'year_asc'}, {'n': '片名', 'v': 'title'}]
+_KIND_CHOICES = [{'n': '全部', 'v': 'all'}, {'n': '童年经典', 'v': 'childhood'}, {'n': '真人剧', 'v': 'live'},
+                 {'n': '动画', 'v': 'anime'}, {'n': '电影', 'v': 'movie'}]
+_CHILD_KIND_CHOICES = [{'n': '全部', 'v': 'all'}, {'n': '真人剧', 'v': 'live'}, {'n': '动画', 'v': 'anime'}]
+
+
+def _filter_def(tid):
+    return [
+        {'key': 'kind', 'name': '类型', 'value': _CHILD_KIND_CHOICES if tid == 'childhood' else _KIND_CHOICES},
+        {'key': 'src', 'name': '来源', 'value': _SRC_CHOICES},
+        {'key': 'era', 'name': '年代', 'value': _ERA_CHOICES},
+        {'key': 'sort', 'name': '排序', 'value': _SORT_CHOICES},
+    ]
+
+
+FILTERS = {tid: _filter_def(tid) for tid, _ in CLASSES if tid not in ('errenzhuan', 'lachangxi', 'errenzhuan_tv')}
+
+
 def _norm(s):
     raw = str(s or '').strip()
     # 纯年份查询（如“1984”）不能当作标题后缀被剥空
@@ -419,7 +447,7 @@ class Spider(_BaseSpider):
         return '经典老电影'
 
     def homeContent(self, filter=False):
-        return {'class': [{'type_id': t, 'type_name': n} for t, n in CLASSES], 'filters': {}}
+        return {'class': [{'type_id': t, 'type_name': n} for t, n in CLASSES], 'filters': FILTERS}
 
     def homeVideoContent(self):
         return {'list': [_item(x) for x in CATALOG[:24]]}
@@ -449,13 +477,47 @@ class Spider(_BaseSpider):
                 'total': len(curated) + max(len(arr), pcount * 20),
             }
         if tid == 'all':
-            arr = CATALOG
+            arr = list(CATALOG)
         else:
             arr = [x for x in CATALOG if tid in (x.get('g') or [])]
-            if tid == 'childhood':
-                pin = ['电脑娃娃', '金甲战士', '喜羊羊与灰太狼', '铠甲勇士', '铠甲勇士刑天', '快乐星球第一部', '快乐星球第二部', '巴啦啦小魔仙']
-                pm = {t: i for i, t in enumerate(pin)}
-                arr.sort(key=lambda x: pm.get(x.get('t'), len(pin)))
+        ext = {}
+        if isinstance(extend, dict):
+            ext = extend
+        elif isinstance(extend, str) and extend.strip():
+            try:
+                ext = json.loads(extend)
+            except Exception:
+                ext = {}
+        kind = str(ext.get('kind') or 'all')
+        src_filter = str(ext.get('src') or 'all')
+        era = str(ext.get('era') or 'all')
+        sort = str(ext.get('sort') or 'default')
+        if kind == 'live':
+            arr = [x for x in arr if 'tv' in (x.get('g') or [])]
+        elif kind in ('childhood', 'anime', 'movie'):
+            arr = [x for x in arr if kind in (x.get('g') or [])]
+        if src_filter != 'all':
+            arr = [x for x in arr if str(x.get('s') or '') == src_filter]
+        if era == 'pre80':
+            arr = [x for x in arr if 0 < _year_num(x) < 1980]
+        elif era == '80s':
+            arr = [x for x in arr if 1980 <= _year_num(x) < 1990]
+        elif era == '90s':
+            arr = [x for x in arr if 1990 <= _year_num(x) < 2000]
+        elif era == '00s':
+            arr = [x for x in arr if 2000 <= _year_num(x) < 2010]
+        elif era == '10s':
+            arr = [x for x in arr if _year_num(x) >= 2010]
+        if sort == 'year_desc':
+            arr.sort(key=_year_num, reverse=True)
+        elif sort == 'year_asc':
+            arr.sort(key=lambda x: (_year_num(x) == 0, _year_num(x)))
+        elif sort == 'title':
+            arr.sort(key=lambda x: str(x.get('t') or ''))
+        elif tid == 'childhood':
+            pin = ['电脑娃娃', '金甲战士', '喜羊羊与灰太狼', '铠甲勇士', '铠甲勇士刑天', '快乐星球第一部', '快乐星球第二部', '巴啦啦小魔仙']
+            pm = {t: i for i, t in enumerate(pin)}
+            arr.sort(key=lambda x: pm.get(x.get('t'), len(pin)))
         size = 30
         start = (pg - 1) * size
         page = arr[start:start + size]
@@ -655,5 +717,7 @@ if __name__ == '__main__':
     for tid in ['childhood', 'xiaopin', 'war', 'model_opera', 'opera', 'movie', 'action', 'comedy', 'romance', 'tv']:
         cc = sp.categoryContent(tid, 1)
         print(tid, cc['total'], [x['vod_name'] for x in cc['list'][:4]])
+    ff = sp.categoryContent('childhood', 1, extend={'kind': 'anime', 'era': '00s', 'sort': 'year_desc'})
+    print('childhood filter', ff['total'], [x['vod_name'] for x in ff['list'][:4]])
     t = time.time(); r = sp.detailContent(['om0']); print('detail om0 %.2fs' % (time.time()-t), r['list'][0]['vod_name'], r['list'][0]['vod_play_from'], len(r['list'][0]['vod_play_url']))
     t = time.time(); sr = sp.searchContent('沙家浜'); print('search %.2fs' % (time.time()-t), [x['vod_name'] + '/' + x['vod_remarks'] for x in sr['list'][:5]])
