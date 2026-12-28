@@ -1,8 +1,8 @@
 {
   "source": "doubao.json",
-  "version": "auto202612280856",
-  "updateTime": "2026-12-28 08:56 (北京时间)",
-  "checkedAt": "2026-12-28 08:56 (北京时间)",
+  "version": "auto202612281842",
+  "updateTime": "2026-12-28 18:42 (北京时间)",
+  "checkedAt": "2026-12-28 18:43 (北京时间)",
   "total": 161,
   "directOk": 100,
   "cspCount": 60,
@@ -37,16 +37,16 @@
   "jars": [
     {
       "owner": "全局spider",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261227_19fix.jpg",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261228_19fix.jpg",
       "ok": true,
-      "size": 1081517,
+      "size": 1081533,
       "md5ok": true
     },
     {
       "owner": "🐳斗鱼┃直播🐳 · 12-27",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261227_24fix.jpg",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261228_24fix.jpg",
       "ok": true,
-      "size": 1118739,
+      "size": 1118749,
       "md5ok": true
     },
     {
