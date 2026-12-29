@@ -1,39 +1,13 @@
 {
   "source": "doubao.json",
-  "version": "auto202612292024",
-  "updateTime": "2026-12-29 20:24 (北京时间)",
-  "checkedAt": "2026-12-29 20:26 (北京时间)",
+  "version": "auto202612292027",
+  "updateTime": "2026-12-29 20:27 (北京时间)",
+  "checkedAt": "2026-12-29 20:28 (北京时间)",
   "total": 173,
-  "directOk": 102,
+  "directOk": 103,
   "cspCount": 70,
   "failedPriority": [],
-  "failedOther": [
-    {
-      "name": "极限🆑影院",
-      "api": "https://fastlink.cokey.xyz/f/5lO2Fd/%E6%9E%81%E5%BD%B1.js",
-      "reason": "HTTP 567",
-      "attempts": [
-        {
-          "try": 1,
-          "status": 567,
-          "ok": false,
-          "err": ""
-        },
-        {
-          "try": 2,
-          "status": 567,
-          "ok": false,
-          "err": ""
-        },
-        {
-          "try": 3,
-          "status": 567,
-          "ok": false,
-          "err": ""
-        }
-      ]
-    }
-  ],
+  "failedOther": [],
   "jars": [
     {
       "owner": "🐳斗鱼┃直播🐳 · 12-27",
