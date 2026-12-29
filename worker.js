@@ -336,6 +336,26 @@ function xwToken() {
   for (let i = 0; i < b.length; i++) out += b[i].toString(16).padStart(2, '0');
   return out;
 }
+// 内存限流：不写 KV，避免每个请求 put 把免费额度打满；单 isolate 生效，限流失败直接放行
+const xwRlMem = new Map();
+function xwRateLimited(bucket, ip, max, windowMs) {
+  if (!ip) return false;
+  const now = Date.now();
+  const key = bucket + ':' + ip;
+  const cur = xwRlMem.get(key);
+  if (!cur || now >= cur.reset) {
+    xwRlMem.set(key, { n: 1, reset: now + windowMs });
+    if (xwRlMem.size > 10000) {
+      for (const [k, v] of xwRlMem) {
+        if (now >= v.reset) xwRlMem.delete(k);
+      }
+    }
+    return false;
+  }
+  if (cur.n >= max) return true;
+  cur.n++;
+  return false;
+}
 let xwrIdxCache = null;
 let xwrIdxAt = 0;
 async function xwrIndexTouch(env, box, record, now) {
@@ -358,37 +378,39 @@ async function xwRemoteRoute(request, env, url) {
   try {
     if (!env || !env.CFGLOG) return out({ ok: false, error: 'storage_not_bound' }, 500);
     const xip = String(request.headers.get('cf-connecting-ip') || '').trim();
-    if (xip) {
-      const rk = 'xwr_rl:' + xip;
-      const n = parseInt((await env.CFGLOG.get(rk)) || '0', 10) || 0;
-      if (n >= 600) return out({ ok: false, error: 'rate_limited' }, 429);
-      await env.CFGLOG.put(rk, String(n + 1), { expirationTtl: 300 });
-    }
+    if (xip && xwRateLimited('remote', xip, 600, 300000)) return out({ ok: false, error: 'rate_limited' }, 429);
     const path = url.pathname;
     const q = url.searchParams;
     const key = String(q.get('key') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 24);
+    const kvGet = async (k) => {
+      try { return (await env.CFGLOG.get(k)) || ''; } catch (e) { return ''; }
+    };
     const readJson = async (k) => {
-      const t = await env.CFGLOG.get(k);
+      const t = await kvGet(k);
       if (!t) return null;
       try { return JSON.parse(t); } catch (e) { return null; }
     };
     if (path === '/api/xw/remote/setkey') {
       if (request.method !== 'POST') return out({ ok: false, error: 'method_not_allowed' }, 405);
-      const cur = await env.CFGLOG.get('xwr:listkey');
+      const cur = await kvGet('xwr:listkey');
       if (cur) return out({ ok: false, error: 'already_set' }, 403);
       let b = {};
       try { b = (await request.json()) || {}; } catch (e) {}
       const nk = String(b.key || '').trim();
       if (nk.length < 16) return out({ ok: false, error: 'key_too_short' }, 400);
-      await env.CFGLOG.put('xwr:listkey', nk);
+      try {
+        await env.CFGLOG.put('xwr:listkey', nk);
+      } catch (e) {
+        return out({ ok: false, error: 'storage_unavailable', msg: '存储暂时不可用，请稍后重试' }, 503);
+      }
       return out({ ok: true });
     }
     if (path === '/api/xw/remote/list') {
-      const stored = (await env.CFGLOG.get('xwr:listkey')) || '';
+      const stored = await kvGet('xwr:listkey');
       const given = String(q.get('k') || '').trim();
       if (!stored || !given || given !== stored) return out({ ok: false, error: 'forbidden' }, 403);
       let idx = {};
-      try { idx = JSON.parse((await env.CFGLOG.get('xwr:index')) || '{}') || {}; } catch (e) { idx = {}; }
+      try { idx = JSON.parse((await kvGet('xwr:index')) || '{}') || {}; } catch (e) { idx = {}; }
       const items = Object.keys(idx).map(k => idx[k]).filter(Boolean).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 50);
       return out({ ok: true, count: items.length, items });
     }
@@ -411,7 +433,11 @@ async function xwRemoteRoute(request, env, url) {
       const arg = String(b.arg == null ? '' : b.arg).slice(0, 200);
       const id = String(b.id || '').trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 24) || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
       const cmd = { id, action, arg, ts: Date.now() };
-      await env.CFGLOG.put('xwr:cmd:' + key, JSON.stringify(cmd), { expirationTtl: 3600 });
+      try {
+        await env.CFGLOG.put('xwr:cmd:' + key, JSON.stringify(cmd), { expirationTtl: 3600 });
+      } catch (e) {
+        return out({ ok: false, error: 'storage_unavailable', msg: '命令保存暂时不可用，请稍后重试' }, 503);
+      }
       return out({ ok: true, id, cmd });
     }
     if (path === '/api/xw/remote/report') {
@@ -444,7 +470,7 @@ async function xwRemoteRoute(request, env, url) {
         return JSON.stringify({ deviceId: r.deviceId, appVersion: r.appVersion, model: r.model, appVersion2: r.appVersion, state: st2 });
       };
       if (!old || core(old) !== core(record) || (now - (old.ts || 0)) > 600000) {
-        await env.CFGLOG.put('xwr:state:' + box, JSON.stringify(record), { expirationTtl: 172800 });
+        try { await env.CFGLOG.put('xwr:state:' + box, JSON.stringify(record), { expirationTtl: 172800 }); } catch (e) {}
       }
       const cmd = await readJson('xwr:cmd:' + box);
       const ack = String(b.ack || '');
@@ -459,12 +485,7 @@ async function xwRemoteRoute(request, env, url) {
 async function xwLicenseRoute(request, env, url) {
   try {
     const xip = String(request.headers.get('cf-connecting-ip') || '').trim();
-    if (xip && env && env.CFGLOG) {
-      const xk = 'xw_rl:' + xip;
-      const xn = parseInt((await env.CFGLOG.get(xk)) || '0', 10) || 0;
-      if (xn >= 120) return xwJson({ ok: false, error: 'rate_limited', msg: '访问过于频繁，请稍后再试' }, 429);
-      await env.CFGLOG.put(xk, String(xn + 1), { expirationTtl: 300 });
-    }
+    if (xip && xwRateLimited('license', xip, 120, 300000)) return xwJson({ ok: false, error: 'rate_limited', msg: '访问过于频繁，请稍后再试' }, 429);
     let input = {};
     if (request.method === 'POST') {
       const txt = await request.text();
@@ -2364,10 +2385,14 @@ async function handleTaoShare(request, env, url) {
       const ts = Date.now();
       const rnd = Array.from(crypto.getRandomValues(new Uint8Array(6))).map(b => b.toString(16).padStart(2, '0')).join('');
       const id = ts.toString(36) + '-' + rnd;
-      await env.CFGLOG.put('tao:apk:' + id, buf, { metadata: { name: fname, label, pkg, ver, sha, size: buf.byteLength, ts } });
-      const meta = { id, name: fname, label, pkg, ver, sha, size: buf.byteLength, ts, url: 'https://cfg.m2027.icu/taosec/get/' + id };
-      await env.CFGLOG.put('tao:meta:' + id, JSON.stringify(meta));
-      return taoShareJson({ ok: true, id, url: meta.url, size: meta.size });
+      try {
+        await env.CFGLOG.put('tao:apk:' + id, buf, { metadata: { name: fname, label, pkg, ver, sha, size: buf.byteLength, ts } });
+        const meta = { id, name: fname, label, pkg, ver, sha, size: buf.byteLength, ts, url: 'https://cfg.m2027.icu/taosec/get/' + id };
+        await env.CFGLOG.put('tao:meta:' + id, JSON.stringify(meta));
+        return taoShareJson({ ok: true, id, url: meta.url, size: meta.size });
+      } catch (e) {
+        return taoShareJson({ ok: false, error: 'storage_unavailable', msg: '存储暂时不可用，请稍后重试' }, 503);
+      }
     }
     if (url.pathname === '/taosec/list' && request.method === 'GET') {
       if (!taoShareAuth(request, env)) return taoShareJson({ ok: false, error: 'unauthorized' }, 401);
@@ -2759,11 +2784,11 @@ export default {
         const rm = (b && b.url) || '';
         rot.list = list.filter((x) => x !== rm);
         rot.idx = 0;
-        await env.CFGLOG.put('src_rot', JSON.stringify(rot));
+        try { await env.CFGLOG.put('src_rot', JSON.stringify(rot)); } catch (e) { return Response.json({ ok: false, error: 'storage_unavailable' }, { status: 503 }); }
         return Response.json({ ok: true, list: rot.list });
       }
       rot.list = list;
-      await env.CFGLOG.put('src_rot', JSON.stringify(rot));
+      try { await env.CFGLOG.put('src_rot', JSON.stringify(rot)); } catch (e) { return Response.json({ ok: false, error: 'storage_unavailable' }, { status: 503 }); }
       return Response.json({ ok: true, list: rot.list });
     }
     if (url.pathname === '/admin/live/pool') {
