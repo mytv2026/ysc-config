@@ -1,11 +1,11 @@
 {
   "source": "doubao.json",
-  "version": "auto202612281842",
-  "updateTime": "2026-12-28 18:42 (北京时间)",
-  "checkedAt": "2026-12-28 18:43 (北京时间)",
-  "total": 161,
-  "directOk": 100,
-  "cspCount": 60,
+  "version": "auto202612291615",
+  "updateTime": "2026-12-29 16:15 (北京时间)",
+  "checkedAt": "2026-12-29 18:43 (北京时间)",
+  "total": 173,
+  "directOk": 102,
+  "cspCount": 70,
   "failedPriority": [],
   "failedOther": [
     {
@@ -36,24 +36,10 @@
   ],
   "jars": [
     {
-      "owner": "全局spider",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261228_19fix.jpg",
-      "ok": true,
-      "size": 1081533,
-      "md5ok": true
-    },
-    {
       "owner": "🐳斗鱼┃直播🐳 · 12-27",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261228_24fix.jpg",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg",
       "ok": true,
-      "size": 1118749,
-      "md5ok": true
-    },
-    {
-      "owner": "💡布布┃影视 · 内置",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_d095_20261122.png",
-      "ok": true,
-      "size": 1126692,
+      "size": 1117932,
       "md5ok": true
     },
     {
@@ -64,10 +50,24 @@
       "md5ok": true
     },
     {
+      "owner": "💡布布┃影视 · 内置",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_d095_20261122.png",
+      "ok": true,
+      "size": 1126692,
+      "md5ok": true
+    },
+    {
       "owner": "😉┆光鸭┆4K · 12-15",
       "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_fish_20261215.jpg",
       "ok": true,
       "size": 2998750,
+      "md5ok": true
+    },
+    {
+      "owner": "秒扫 4K",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/spider3_fn_20261229.jar",
+      "ok": true,
+      "size": 672014,
       "md5ok": true
     },
     {
