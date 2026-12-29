@@ -336,6 +336,92 @@ function xwToken() {
   for (let i = 0; i < b.length; i++) out += b[i].toString(16).padStart(2, '0');
   return out;
 }
+async function xwRemoteRoute(request, env, url) {
+  const out = (obj, status) => new Response(JSON.stringify(obj), {
+    status: status || 200,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' }
+  });
+  if (request.method === 'OPTIONS') return out({ ok: true });
+  try {
+    if (!env || !env.CFGLOG) return out({ ok: false, error: 'storage_not_bound' }, 500);
+    const xip = String(request.headers.get('cf-connecting-ip') || '').trim();
+    if (xip) {
+      const rk = 'xwr_rl:' + xip;
+      const n = parseInt((await env.CFGLOG.get(rk)) || '0', 10) || 0;
+      if (n >= 600) return out({ ok: false, error: 'rate_limited' }, 429);
+      await env.CFGLOG.put(rk, String(n + 1), { expirationTtl: 300 });
+    }
+    const path = url.pathname;
+    const q = url.searchParams;
+    const key = String(q.get('key') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 24);
+    const readJson = async (k) => {
+      const t = await env.CFGLOG.get(k);
+      if (!t) return null;
+      try { return JSON.parse(t); } catch (e) { return null; }
+    };
+    if (path === '/api/xw/remote/status') {
+      if (!key) return out({ ok: false, error: 'key_required' }, 400);
+      const st = await readJson('xwr:state:' + key);
+      if (!st) return out({ ok: false, error: 'not_found' }, 404);
+      const cmd = await readJson('xwr:cmd:' + key);
+      return out({ ok: true, state: st, cmd: cmd || null });
+    }
+    if (path === '/api/xw/remote/cmd') {
+      if (request.method !== 'POST') return out({ ok: false, error: 'method_not_allowed' }, 405);
+      if (!key) return out({ ok: false, error: 'key_required' }, 400);
+      const st = await readJson('xwr:state:' + key);
+      if (!st) return out({ ok: false, error: 'device_not_found' }, 404);
+      let b = {};
+      try { b = (await request.json()) || {}; } catch (e) {}
+      const action = String(b.action || '').trim().toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 32);
+      if (!action) return out({ ok: false, error: 'action_required' }, 400);
+      const arg = String(b.arg == null ? '' : b.arg).slice(0, 200);
+      const id = String(b.id || '').trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 24) || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+      const cmd = { id, action, arg, ts: Date.now() };
+      await env.CFGLOG.put('xwr:cmd:' + key, JSON.stringify(cmd), { expirationTtl: 3600 });
+      return out({ ok: true, id, cmd });
+    }
+    if (path === '/api/xw/remote/report') {
+      if (request.method !== 'POST') return out({ ok: false, error: 'method_not_allowed' }, 405);
+      const cl = Number(request.headers.get('content-length') || 0);
+      if (cl > 24576) return out({ ok: false, error: 'too_large' }, 413);
+      let b = null;
+      try { b = await request.json(); } catch (e) { return out({ ok: false, error: 'bad_json' }, 400); }
+      if (!b || typeof b !== 'object') return out({ ok: false, error: 'bad_body' }, 400);
+      const box = String(b.box || b.key || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 24);
+      if (!box) return out({ ok: false, error: 'box_required' }, 400);
+      const st = (b.state && typeof b.state === 'object') ? b.state : {};
+      const now = Date.now();
+      const record = {
+        box,
+        deviceId: String(b.deviceId || '').slice(0, 96),
+        name: String(b.name || '').slice(0, 80),
+        model: String(b.model || '').slice(0, 80),
+        android: String(b.android || '').slice(0, 30),
+        appVersion: String(b.appVersion || '').slice(0, 30),
+        state: st,
+        ts: now
+      };
+      const old = await readJson('xwr:state:' + box);
+      const core = (r) => {
+        if (!r) return '';
+        const st2 = Object.assign({}, r.state || {});
+        delete st2.positionSec;
+        return JSON.stringify({ deviceId: r.deviceId, appVersion: r.appVersion, model: r.model, appVersion2: r.appVersion, state: st2 });
+      };
+      if (!old || core(old) !== core(record) || (now - (old.ts || 0)) > 600000) {
+        await env.CFGLOG.put('xwr:state:' + box, JSON.stringify(record), { expirationTtl: 172800 });
+      }
+      const cmd = await readJson('xwr:cmd:' + box);
+      const ack = String(b.ack || '');
+      return out({ ok: true, box, cmd: (cmd && cmd.id && cmd.id !== ack) ? cmd : null });
+    }
+    return out({ ok: false, error: 'not_found' }, 404);
+  } catch (e) {
+    return out({ ok: false, error: 'server_error' }, 500);
+  }
+}
+
 async function xwLicenseRoute(request, env, url) {
   try {
     const xip = String(request.headers.get('cf-connecting-ip') || '').trim();
@@ -2523,6 +2609,9 @@ export default {
     if (__guard) return __guard;
     if (url.pathname === '/api/xw/activate' || url.pathname === '/api/xw/check') {
       return await xwLicenseRoute(request, env, url);
+    }
+    if (url.pathname.startsWith('/api/xw/remote/')) {
+      return await xwRemoteRoute(request, env, url);
     }
     // 已关闭的测试入口：主分支与历史提交快照统一 410，避免旧快照继续泄露配置
     let __testPath = url.pathname.replace(/\/\.\//g, '/').replace(/\/+/g, '/');
