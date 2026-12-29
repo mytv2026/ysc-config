@@ -1,49 +1,30 @@
 {
   "source": "doubao.json",
-  "version": "auto202612292027",
-  "updateTime": "2026-12-29 20:27 (北京时间)",
-  "checkedAt": "2026-12-30 01:01 (北京时间)",
+  "version": "auto202612300131",
+  "updateTime": "2026-12-30 01:31 (北京时间)",
+  "checkedAt": "2026-12-30 02:01 (北京时间)",
   "total": 173,
-  "directOk": 102,
+  "directOk": 103,
   "cspCount": 70,
   "failedPriority": [],
-  "failedOther": [
-    {
-      "name": "红果 · 外部",
-      "api": "https://meow.668yun.top/api/s/75EKQrnPG4inVvDlqfph3ygaFWsZdMv5/%E7%BA%A2%E6%9E%9C.py",
-      "reason": "HTTP 0 fetch failed",
-      "attempts": [
-        {
-          "try": 1,
-          "status": 522,
-          "ok": false,
-          "err": ""
-        },
-        {
-          "try": 2,
-          "status": 522,
-          "ok": false,
-          "err": ""
-        },
-        {
-          "try": 3,
-          "status": 0,
-          "ok": false,
-          "err": "fetch failed"
-        }
-      ]
-    }
-  ],
+  "failedOther": [],
   "jars": [
     {
-      "owner": "🐳斗鱼┃直播🐳 · 12-27",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg",
+      "owner": "全局spider",
+      "url": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg",
       "ok": true,
       "size": 1117932,
       "md5ok": true
     },
     {
       "owner": "🐲配置｜中心 · 内置",
+      "url": "http://oss4liview.moji.com/thd_file/2026/12/24/8c3038c1f362ca21a4420512ef464c4d.jpg",
+      "ok": true,
+      "size": 1117932,
+      "md5ok": true
+    },
+    {
+      "owner": "🌞橘汁 · 12-27",
       "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261227.jpg",
       "ok": true,
       "size": 7519666,
