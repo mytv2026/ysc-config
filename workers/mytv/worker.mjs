@@ -1054,8 +1054,8 @@ async function boxReadJson(request, limit = 6 * 1024 * 1024) {
 }
 
 async function boxAuth(request, env, id) {
-  if (!env.RADAR || !boxIdOk(id)) return null;
-  const dev = await env.RADAR.get('box:dev:' + id, 'json');
+  if ((!env.RADAR && !env.DB) || !boxIdOk(id)) return null;
+  const dev = await boxStoreGetJson(env, 'box:dev:' + id);
   if (!dev || !dev.token) return null;
   const ah = request.headers.get('authorization') || '';
   const m = ah.match(/^Bearer\s+(.+)$/i);
@@ -1091,6 +1091,50 @@ function boxUnchanged(oldObj, newObj) {
   return !!(oldObj && oldObj.receivedAt) && boxStableJson(boxComparable(oldObj)) === boxStableJson(boxComparable(newObj));
 }
 
+// 盒子状态主存 D1 meta 表，KV 仅做旧数据兼容与兜底，避免 KV 每日写额度耗尽拖垮盒子接口
+async function boxStoreGetJson(env, key) {
+  if (!env) return null;
+  if (env.DB) {
+    try {
+      const row = await env.DB.prepare('SELECT v FROM meta WHERE k = ?').bind(key).first();
+      if (row && row.v != null) {
+        try { return JSON.parse(row.v); } catch (e) {}
+      }
+    } catch (e) {}
+  }
+  if (env.RADAR) {
+    try { return await env.RADAR.get(key, 'json'); } catch (e) {}
+  }
+  return null;
+}
+async function boxStorePutJson(env, key, value, opts) {
+  if (!env) return false;
+  const json = JSON.stringify(value);
+  if (env.DB) {
+    try {
+      await env.DB.prepare('INSERT INTO meta(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v').bind(key, json).run();
+      return true;
+    } catch (e) {}
+  }
+  if (env.RADAR) {
+    try { await env.RADAR.put(key, json, opts || {}); return true; } catch (e) {}
+  }
+  return false;
+}
+async function boxStoreDelete(env, key) {
+  if (!env) return;
+  if (env.DB) {
+    try { await env.DB.prepare('DELETE FROM meta WHERE k = ?').bind(key).run(); } catch (e) {}
+  }
+  if (env.RADAR) {
+    try { await env.RADAR.delete(key); } catch (e) {}
+  }
+}
+async function boxKvPut(env, key, value, opts) {
+  if (!env || !env.RADAR) return false;
+  try { await env.RADAR.put(key, value, opts || {}); return true; } catch (e) { return false; }
+}
+
 // ===== TV files -> phone transfer (KV chunk storage) =====
 const BOX_DEVICE_FALLBACK = ['live592791890add65_2e36be','live00000000000000_c27a00','livecc764b43b903c2_31d157','live1936a52fe9f965_e1993f','live65f52b293e19dc_04acc2','live2acd4123a7f323_8888aa'];
 const BOX_KEEP_IDS = new Set(['live592791890add65_2e36be']);
@@ -1121,26 +1165,26 @@ function boxFilePublic(m) {
 }
 async function boxIdxAdd(env, key, id, max = 300) {
   try {
-    let a = await env.RADAR.get(key, 'json');
+    let a = await boxStoreGetJson(env, key);
     if (!Array.isArray(a)) a = [];
     a = a.filter(x => x !== id);
     a.push(id);
     if (a.length > max) a = a.slice(-max);
-    await env.RADAR.put(key, JSON.stringify(a));
+    await boxStorePutJson(env, key, a);
   } catch (e) {}
 }
 async function boxIdxRemove(env, key, id) {
   try {
-    let a = await env.RADAR.get(key, 'json');
+    let a = await boxStoreGetJson(env, key);
     if (!Array.isArray(a)) return;
     a = a.filter(x => x !== id);
-    await env.RADAR.put(key, JSON.stringify(a));
+    await boxStorePutJson(env, key, a);
   } catch (e) {}
 }
 async function boxListFileMeta(env, deviceId) {
-  let ids = [];
-  try { ids = (await env.RADAR.get('box:fileidx', 'json')) || []; } catch (e) {}
+  let ids = await boxStoreGetJson(env, 'box:fileidx');
   if (!Array.isArray(ids)) ids = [];
+  if (!env.RADAR) return [];
   const metas = await Promise.all(ids.slice().reverse().map(id => env.RADAR.get('box:file:' + id, 'json').catch(() => null)));
   let arr = metas.filter(m => m && m.id && (!deviceId || m.deviceId === deviceId));
   arr.sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
@@ -1148,10 +1192,10 @@ async function boxListFileMeta(env, deviceId) {
 }
 async function boxDeleteFile(env, id) {
   let meta = null;
-  try { meta = await env.RADAR.get('box:file:' + id, 'json'); } catch (e) {}
+  try { meta = env.RADAR ? await env.RADAR.get('box:file:' + id, 'json') : null; } catch (e) {}
   const chunks = meta && Number(meta.chunks) || 0;
-  for (let n = 0; n < chunks; n++) { try { await env.RADAR.delete('box:file:' + id + ':c:' + n); } catch (e) {} }
-  try { await env.RADAR.delete('box:file:' + id); } catch (e) {}
+  for (let n = 0; n < chunks; n++) { try { if (env.RADAR) await env.RADAR.delete('box:file:' + id + ':c:' + n); } catch (e) {} }
+  try { if (env.RADAR) await env.RADAR.delete('box:file:' + id); } catch (e) {}
   await boxIdxRemove(env, 'box:fileidx', id);
 }
 const BOX_ADMIN_HTML = String.raw`<!doctype html>
@@ -1378,7 +1422,7 @@ async function handleBoxRequest(request, env, url) {
     });
   }
   if (!url.pathname.startsWith('/box/')) return null;
-  if (!env.RADAR) return boxJson({ ok: false, error: 'kv_not_bound' }, 500);
+  if (!env.RADAR && !env.DB) return boxJson({ ok: false, error: 'storage_not_bound' }, 500);
 
   try {
     if (url.pathname.startsWith('/box/file/') && (request.method === 'GET' || request.method === 'HEAD')) {
@@ -1431,7 +1475,7 @@ async function handleBoxRequest(request, env, url) {
         size, chunks, chunkSize: BOX_FILE_CHUNK, status: 'uploading',
         ts: Date.now(), readyAt: 0, dlToken: boxRandHex(16), error: ''
       };
-      await env.RADAR.put('box:file:' + id, JSON.stringify(meta), { expirationTtl: BOX_FILE_TTL });
+      if (!(await boxKvPut(env, 'box:file:' + id, JSON.stringify(meta), { expirationTtl: BOX_FILE_TTL }))) return boxJson({ ok: false, error: 'storage_unavailable' }, 503);
       await boxIdxAdd(env, 'box:fileidx', id, 300);
       return boxJson({ ok: true, id, chunks, chunkSize: BOX_FILE_CHUNK });
     }
@@ -1450,7 +1494,7 @@ async function handleBoxRequest(request, env, url) {
       if (clen > BOX_FILE_CHUNK + 4096) return boxJson({ ok: false, error: 'too_large' }, 413);
       const buf = await request.arrayBuffer();
       if (!buf || buf.byteLength <= 0 || buf.byteLength > BOX_FILE_CHUNK) return boxJson({ ok: false, error: 'bad_chunk_size' }, 413);
-      await env.RADAR.put('box:file:' + id + ':c:' + n, buf, { expirationTtl: BOX_FILE_TTL });
+      if (!(await boxKvPut(env, 'box:file:' + id + ':c:' + n, buf, { expirationTtl: BOX_FILE_TTL }))) return boxJson({ ok: false, error: 'storage_unavailable' }, 503);
       return boxJson({ ok: true, n, bytes: buf.byteLength });
     }
 
@@ -1465,7 +1509,7 @@ async function handleBoxRequest(request, env, url) {
       const meta = await env.RADAR.get('box:file:' + id, 'json');
       if (!meta || meta.deviceId !== did) return boxJson({ ok: false, error: 'not_found' }, 404);
       meta.status = 'ready'; meta.readyAt = Date.now(); meta.error = '';
-      await env.RADAR.put('box:file:' + id, JSON.stringify(meta), { expirationTtl: BOX_FILE_TTL });
+      if (!(await boxKvPut(env, 'box:file:' + id, JSON.stringify(meta), { expirationTtl: BOX_FILE_TTL }))) return boxJson({ ok: false, error: 'storage_unavailable' }, 503);
       return boxJson({ ok: true, id, dlUrl: '/box/file/' + id + '?t=' + meta.dlToken, chunks: meta.chunks });
     }
 
@@ -1480,7 +1524,7 @@ async function handleBoxRequest(request, env, url) {
       const meta = await env.RADAR.get('box:file:' + id, 'json');
       if (!meta || meta.deviceId !== did) return boxJson({ ok: false, error: 'not_found' }, 404);
       meta.status = 'failed'; meta.error = boxSafeStr(data.msg || 'upload_failed', 300);
-      await env.RADAR.put('box:file:' + id, JSON.stringify(meta), { expirationTtl: BOX_FILE_TTL });
+      if (!(await boxKvPut(env, 'box:file:' + id, JSON.stringify(meta), { expirationTtl: BOX_FILE_TTL }))) return boxJson({ ok: false, error: 'storage_unavailable' }, 503);
       return boxJson({ ok: true });
     }
 
@@ -1498,7 +1542,8 @@ async function handleBoxRequest(request, env, url) {
         if (!p.startsWith('/sdcard/') && !p.startsWith('/storage/emulated/0/')) continue;
         files.push({ path: p, name: boxSafeStr(f.name || p.split('/').pop(), 180), size: Number(f.size) || 0, mtime: Number(f.mtime) || 0 });
       }
-      await env.RADAR.put('box:tvfiles:' + did, JSON.stringify({ deviceId: did, ts: Date.now(), files }), { expirationTtl: 7 * 86400 });
+      const ok = await boxStorePutJson(env, 'box:tvfiles:' + did, { deviceId: did, ts: Date.now(), files }, { expirationTtl: 7 * 86400 });
+      if (!ok) return boxJson({ ok: false, error: 'storage_unavailable' }, 503);
       return boxJson({ ok: true, count: files.length });
     }
 
@@ -1524,9 +1569,10 @@ async function handleBoxRequest(request, env, url) {
       };
       const client = boxSafeStr(data.client, 40);
       if (client) dev.client = client;
-      await env.RADAR.put('box:dev:' + id, JSON.stringify(dev), { expirationTtl: BOX_TTL });
+      const devOk = await boxStorePutJson(env, 'box:dev:' + id, dev, { expirationTtl: BOX_TTL });
+      if (!devOk) return boxJson({ ok: false, error: 'storage_unavailable' }, 503);
       let oldMeta = {};
-      try { oldMeta = (await env.RADAR.get('box:meta:' + id, 'json')) || {}; } catch (e) {}
+      oldMeta = (await boxStoreGetJson(env, 'box:meta:' + id)) || {};
       const meta = Object.assign({}, oldMeta, {
         id, model: dev.model, brand: dev.brand, android: dev.android, sdk: dev.sdk, root: dev.root,
         firstSeen: dev.firstSeen || now, lastSeen: now,
@@ -1537,7 +1583,8 @@ async function handleBoxRequest(request, env, url) {
         highUploadCount: Number(oldMeta.highUploadCount) || 0
       });
       if (client) meta.client = client;
-      await env.RADAR.put('box:meta:' + id, JSON.stringify(meta), { expirationTtl: BOX_TTL });
+      const metaOk = await boxStorePutJson(env, 'box:meta:' + id, meta, { expirationTtl: BOX_TTL });
+      if (!metaOk) return boxJson({ ok: false, error: 'storage_unavailable' }, 503);
       await boxIdxAdd(env, 'box:devids', id, 200);
       return boxJson({ ok: true, token, pollSec: 8 });
     }
@@ -1550,14 +1597,14 @@ async function handleBoxRequest(request, env, url) {
       if (!dev) return boxJson({ ok: false, error: 'unauthorized' }, 401);
       const now = Date.now();
       let oldReport = {}, oldMeta = {};
-      try { oldReport = (await env.RADAR.get('box:report:' + id, 'json')) || {}; } catch (e) {}
-      try { oldMeta = (await env.RADAR.get('box:meta:' + id, 'json')) || {}; } catch (e) {}
+      oldReport = (await boxStoreGetJson(env, 'box:report:' + id)) || {};
+      oldMeta = (await boxStoreGetJson(env, 'box:meta:' + id)) || {};
       const report = Object.assign({}, data, { deviceId: id, receivedAt: now });
       const lastStored = Math.max(Number(oldMeta.lastSeen) || 0, Number(oldReport.receivedAt) || 0);
       if ((lastStored && now - lastStored < BOX_WRITE_INTERVAL_MS) || boxUnchanged(oldReport, report)) {
         return boxJson({ ok: true, nextScanSec: 600 });
       }
-      await env.RADAR.put('box:report:' + id, JSON.stringify(report), { expirationTtl: BOX_TTL });
+      const reportOk = await boxStorePutJson(env, 'box:report:' + id, report, { expirationTtl: BOX_TTL });
       const s = data.summary || {};
       const meta = {
         id,
@@ -1577,7 +1624,8 @@ async function handleBoxRequest(request, env, url) {
         runningCount: Number(s.runningCount) || 0,
         ip: boxSafeStr(request.headers.get('cf-connecting-ip'), 64)
       };
-      await env.RADAR.put('box:meta:' + id, JSON.stringify(meta), { expirationTtl: BOX_TTL });
+      const metaOk = await boxStorePutJson(env, 'box:meta:' + id, meta, { expirationTtl: BOX_TTL });
+      if (!reportOk && !metaOk) return boxJson({ ok: false, error: 'storage_unavailable' }, 503);
       return boxJson({ ok: true, nextScanSec: 600 });
     }
 
@@ -1605,8 +1653,8 @@ async function handleBoxRequest(request, env, url) {
       const thirdPartyCount = apps.filter(a => !a.isSystem).length;
       const isRoot = data.root !== undefined ? !!data.root : !!dev.root;
       let oldReport = {}, oldMeta = {};
-      try { oldReport = (await env.RADAR.get('box:report:' + id, 'json')) || {}; } catch (e) {}
-      try { oldMeta = (await env.RADAR.get('box:meta:' + id, 'json')) || {}; } catch (e) {}
+      oldReport = (await boxStoreGetJson(env, 'box:report:' + id)) || {};
+      oldMeta = (await boxStoreGetJson(env, 'box:meta:' + id)) || {};
       const oldSummary = oldReport.summary || {};
       const report = Object.assign({}, oldReport, {
         deviceId: id,
@@ -1622,14 +1670,15 @@ async function handleBoxRequest(request, env, url) {
       if ((lastStored && now - lastStored < BOX_WRITE_INTERVAL_MS) || boxUnchanged(oldReport, report)) {
         return boxJson({ ok: true, count: apps.length });
       }
-      await env.RADAR.put('box:report:' + id, JSON.stringify(report), { expirationTtl: BOX_TTL });
+      const reportOk = await boxStorePutJson(env, 'box:report:' + id, report, { expirationTtl: BOX_TTL });
       const meta = Object.assign({}, oldMeta, {
         id, model: dev.model, brand: dev.brand, android: dev.android, sdk: dev.sdk, root: isRoot,
         firstSeen: dev.firstSeen || oldMeta.firstSeen || now, lastSeen: now, reportTs: now,
         appCount: apps.length, thirdPartyCount,
         client: dev.client || oldMeta.client || 'mytv_live'
       });
-      await env.RADAR.put('box:meta:' + id, JSON.stringify(meta), { expirationTtl: BOX_TTL });
+      const metaOk = await boxStorePutJson(env, 'box:meta:' + id, meta, { expirationTtl: BOX_TTL });
+      if (!reportOk && !metaOk) return boxJson({ ok: false, error: 'storage_unavailable' }, 503);
       return boxJson({ ok: true, count: apps.length });
     }
 
@@ -1640,12 +1689,12 @@ async function handleBoxRequest(request, env, url) {
       const nowSeen = Date.now();
       if (!dev.lastSeen || nowSeen - dev.lastSeen > BOX_WRITE_INTERVAL_MS) {
         dev.lastSeen = nowSeen;
-        try { await env.RADAR.put('box:dev:' + id, JSON.stringify(dev), { expirationTtl: BOX_TTL }); } catch (e) {}
+        await boxStorePutJson(env, 'box:dev:' + id, dev, { expirationTtl: BOX_TTL });
       }
       let cmds = [];
-      try { cmds = (await env.RADAR.get('box:cmd:' + id, 'json')) || []; } catch (e) {}
+      cmds = (await boxStoreGetJson(env, 'box:cmd:' + id)) || [];
       if (Array.isArray(cmds) && cmds.length) {
-        await env.RADAR.delete('box:cmd:' + id);
+        await boxStoreDelete(env, 'box:cmd:' + id);
         return boxJson({ ok: true, commands: cmds.slice(0, 20) });
       }
       return boxJson({ ok: true, commands: [] });
@@ -1658,7 +1707,7 @@ async function handleBoxRequest(request, env, url) {
       const dev = await boxAuth(request, env, id);
       if (!dev) return boxJson({ ok: false, error: 'unauthorized' }, 401);
       let acks = [];
-      try { acks = (await env.RADAR.get('box:ack:' + id, 'json')) || []; } catch (e) {}
+      acks = (await boxStoreGetJson(env, 'box:ack:' + id)) || [];
       if (!Array.isArray(acks)) acks = [];
       acks.push({
         id: boxSafeStr(data.id, 64),
@@ -1668,7 +1717,8 @@ async function handleBoxRequest(request, env, url) {
         ts: Number(data.ts) || Date.now()
       });
       if (acks.length > 30) acks = acks.slice(-30);
-      await env.RADAR.put('box:ack:' + id, JSON.stringify(acks), { expirationTtl: 30 * 86400 });
+      const ackOk = await boxStorePutJson(env, 'box:ack:' + id, acks, { expirationTtl: 30 * 86400 });
+      if (!ackOk) return boxJson({ ok: false, error: 'storage_unavailable' }, 503);
       return boxJson({ ok: true });
     }
 
@@ -1677,14 +1727,13 @@ async function handleBoxRequest(request, env, url) {
 
       if (url.pathname === '/box/admin/devices' && request.method === 'GET') {
         let ids = [];
-        try { ids = (await env.RADAR.get('box:devids', 'json')) || []; } catch (e) {}
+        ids = (await boxStoreGetJson(env, 'box:devids')) || [];
         if (!Array.isArray(ids)) ids = [];
         const allIds = Array.from(new Set(ids.concat(BOX_DEVICE_FALLBACK)));
         const devices = (await Promise.all(allIds.map(async id => {
-          const m = await env.RADAR.get('box:meta:' + id, 'json').catch(() => null);
+          const m = await boxStoreGetJson(env, 'box:meta:' + id);
           if (!m) return null;
-          let d = null;
-          try { d = await env.RADAR.get('box:dev:' + id, 'json'); } catch (e) {}
+          const d = await boxStoreGetJson(env, 'box:dev:' + id);
           if (d && d.lastSeen && Number(d.lastSeen) > Number(m.lastSeen || 0)) m.lastSeen = d.lastSeen;
           return m;
         }))).filter(Boolean).sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
@@ -1693,9 +1742,9 @@ async function handleBoxRequest(request, env, url) {
       if (url.pathname === '/box/admin/report' && request.method === 'GET') {
         const id = boxSafeStr(url.searchParams.get('id') || '', 64);
         if (!boxIdOk(id)) return boxJson({ ok: false, error: 'bad_device_id' }, 400);
-        const report = await env.RADAR.get('box:report:' + id, 'json');
+        const report = await boxStoreGetJson(env, 'box:report:' + id);
         let acks = [];
-        try { acks = (await env.RADAR.get('box:ack:' + id, 'json')) || []; } catch (e) {}
+        acks = (await boxStoreGetJson(env, 'box:ack:' + id)) || [];
         if (!report) return boxJson({ ok: false, error: 'no_report' }, 404);
         return boxJson({ ok: true, report, acks: Array.isArray(acks) ? acks.slice(-20) : [] });
       }
@@ -1704,14 +1753,14 @@ async function handleBoxRequest(request, env, url) {
         const id = boxSafeStr(url.searchParams.get('id') || '', 64);
         if (!boxIdOk(id)) return boxJson({ ok: false, error: 'bad_device_id' }, 400);
         let acks = [];
-        try { acks = (await env.RADAR.get('box:ack:' + id, 'json')) || []; } catch (e) {}
+        acks = (await boxStoreGetJson(env, 'box:ack:' + id)) || [];
         return boxJson({ ok: true, acks: Array.isArray(acks) ? acks.slice(-10) : [] });
       }
 
       if (url.pathname === '/box/admin/tvfiles' && request.method === 'GET') {
         const id = boxSafeStr(url.searchParams.get('id') || '', 64);
         if (!boxIdOk(id)) return boxJson({ ok: false, error: 'bad_device_id' }, 400);
-        const obj = await env.RADAR.get('box:tvfiles:' + id, 'json').catch(() => null);
+        const obj = await boxStoreGetJson(env, 'box:tvfiles:' + id);
         return boxJson({ ok: true, ts: obj && obj.ts || 0, files: obj && Array.isArray(obj.files) ? obj.files : [] });
       }
 
@@ -1736,7 +1785,7 @@ async function handleBoxRequest(request, env, url) {
         const id = boxSafeStr(data.id, 64);
         if (!boxIdOk(id)) return boxJson({ ok: false, error: 'bad_device_id' }, 400);
         const keys = ['box:dev:', 'box:meta:', 'box:report:', 'box:ack:', 'box:cmd:', 'box:tvfiles:', 'box:block:'];
-        for (const p of keys) { try { await env.RADAR.delete(p + id); } catch (e) {} }
+        for (const p of keys) { await boxStoreDelete(env, p + id); }
         await boxIdxRemove(env, 'box:devids', id);
         try { const metas = await boxListFileMeta(env, id); for (const m of metas) { try { await boxDeleteFile(env, m.id); } catch (e) {} } } catch (e) {}
         return boxJson({ ok: true });
@@ -1757,15 +1806,16 @@ async function handleBoxRequest(request, env, url) {
         if (type === 'export_apk' && !/^[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)+$/.test(arg)) return boxJson({ ok: false, error: 'bad_package' }, 400);
         if (type === 'export_path' && (!(arg.startsWith('/sdcard/') || arg.startsWith('/storage/emulated/0/')) || arg.indexOf('..') >= 0)) return boxJson({ ok: false, error: 'bad_path' }, 400);
         if (type === 'download_url' && (!/^https?:\/\/[^\s]+$/i.test(arg) || arg.length > 1200)) return boxJson({ ok: false, error: 'bad_url' }, 400);
-        const dev = await env.RADAR.get('box:dev:' + id, 'json');
+        const dev = await boxStoreGetJson(env, 'box:dev:' + id);
         if (!dev) return boxJson({ ok: false, error: 'no_device' }, 404);
         let cmds = [];
-        try { cmds = (await env.RADAR.get('box:cmd:' + id, 'json')) || []; } catch (e) {}
+        cmds = (await boxStoreGetJson(env, 'box:cmd:' + id)) || [];
         if (!Array.isArray(cmds)) cmds = [];
         const cmd = { id: crypto.randomUUID(), type, arg, at: Date.now() };
         cmds.push(cmd);
         if (cmds.length > 20) cmds = cmds.slice(-20);
-        await env.RADAR.put('box:cmd:' + id, JSON.stringify(cmds), { expirationTtl: 7 * 86400 });
+        const cmdOk = await boxStorePutJson(env, 'box:cmd:' + id, cmds, { expirationTtl: 7 * 86400 });
+        if (!cmdOk) return boxJson({ ok: false, error: 'storage_unavailable' }, 503);
         return boxJson({ ok: true, command: cmd });
       }
     }

@@ -7,3 +7,8 @@ keep_vars = true
 [[kv_namespaces]]
 binding = "RADAR"
 id = "4e4d22efb6364de2a330789612794cc3"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "DB"
+database_id = "95b1a2d0-204b-4f82-b5aa-dfb452e4375a"
