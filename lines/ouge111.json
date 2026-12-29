@@ -23,7 +23,6 @@
       "key": "config",
       "name": "🐲配置｜中心",
       "type": 3,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261117.jpg;md5;b18f7557c71aadb6940634372f8be59a",
       "api": "csp_Config",
       "searchable": 0
     },
@@ -34,7 +33,6 @@
       "api": "csp_Config",
       "searchable": 0,
       "changeable": 0,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png;md5;48781e447d9b36b1c2987524bcb4fabd",
       "style": {
         "type": "rect",
         "ratio": 1.597
@@ -59,7 +57,6 @@
       "quickSearch": 1,
       "filterable": 1,
       "changeable": 1,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png;md5;48781e447d9b36b1c2987524bcb4fabd",
       "ext": "{\"site\":[\"https://ogkk.nxog.eu.org\",\"https://ogk0.nxog.eu.org\",\"https://ogkk.nxog.fun\",\"https://ogkk.430520.xyz\",\"https://ogwo.nxog.eu.org\"]}"
     },
     {
@@ -503,7 +500,6 @@
       "key": "养生堂",
       "name": "🧿养生｜知识",
       "type": 3,
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261024.jpg;md5;4d860d06ec233dbcb891b76055f099d5",
       "api": "csp_XBPQ",
       "ext": "https://cdn.jsdmirror.com/gh/ouhaibo1980/tvbox2@main/XBPQ/养生堂.json",
       "style": {
@@ -523,7 +519,6 @@
       "name": "🧿VIP｜影视",
       "type": 3,
       "api": "csp_XBPQ",
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261024.jpg;md5;4d860d06ec233dbcb891b76055f099d5",
       "ext": "{\"副标题\":\"欧歌专属\",\"请求头\":\"User-Agent$MOBILE_UA\",\"编码\":\"UTF-8\",\"分类url\":\"https://www.vipdy.vip/;;!H\"}"
     },
     {
@@ -531,7 +526,6 @@
       "name": "🧿先生｜影视",
       "type": 3,
       "api": "csp_XBPQ",
-      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261024.jpg;md5;4d860d06ec233dbcb891b76055f099d5",
       "ext": "{\"副标题\":\"欧歌专属\",\"请求头\":\"User-Agent$MOBILE_UA\",\"编码\":\"UTF-8\",\"分类url\":\"https://silidm.com/;;!H\"}"
     },
     {
