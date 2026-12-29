@@ -359,6 +359,26 @@ async function xwRemoteRoute(request, env, url) {
       if (!t) return null;
       try { return JSON.parse(t); } catch (e) { return null; }
     };
+    if (path === '/api/xw/remote/setkey') {
+      if (request.method !== 'POST') return out({ ok: false, error: 'method_not_allowed' }, 405);
+      const cur = await env.CFGLOG.get('xwr:listkey');
+      if (cur) return out({ ok: false, error: 'already_set' }, 403);
+      let b = {};
+      try { b = (await request.json()) || {}; } catch (e) {}
+      const nk = String(b.key || '').trim();
+      if (nk.length < 16) return out({ ok: false, error: 'key_too_short' }, 400);
+      await env.CFGLOG.put('xwr:listkey', nk);
+      return out({ ok: true });
+    }
+    if (path === '/api/xw/remote/list') {
+      const stored = (await env.CFGLOG.get('xwr:listkey')) || '';
+      const given = String(q.get('k') || '').trim();
+      if (!stored || !given || given !== stored) return out({ ok: false, error: 'forbidden' }, 403);
+      let idx = {};
+      try { idx = JSON.parse((await env.CFGLOG.get('xwr:index')) || '{}') || {}; } catch (e) { idx = {}; }
+      const items = Object.keys(idx).map(k => idx[k]).filter(Boolean).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 50);
+      return out({ ok: true, count: items.length, items });
+    }
     if (path === '/api/xw/remote/status') {
       if (!key) return out({ ok: false, error: 'key_required' }, 400);
       const st = await readJson('xwr:state:' + key);
@@ -411,6 +431,13 @@ async function xwRemoteRoute(request, env, url) {
       };
       if (!old || core(old) !== core(record) || (now - (old.ts || 0)) > 600000) {
         await env.CFGLOG.put('xwr:state:' + box, JSON.stringify(record), { expirationTtl: 172800 });
+        try {
+          let idx = {};
+          const it = await env.CFGLOG.get('xwr:index');
+          if (it) { try { idx = JSON.parse(it) || {}; } catch (e2) { idx = {}; } }
+          idx[box] = { box, name: record.name, model: record.model, appVersion: record.appVersion, android: record.android, ts: now };
+          await env.CFGLOG.put('xwr:index', JSON.stringify(idx), { expirationTtl: 604800 });
+        } catch (e3) {}
       }
       const cmd = await readJson('xwr:cmd:' + box);
       const ack = String(b.ack || '');
