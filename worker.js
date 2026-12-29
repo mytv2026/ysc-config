@@ -356,6 +356,32 @@ function xwRateLimited(bucket, ip, max, windowMs) {
   cur.n++;
   return false;
 }
+const XW_CMD_TTL = 3600 * 1000;
+async function xwMetaPut(env, key, value) {
+  if (!env || !env.DB) return false;
+  try {
+    await env.DB.prepare('INSERT INTO meta(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v').bind(key, String(value)).run();
+    return true;
+  } catch (e) { return false; }
+}
+async function xwMetaGet(env, key) {
+  if (!env || !env.DB) return '';
+  try {
+    const row = await env.DB.prepare('SELECT v FROM meta WHERE k = ?').bind(key).first();
+    return (row && row.v != null) ? String(row.v) : '';
+  } catch (e) { return ''; }
+}
+async function xwMetaJson(env, key) {
+  const t = await xwMetaGet(env, key);
+  if (!t) return null;
+  try { return JSON.parse(t); } catch (e) { return null; }
+}
+function xwFreshCmd(cmd, now) {
+  if (!cmd || typeof cmd !== 'object' || !cmd.id) return null;
+  const ts = Number(cmd.ts) || 0;
+  if (!ts || (now - ts) > XW_CMD_TTL) return null;
+  return cmd;
+}
 let xwrIdxCache = null;
 let xwrIdxAt = 0;
 async function xwrIndexTouch(env, box, record, now) {
@@ -390,6 +416,21 @@ async function xwRemoteRoute(request, env, url) {
       if (!t) return null;
       try { return JSON.parse(t); } catch (e) { return null; }
     };
+    const readState = async (box) => {
+      const kv = await readJson('xwr:state:' + box);
+      const d1 = await xwMetaJson(env, 'xw_state:' + box);
+      if (!kv) return d1;
+      if (!d1) return kv;
+      return (Number(d1.ts) || 0) >= (Number(kv.ts) || 0) ? d1 : kv;
+    };
+    const readCmd = async (box) => {
+      const now = Date.now();
+      const kv = xwFreshCmd(await readJson('xwr:cmd:' + box), now);
+      const d1 = xwFreshCmd(await xwMetaJson(env, 'xw_cmd:' + box), now);
+      if (!kv) return d1;
+      if (!d1) return kv;
+      return (Number(d1.ts) || 0) >= (Number(kv.ts) || 0) ? d1 : kv;
+    };
     if (path === '/api/xw/remote/setkey') {
       if (request.method !== 'POST') return out({ ok: false, error: 'method_not_allowed' }, 405);
       const cur = await kvGet('xwr:listkey');
@@ -411,20 +452,32 @@ async function xwRemoteRoute(request, env, url) {
       if (!stored || !given || given !== stored) return out({ ok: false, error: 'forbidden' }, 403);
       let idx = {};
       try { idx = JSON.parse((await kvGet('xwr:index')) || '{}') || {}; } catch (e) { idx = {}; }
+      try {
+        const rows = (await env.DB.prepare("SELECT k, v FROM meta WHERE k LIKE 'xw_state:%'").all()).results || [];
+        for (const row of rows) {
+          try {
+            const r = JSON.parse(row.v || '');
+            if (!r || !r.box) continue;
+            const item = { box: String(r.box), name: r.name || '', model: r.model || '', appVersion: r.appVersion || '', android: r.android || '', ts: Number(r.ts) || 0 };
+            const prev = idx[item.box];
+            if (!prev || item.ts > (Number(prev.ts) || 0)) idx[item.box] = item;
+          } catch (e) {}
+        }
+      } catch (e) {}
       const items = Object.keys(idx).map(k => idx[k]).filter(Boolean).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 50);
       return out({ ok: true, count: items.length, items });
     }
     if (path === '/api/xw/remote/status') {
       if (!key) return out({ ok: false, error: 'key_required' }, 400);
-      const st = await readJson('xwr:state:' + key);
+      const st = await readState(key);
       if (!st) return out({ ok: false, error: 'not_found' }, 404);
-      const cmd = await readJson('xwr:cmd:' + key);
+      const cmd = await readCmd(key);
       return out({ ok: true, state: st, cmd: cmd || null });
     }
     if (path === '/api/xw/remote/cmd') {
       if (request.method !== 'POST') return out({ ok: false, error: 'method_not_allowed' }, 405);
       if (!key) return out({ ok: false, error: 'key_required' }, 400);
-      const st = await readJson('xwr:state:' + key);
+      const st = await readState(key);
       if (!st) return out({ ok: false, error: 'device_not_found' }, 404);
       let b = {};
       try { b = (await request.json()) || {}; } catch (e) {}
@@ -433,11 +486,15 @@ async function xwRemoteRoute(request, env, url) {
       const arg = String(b.arg == null ? '' : b.arg).slice(0, 200);
       const id = String(b.id || '').trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 24) || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
       const cmd = { id, action, arg, ts: Date.now() };
-      try {
-        await env.CFGLOG.put('xwr:cmd:' + key, JSON.stringify(cmd), { expirationTtl: 3600 });
-      } catch (e) {
-        return out({ ok: false, error: 'storage_unavailable', msg: '命令保存暂时不可用，请稍后重试' }, 503);
+      const cmdJson = JSON.stringify(cmd);
+      let saved = await xwMetaPut(env, 'xw_cmd:' + key, cmdJson);
+      if (!saved) {
+        try {
+          await env.CFGLOG.put('xwr:cmd:' + key, cmdJson, { expirationTtl: 3600 });
+          saved = true;
+        } catch (e) {}
       }
+      if (!saved) return out({ ok: false, error: 'storage_unavailable', msg: '命令保存暂时不可用，请稍后重试' }, 503);
       return out({ ok: true, id, cmd });
     }
     if (path === '/api/xw/remote/report') {
@@ -462,17 +519,11 @@ async function xwRemoteRoute(request, env, url) {
         ts: now
       };
       try { await xwrIndexTouch(env, box, record, now); } catch (e) {}
-      const old = await readJson('xwr:state:' + box);
-      const core = (r) => {
-        if (!r) return '';
-        const st2 = Object.assign({}, r.state || {});
-        delete st2.positionSec;
-        return JSON.stringify({ deviceId: r.deviceId, appVersion: r.appVersion, model: r.model, appVersion2: r.appVersion, state: st2 });
-      };
-      if (!old || core(old) !== core(record) || (now - (old.ts || 0)) > 600000) {
+      let saved = await xwMetaPut(env, 'xw_state:' + box, JSON.stringify(record));
+      if (!saved) {
         try { await env.CFGLOG.put('xwr:state:' + box, JSON.stringify(record), { expirationTtl: 172800 }); } catch (e) {}
       }
-      const cmd = await readJson('xwr:cmd:' + box);
+      const cmd = await readCmd(box);
       const ack = String(b.ack || '');
       return out({ ok: true, box, cmd: (cmd && cmd.id && cmd.id !== ack) ? cmd : null });
     }
