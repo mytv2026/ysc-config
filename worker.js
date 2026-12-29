@@ -336,6 +336,19 @@ function xwToken() {
   for (let i = 0; i < b.length; i++) out += b[i].toString(16).padStart(2, '0');
   return out;
 }
+let xwrIdxCache = null;
+let xwrIdxAt = 0;
+async function xwrIndexTouch(env, box, record, now) {
+  if (!env || !env.CFGLOG) return;
+  if (!xwrIdxCache || Date.now() - xwrIdxAt > 30000) {
+    try { xwrIdxCache = JSON.parse((await env.CFGLOG.get('xwr:index')) || '{}') || {}; } catch (e) { xwrIdxCache = {}; }
+    xwrIdxAt = Date.now();
+  }
+  const old = xwrIdxCache[box];
+  if (old && old.name === record.name && old.model === record.model && old.appVersion === record.appVersion) return;
+  xwrIdxCache[box] = { box, name: record.name, model: record.model, appVersion: record.appVersion, android: record.android, ts: now };
+  try { await env.CFGLOG.put('xwr:index', JSON.stringify(xwrIdxCache), { expirationTtl: 604800 }); } catch (e) {}
+}
 async function xwRemoteRoute(request, env, url) {
   const out = (obj, status) => new Response(JSON.stringify(obj), {
     status: status || 200,
@@ -422,6 +435,7 @@ async function xwRemoteRoute(request, env, url) {
         state: st,
         ts: now
       };
+      try { await xwrIndexTouch(env, box, record, now); } catch (e) {}
       const old = await readJson('xwr:state:' + box);
       const core = (r) => {
         if (!r) return '';
@@ -431,13 +445,6 @@ async function xwRemoteRoute(request, env, url) {
       };
       if (!old || core(old) !== core(record) || (now - (old.ts || 0)) > 600000) {
         await env.CFGLOG.put('xwr:state:' + box, JSON.stringify(record), { expirationTtl: 172800 });
-        try {
-          let idx = {};
-          const it = await env.CFGLOG.get('xwr:index');
-          if (it) { try { idx = JSON.parse(it) || {}; } catch (e2) { idx = {}; } }
-          idx[box] = { box, name: record.name, model: record.model, appVersion: record.appVersion, android: record.android, ts: now };
-          await env.CFGLOG.put('xwr:index', JSON.stringify(idx), { expirationTtl: 604800 });
-        } catch (e3) {}
       }
       const cmd = await readJson('xwr:cmd:' + box);
       const ack = String(b.ack || '');
