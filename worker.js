@@ -3149,9 +3149,9 @@ export default {
       }
       if (isXiangweiUpdate) {
         return new Response(JSON.stringify({
-          version: '3.1.12.29',
-          url: 'https://aka.doubaocdn.com/s/ZLizmn2fsH',
-          notes: '3.1.12.29：蓝光 ISO 外播诊断增强。加载页新增已等待秒数与已读取流量，超时弹窗只保留关键内核日志并显示代理统计；后台可定位本地代理超大偏移分段读取、会话和网盘上游的卡点，修复卡住后离开页面内核仍在后台运行的问题。覆盖安装即可，不丢数据。'
+          version: '3.1.12.30',
+          url: 'https://aka.doubaocdn.com/s/cycHIMldlu',
+          notes: '3.1.12.30：修复蓝光 ISO 外播反复重读开头几 MB 的卡顿。自建 bdhttp 读取层改为多块 LRU 缓存并加入后台预取，开头元数据块不再互相挤掉重下，连续读取也能提前缓存下一块；同时加强加载页与超时诊断，蓝光内核日志会一同上报。覆盖安装即可，不丢数据。'
         }), {
           status: 200,
           headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'no-store, max-age=0' }
