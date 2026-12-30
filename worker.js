@@ -112,6 +112,8 @@ function devName(ua, req) {
 }
 
 const DEV_SKIP = [];
+// 巡检机固定出口 IP：只跳过设备数占用，不放通整段，也不绕过卡密校验。
+const DEV_SKIP_IPS = ['182.92.61.197'];
 // 旧电视卡已作废，不再做别名回退，避免后续部署把旧卡复活。
 const CARD_ALIAS = {};
 function ipSegKey(ip) {
@@ -289,7 +291,7 @@ async function cardGate(env, request, url) {
     const maxDev = Number(card.maxDev || 4);
     const robot = /curl|wget|python|ysc-config-worker|headless|postman|scrapy|httpie|fiddler|charles|mitmproxy|httpcanary|reqable|insomnia/i.test(ua);
     if (robot) return deny('请用播放器打开', 'token_rejected');
-    const skipDev = DEV_SKIP.indexOf(segKey) >= 0;
+    const skipDev = DEV_SKIP.indexOf(segKey) >= 0 || DEV_SKIP_IPS.indexOf(ip) >= 0;
     if (card.lockIp) {
       const lk = ipLockKey(ip);
       if (lk && segKey && !skipDev) {
