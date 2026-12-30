@@ -1,5 +1,5 @@
 {
-  "version": "3.1.12.30",
-  "url": "https://aka.doubaocdn.com/s/QETVEdGFgd",
-  "notes": "3.1.12.30：修复蓝光 ISO 外播反复重读开头几 MB 的卡顿。自建 bdhttp 读取层改为多块 LRU 缓存并加入后台预取，开头元数据块不再互相挤掉重下，连续读取也能提前缓存下一块；同时加强加载页与超时诊断，蓝光内核日志会一同上报。覆盖安装即可，不丢数据。"
+  "version": "3.1.12.31",
+  "url": "https://aka.doubaocdn.com/s/7yiVEKUzSz",
+  "notes": "3.1.12.31：修正上一版改错内核文件的问题，把多块 LRU 缓存与后台预取真正装进外播蓝光实际加载的 libxwmpv_core.so；同时保留低速超时与退出时主动断流清理。覆盖安装即可，不丢数据。"
 }
