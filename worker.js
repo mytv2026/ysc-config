@@ -148,6 +148,27 @@ function guardDecoy(status) {
   const html = '<!doctype html><html><head><meta charset="utf-8"><title>503 Service Temporarily Unavailable</title></head><body><center><h1>503 Service Temporarily Unavailable</h1></center><hr><center>nginx</center></body></html>';
   return new Response(html, { status: 503, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'retry-after': '120' } });
 }
+function xwCleanM3uText(text) {
+  const lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+  const drop = new Uint8Array(lines.length);
+  for (let i = 0; i < lines.length; i++) {
+    if (!lines[i].startsWith('#EXTINF')) continue;
+    let j = i + 1, ok = false;
+    while (j < lines.length && !lines[j].startsWith('#EXTINF')) {
+      const t = lines[j].trim();
+      if (t && t[0] !== '#' && /^[a-zA-Z][a-zA-Z0-9+.\-]*:\/\//.test(t)) { ok = true; break; }
+      j++;
+    }
+    if (!ok) drop[i] = 1;
+  }
+  let removed = 0;
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (drop[i]) { removed++; continue; }
+    out.push(lines[i]);
+  }
+  return { text: out.join('\n'), removed };
+}
 function ghNormalizeCT(rest, ct) {
   const p = String(rest || '').split('?')[0].toLowerCase();
   if (/\.(m3u8?|txt|py|md|csv|yml|yaml)$/i.test(p)) return 'text/plain; charset=utf-8';
@@ -431,6 +452,30 @@ async function xwRemoteRoute(request, env, url) {
       if (!d1) return kv;
       return (Number(d1.ts) || 0) >= (Number(kv.ts) || 0) ? d1 : kv;
     };
+    const readDiagRec = async (box) => {
+      const kv = await readJson('xwr:diag:' + box);
+      const d1 = await xwMetaJson(env, 'xw_diag:' + box);
+      if (!kv) return d1;
+      if (!d1) return kv;
+      return (Number(d1.ts) || 0) >= (Number(kv.ts) || 0) ? d1 : kv;
+    };
+    const readDiag = async (box) => {
+      const r = await readDiagRec(box);
+      if (!r) return true;
+      if (r.enabled === false || Number(r.enabled) === 0) return false;
+      const e = String(r.enabled == null ? '' : r.enabled).toLowerCase();
+      if (e === '0' || e === 'false' || e === 'off' || e === 'no') return false;
+      return true;
+    };
+    const writeDiag = async (box, enabled) => {
+      const rec = { enabled: !!enabled, ts: Date.now() };
+      let saved = await xwMetaPut(env, 'xw_diag:' + box, JSON.stringify(rec));
+      try {
+        await env.CFGLOG.put('xwr:diag:' + box, JSON.stringify(rec));
+        saved = true;
+      } catch (e) {}
+      return saved ? rec : null;
+    };
     if (path === '/api/xw/remote/setkey') {
       if (request.method !== 'POST') return out({ ok: false, error: 'method_not_allowed' }, 405);
       const cur = await kvGet('xwr:listkey');
@@ -472,7 +517,32 @@ async function xwRemoteRoute(request, env, url) {
       const st = await readState(key);
       if (!st) return out({ ok: false, error: 'not_found' }, 404);
       const cmd = await readCmd(key);
-      return out({ ok: true, state: st, cmd: cmd || null });
+      const diag = await readDiag(key);
+      return out({ ok: true, state: st, cmd: cmd || null, diag, diagEnabled: diag });
+    }
+    if (path === '/api/xw/remote/diag') {
+      if (!key) return out({ ok: false, error: 'key_required' }, 400);
+      const cur = await readDiag(key);
+      let want = null;
+      if (q.get('enabled') != null) {
+        const v = String(q.get('enabled') || '').trim().toLowerCase();
+        want = !(v === '0' || v === 'false' || v === 'off' || v === 'no');
+      }
+      if (request.method === 'POST') {
+        let b = {};
+        try { b = (await request.json()) || {}; } catch (e) {}
+        if (b.enabled != null) {
+          if (typeof b.enabled === 'boolean') want = b.enabled;
+          else {
+            const v = String(b.enabled).trim().toLowerCase();
+            want = !(v === '0' || v === 'false' || v === 'off' || v === 'no');
+          }
+        }
+      }
+      if (want === null) return out({ ok: true, key, diag: cur, enabled: cur, diagEnabled: cur });
+      const rec = await writeDiag(key, want);
+      if (!rec) return out({ ok: false, error: 'storage_unavailable' }, 503);
+      return out({ ok: true, key, diag: !!want, enabled: !!want, diagEnabled: !!want, ts: rec.ts });
     }
     if (path === '/api/xw/remote/cmd') {
       if (request.method !== 'POST') return out({ ok: false, error: 'method_not_allowed' }, 405);
@@ -506,26 +576,33 @@ async function xwRemoteRoute(request, env, url) {
       if (!b || typeof b !== 'object') return out({ ok: false, error: 'bad_body' }, 400);
       const box = String(b.box || b.key || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 24);
       if (!box) return out({ ok: false, error: 'box_required' }, 400);
-      const st = (b.state && typeof b.state === 'object') ? b.state : {};
       const now = Date.now();
-      const record = {
-        box,
-        deviceId: String(b.deviceId || '').slice(0, 96),
-        name: String(b.name || '').slice(0, 80),
-        model: String(b.model || '').slice(0, 80),
-        android: String(b.android || '').slice(0, 30),
-        appVersion: String(b.appVersion || '').slice(0, 30),
-        state: st,
-        ts: now
-      };
-      try { await xwrIndexTouch(env, box, record, now); } catch (e) {}
-      let saved = await xwMetaPut(env, 'xw_state:' + box, JSON.stringify(record));
-      if (!saved) {
-        try { await env.CFGLOG.put('xwr:state:' + box, JSON.stringify(record), { expirationTtl: 172800 }); } catch (e) {}
+      const diagOn = await readDiag(box);
+      if (diagOn) {
+        const st = (b.state && typeof b.state === 'object') ? b.state : {};
+        const record = {
+          box,
+          deviceId: String(b.deviceId || '').slice(0, 96),
+          name: String(b.name || '').slice(0, 80),
+          model: String(b.model || '').slice(0, 80),
+          android: String(b.android || '').slice(0, 30),
+          appVersion: String(b.appVersion || '').slice(0, 30),
+          state: st,
+          ts: now
+        };
+        try { await xwrIndexTouch(env, box, record, now); } catch (e) {}
+        let saved = await xwMetaPut(env, 'xw_state:' + box, JSON.stringify(record));
+        if (!saved) {
+          try { await env.CFGLOG.put('xwr:state:' + box, JSON.stringify(record), { expirationTtl: 172800 }); } catch (e) {}
+        }
+      } else {
+        try {
+          await xwMetaPut(env, 'xw_hb:' + box, JSON.stringify({ ts: now, appVersion: String(b.appVersion || '').slice(0, 30) }));
+        } catch (e) {}
       }
       const cmd = await readCmd(box);
       const ack = String(b.ack || '');
-      return out({ ok: true, box, cmd: (cmd && cmd.id && cmd.id !== ack) ? cmd : null });
+      return out({ ok: true, box, cmd: (cmd && cmd.id && cmd.id !== ack) ? cmd : null, diag: diagOn, diagEnabled: diagOn });
     }
     return out({ ok: false, error: 'not_found' }, 404);
   } catch (e) {
@@ -3209,12 +3286,21 @@ export default {
           if (!ab.byteLength) continue;
           const ct = ghNormalizeCT(rest, up2.headers.get('content-type'));
           const noStore = isUpdateManifest || isXiangweiNoCache;
-          return new Response(ab, {
+          let bodyOut = ab;
+          let cleanedM3u = false;
+          if (/\.m3u$/i.test(rest.split('?')[0])) {
+            try {
+              const cleaned = xwCleanM3uText(new TextDecoder().decode(ab));
+              bodyOut = cleaned.text;
+              cleanedM3u = cleaned.removed > 0;
+            } catch (e) {}
+          }
+          return new Response(bodyOut, {
             status: 200,
             headers: {
               'content-type': ct,
               'access-control-allow-origin': '*',
-              'cache-control': noStore ? 'no-store' : 'public, max-age=86400'
+              'cache-control': (noStore || cleanedM3u) ? 'no-store' : 'public, max-age=86400'
             }
           });
         } catch (e) {}
