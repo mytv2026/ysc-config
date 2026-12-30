@@ -1,11 +1,11 @@
 {
   "source": "doubao.json",
-  "version": "auto202612300759",
-  "updateTime": "2026-12-30 07:59 (北京时间)",
-  "checkedAt": "2026-12-30 08:01 (北京时间)",
-  "total": 173,
+  "version": "auto202612300800",
+  "updateTime": "2026-12-30 08:00 (北京时间)",
+  "checkedAt": "2026-12-30 09:01 (北京时间)",
+  "total": 172,
   "directOk": 103,
-  "cspCount": 70,
+  "cspCount": 69,
   "failedPriority": [],
   "failedOther": [],
   "jars": [
@@ -31,13 +31,6 @@
       "md5ok": true
     },
     {
-      "owner": "💡布布┃影视 · 内置",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_d095_20261122.png",
-      "ok": true,
-      "size": 1126692,
-      "md5ok": true
-    },
-    {
       "owner": "😉┆光鸭┆4K · 12-15",
       "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_fish_20261215.jpg",
       "ok": true,
@@ -49,6 +42,13 @@
       "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/spider3_fn_20261229.jar",
       "ok": true,
       "size": 672014,
+      "md5ok": true
+    },
+    {
+      "owner": "💡布布┃影视 · 内置",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_d095_20261122.png",
+      "ok": true,
+      "size": 1126692,
       "md5ok": true
     },
     {
