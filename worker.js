@@ -3149,9 +3149,9 @@ export default {
       }
       if (isXiangweiUpdate) {
         return new Response(JSON.stringify({
-          version: '3.1.12.31',
-          url: 'https://aka.doubaocdn.com/s/7yiVEKUzSz',
-          notes: '3.1.12.31：修正上一版改错内核文件的问题，把多块 LRU 缓存与后台预取真正装进外播蓝光实际加载的 libxwmpv_core.so；同时保留低速超时与退出时主动断流清理。覆盖安装即可，不丢数据。'
+          version: '3.1.12.32',
+          url: 'https://aka.doubaocdn.com/s/G5zWBdGOtt',
+          notes: '3.1.12.32：蓝光原盘仍用原来的主界面播放（章节、音轨、字幕、倍速、信号窗都在），解析恢复走 3.1.12.26 的 Java UDF 主 m2ts 方案，不再跳到单独的蓝光播放页；覆盖安装即可。'
         }), {
           status: 200,
           headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'no-store, max-age=0' }
