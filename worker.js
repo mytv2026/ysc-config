@@ -461,6 +461,13 @@ async function xwRemoteRoute(request, env, url) {
       if (!d1) return kv;
       return (Number(d1.ts) || 0) >= (Number(kv.ts) || 0) ? d1 : kv;
     };
+    const clearCmd = async (box, id) => {
+      if (!box || !id) return;
+      const cur = await readCmd(box);
+      if (!cur || String(cur.id || '') !== String(id)) return;
+      try { await env.DB.prepare('DELETE FROM meta WHERE k = ?').bind('xw_cmd:' + box).run(); } catch (e) {}
+      try { await env.CFGLOG.delete('xwr:cmd:' + box); } catch (e) {}
+    };
     const readDiag = async (box) => {
       const r = await readDiagRec(box);
       if (!r) return true;
@@ -604,6 +611,7 @@ async function xwRemoteRoute(request, env, url) {
       }
       const cmd = await readCmd(box);
       const ack = String(b.ack || '');
+      if (cmd && cmd.id && ack && cmd.id === ack) await clearCmd(box, ack);
       return out({ ok: true, box, cmd: (cmd && cmd.id && cmd.id !== ack) ? cmd : null, diag: diagOn, diagEnabled: diagOn });
     }
     return out({ ok: false, error: 'not_found' }, 404);
