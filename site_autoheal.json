@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-31 03:21:04",
+  "updated": "2026-12-31 03:31:08",
   "sites": {},
   "events": [
     {
@@ -176,17 +176,17 @@
   "pending": {
     "PanWebShareGuangYa": {
       "kind": "original",
-      "count": 1,
+      "count": 2,
       "first": "2026-12-31 03:21:04",
-      "last": "2026-12-31 03:21:04",
-      "reason": "HTTP 521 / 6988B"
+      "last": "2026-12-31 03:31:08",
+      "reason": "HTTP 521 / 6989B"
     },
     "py_155": {
       "kind": "original",
-      "count": 1,
+      "count": 2,
       "first": "2026-12-31 03:21:04",
-      "last": "2026-12-31 03:21:04",
-      "reason": "脚本上游不可用: HTTP 520 / 7331B"
+      "last": "2026-12-31 03:31:08",
+      "reason": "脚本上游不可用: HTTP 520 / 7332B"
     }
   }
 }
