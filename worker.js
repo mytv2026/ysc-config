@@ -2731,6 +2731,115 @@ async function injectPrivateCookies(env, body) {
   } catch (e) { return body; }
 }
 
+// 魔都采集代理：官方域名在国内网络时快时慢，改走自家域名并做边缘缓存与列表瘦身。
+const MODU_CMS_HOSTS = ['https://www.mdzyapi.com', 'https://caiji.moduapi.cc'];
+function moduPicUrl(u) {
+  const s = String(u || '');
+  const m = s.match(/^https?:\/\/(?:www\.)?mdzypic\.com(\/[^\s"']+)$/i);
+  return m ? ('https://cfg.m2027.icu/cmsmoduimg' + m[1]) : s;
+}
+function moduSlimList(list) {
+  const keys = ['vod_id', 'vod_name', 'vod_pic', 'vod_remarks', 'vod_time', 'type_id', 'type_name', 'vod_year', 'vod_area', 'vod_actor', 'vod_director', 'vod_score', 'vod_sub', 'vod_class', 'vod_letter', 'vod_en'];
+  return list.map(function (it) {
+    if (!it || typeof it !== 'object') return it;
+    const o = {};
+    for (const k of keys) if (it[k] !== undefined) o[k] = it[k];
+    if (o.vod_pic) o.vod_pic = moduPicUrl(o.vod_pic);
+    return o;
+  });
+}
+async function moduCmsRoute(request, url) {
+  if (request.method !== 'GET') return new Response('Method Not Allowed', { status: 405, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+  const rest = url.pathname.slice('/cmsmodu'.length);
+  if (!/^\/api\.php\/provide\/vod(?:\/|$)/.test(rest)) return new Response('bad cms path', { status: 400, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+  const ac = String(url.searchParams.get('ac') || '').toLowerCase();
+  const ids = String(url.searchParams.get('ids') || '').trim();
+  const isDetail = ac === 'detail' || !!ids;
+  const upstreamPath = rest + (url.search || '');
+  let j = null;
+  let lastErr = '';
+  for (const host of MODU_CMS_HOSTS) {
+    for (let attempt = 0; attempt < 2 && !j; attempt++) {
+      try {
+        const r = await fetch(host + upstreamPath, {
+          headers: { 'user-agent': 'okhttp/5.4.0', 'accept': 'application/json,text/plain,*/*', 'referer': host + '/' },
+          cf: { cacheTtl: isDetail ? 30 : 60, cacheEverything: true },
+          signal: AbortSignal.timeout(12000)
+        });
+        if (!r.ok) { lastErr = 'HTTP ' + r.status; try { await r.arrayBuffer(); } catch (e) {} continue; }
+        const t = await r.text();
+        try { j = JSON.parse(t); } catch (e) { lastErr = 'bad json'; }
+      } catch (e) { lastErr = String((e && e.message) || e); }
+    }
+    if (j) break;
+  }
+  if (!j) {
+    return new Response(JSON.stringify({ code: 0, msg: '魔都接口暂时不可用', list: [] }), {
+      status: 502,
+      headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*' }
+    });
+  }
+  if (Array.isArray(j.list)) {
+    if (ac === 'videolist' && !ids) {
+      j.list = moduSlimList(j.list);
+    } else {
+      j.list = j.list.map(function (it) {
+        if (it && typeof it === 'object') {
+          for (const f of ['vod_pic', 'vod_pic_thumb', 'vod_pic_slide', 'vod_pic_screenshot']) {
+            if (it[f]) it[f] = moduPicUrl(it[f]);
+          }
+        }
+        return it;
+      });
+    }
+  }
+  return new Response(JSON.stringify(j), {
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*', 'x-cms-proxy': 'modu' }
+  });
+}
+async function moduImgRoute(request, env, ctx, url) {
+  const p = url.pathname.slice('/cmsmoduimg'.length);
+  if (!/^\/upload\/[A-Za-z0-9_\-./]+\.(?:jpg|jpeg|png|webp)$/i.test(p)) {
+    return new Response('bad image path', { status: 400, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+  }
+  let cache = null;
+  let cacheKey = null;
+  try {
+    if (typeof caches !== 'undefined' && caches.default) {
+      cache = caches.default;
+      cacheKey = new Request(url.origin + url.pathname, { method: 'GET' });
+      const hit = await cache.match(cacheKey);
+      if (hit) return hit;
+    }
+  } catch (e) {}
+  let lastStatus = 0;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const r = await fetch('https://www.mdzypic.com' + p, {
+        headers: {
+          'user-agent': 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
+          'accept': 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
+          'referer': 'https://www.mdzyapi.com/'
+        },
+        cf: { cacheTtl: 86400, cacheEverything: true },
+        signal: AbortSignal.timeout(12000)
+      });
+      if (r.ok && r.body) {
+        const h = new Headers();
+        h.set('content-type', r.headers.get('content-type') || 'image/jpeg');
+        h.set('cache-control', 'public, max-age=604800, immutable');
+        h.set('access-control-allow-origin', '*');
+        const resp = new Response(r.body, { status: 200, headers: h });
+        try { if (cache && cacheKey && ctx) ctx.waitUntil(cache.put(cacheKey, resp.clone())); } catch (e) {}
+        return resp;
+      }
+      lastStatus = r.status;
+      try { await r.arrayBuffer(); } catch (e) {}
+    } catch (e) { lastStatus = 0; }
+  }
+  return new Response('image upstream unavailable (' + lastStatus + ')', { status: 502, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+}
+
 export default {
 
   async scheduled(event, env, ctx) {
@@ -2811,6 +2920,13 @@ export default {
         status: 410,
         headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*' }
       });
+    }
+    // 魔都采集：接口与封面走自家代理，避免直连上游时快时慢造成空白页
+    if (url.pathname === '/cmsmodu' || url.pathname.indexOf('/cmsmodu/') === 0) {
+      return await moduCmsRoute(request, url);
+    }
+    if (url.pathname.indexOf('/cmsmoduimg/') === 0) {
+      return await moduImgRoute(request, env, ctx, url);
     }
     // 极影 HTTPS 代理：上游只有 HTTP，这里转成 HTTPS 给电视端用
     if (url.pathname.startsWith('/cms/')) {

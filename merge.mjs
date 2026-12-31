@@ -64,6 +64,8 @@ for (const s of cfg.sites) {
   const keepBiliDirect = k === '歌曲' || k === '美食' || String(s.api || '').startsWith('csp_Bili');
   // 保护：自托管 Python 源（cfg.m2027.icu/py/）不跟上游回填，否则会被改回原生壳接口
   if (/\/py\//.test(String(s.api || ''))) continue;
+  // 保护：魔都采集走自家 Worker 代理，避免被上游改回直连
+  if (k === 'cms_modu' || String(s.api || '').startsWith('https://cfg.m2027.icu/cmsmodu')) continue;
   const u = up.get(k) || byApi.get(String(s.api || '').trim());
   if (!u) continue;
   for (const f of ['api', 'ext', 'playUrl']) {
