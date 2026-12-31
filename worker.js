@@ -2779,6 +2779,11 @@ async function moduCmsRoute(request, url) {
       headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'access-control-allow-origin': '*' }
     });
   }
+  if (Array.isArray(j.class)) {
+    // 父级分类（电影/连续剧/综艺/体育）在源站下没有直属节目，点开是空的；压平成全部有内容的子分类。
+    const parentIds = new Set((j.class || []).map(function (c) { return c && c.type_pid ? String(c.type_pid) : ''; }).filter(Boolean));
+    j.class = j.class.filter(function (c) { return c && !parentIds.has(String(c.type_id)); }).map(function (c) { return Object.assign({}, c, { type_pid: 0 }); });
+  }
   if (Array.isArray(j.list)) {
     if (ac === 'videolist' && !ids) {
       j.list = moduSlimList(j.list);
