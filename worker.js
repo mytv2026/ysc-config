@@ -3094,12 +3094,31 @@ async function quarkDavAuthOk(request, env) {
   if (k < 0) return false;
   return s.slice(0, k) === String(a.u) && s.slice(k + 1) === String(a.p);
 }
+let quarkDavCkCache = null;
 async function quarkDavCookie(env) {
+  if (quarkDavCkCache && Date.now() - quarkDavCkCache.t < 5 * 60 * 1000) return quarkDavCkCache.ck;
+  let ck = '';
   try {
     const r = await env.DB.prepare("SELECT v FROM meta WHERE k = 'quark_cookie_private'").first();
-    if (r && r.v) return String(r.v);
+    if (r && r.v) ck = String(r.v);
+  } catch (e) { ck = ''; }
+  if (!ck) return '';
+  try {
+    const r = await fetch('https://drive-pc.quark.cn/1/clouddrive/devices/ever_login?pr=ucpro&fr=pc&uc_param_str=&device_platform=PC_APP', {
+      headers: { 'User-Agent': QUARK_DAV_UA, 'Cookie': ck, 'Referer': 'https://pan.quark.cn/' },
+      cf: { cacheTtl: 0, cacheEverything: false }
+    });
+    if (r.status !== 401) {
+      const sc = r.headers.get('set-cookie') || '';
+      const m = /__puus=([^;]+)/i.exec(sc);
+      if (m) {
+        if (/__puus=/.test(ck)) ck = ck.replace(/__puus=[^;]*/i, '__puus=' + m[1]);
+        else ck = ck + '; __puus=' + m[1];
+      }
+    }
   } catch (e) {}
-  return '';
+  quarkDavCkCache = { ck: ck, t: Date.now() };
+  return ck;
 }
 function quarkDavHeaders(ck, extra) {
   const h = new Headers();
