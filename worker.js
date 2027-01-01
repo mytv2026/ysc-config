@@ -3886,8 +3886,8 @@ export default {
       if (isXiangweiUpdate) {
         return new Response(JSON.stringify({
           version: '3.1.12.80',
-          url: 'https://aka.doubaocdn.com/s/SCbw7TVF4l',
-          notes: '3.1.12.80：修好专属 Media3 反射字符串残留，HLS/DASH/SmoothStreaming/RTSP 不再掉回 visionmpv；补全飞牛 Emby 直连的 X-Emby-Authorization 请求头，回退 visionmpv 也生效；后台 URL 日志改为脱敏输出。覆盖安装即可。'
+          url: 'https://aka.doubaocdn.com/s/me9ilIQ4RW',
+          notes: '3.1.12.80：修好新 EXO 创建时清空 SurfaceView 导致有声无画的问题，首帧按真实渲染状态上报；同时保留 HLS/DASH 反射修复、飞牛 Emby 授权头和后台日志脱敏。覆盖安装即可。'
         }), {
           status: 200,
           headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'no-store, max-age=0' }
