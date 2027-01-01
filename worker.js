@@ -3107,7 +3107,6 @@ async function quarkDavCookie(env) {
   try {
     const r = await fetch('https://drive-pc.quark.cn/1/clouddrive/devices/ever_login?pr=ucpro&fr=pc&uc_param_str=&device_platform=PC_APP&_t=' + Date.now(), {
       headers: { 'User-Agent': QUARK_DAV_UA, 'Cookie': ck, 'Referer': 'https://pan.quark.cn/' },
-      cache: 'no-store',
       cf: { cacheTtl: 0, cacheEverything: false }
     });
     quarkDavDiag = { ever: r.status, puus: 0, sc: 0 };
