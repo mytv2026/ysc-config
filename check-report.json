@@ -1,8 +1,8 @@
 {
   "source": "doubao.json",
-  "version": "auto202701011305",
-  "updateTime": "2027-01-01 13:05 (北京时间)",
-  "checkedAt": "2027-01-01 14:01 (北京时间)",
+  "version": "auto202701011427",
+  "updateTime": "2027-01-01 14:27 (北京时间)",
+  "checkedAt": "2027-01-01 14:27 (北京时间)",
   "total": 172,
   "directOk": 103,
   "cspCount": 69,
@@ -28,13 +28,6 @@
       "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_fish_20261215.jpg",
       "ok": true,
       "size": 2998750,
-      "md5ok": true
-    },
-    {
-      "owner": "秒扫 4K",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/spider3_fn_20261229.jar",
-      "ok": true,
-      "size": 672014,
       "md5ok": true
     },
     {
