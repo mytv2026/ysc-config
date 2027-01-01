@@ -73,6 +73,8 @@ function trimJars(text) {
     const allow = ['d095937888fa4f15887302c42bb4d0c4', 'jar_a7a.jpg', '45678ed1358a44f98727c98d82eca819', 'e210975c2c794cbc8bb1839b54ac213e', 'd972360452f7c9599f9d5a2f4fa6471f', '48781e447d9b36b1c2987524bcb4fabd', 'd9a7b9f8074eb7fac55ac64a5f045227', '322eb74e7c0bb9d768e690f13ece6af1'];
     for (const s of d.sites) {
       if (!s || !s.jar) continue;
+      // 顶层守护已加载同一个包，站点级重复挂载不再下发，避免电视端重复加载
+      if (d.spider && String(s.jar) === String(d.spider)) { delete s.jar; continue; }
       // 2062 与 d095 是同一套类，统一改用现成的 d095，省一个包
       if (String(s.jar).indexOf('2062a4fae276455781c8fecdc35bb5c1') >= 0) { s.jar = D095; continue; }
       // 自建仓库 pkg/ 下的 jar 已做哈希校验，全部保留，避免改名后误裁导致站点空白
@@ -230,6 +232,25 @@ async function ghFetchRace(urls, noCache) {
       });
     }
   });
+}
+async function ghFetchSequential(urls, noCache) {
+  for (const u of (urls || [])) {
+    try {
+      const r = await fetch(u, noCache ? {
+        headers: { 'user-agent': 'ysc-config-worker', 'cache-control': 'no-cache' },
+        cf: { cacheTtl: 0 },
+        signal: AbortSignal.timeout(5000)
+      } : {
+        headers: { 'user-agent': 'ysc-config-worker' },
+        cf: { cacheTtl: 86400, cacheEverything: true },
+        signal: AbortSignal.timeout(5000)
+      });
+      if (!r.ok) continue;
+      const ab = await r.arrayBuffer();
+      if (ab.byteLength) return { url: u, ab, ct: r.headers.get('content-type') || '' };
+    } catch (e) {}
+  }
+  return null;
 }
 async function guardAdminAuthed(request, env) {
   try { return await adminAuthOk(request, env); } catch (e) { return false; }
@@ -771,7 +792,7 @@ function cfgResponse(body, source, stale) {
     'cache-control': 'no-store, max-age=0',
     'access-control-allow-origin': '*',
     'x-config-source': source,
-    'x-config-cache': 'swr15'
+    'x-config-cache': 'swr16'
   };
   const up = cfgUpdated(body);
   if (up) headers['x-config-updated'] = up;
@@ -779,10 +800,10 @@ function cfgResponse(body, source, stale) {
   return new Response(body, { headers });
 }
 
-const CFG_KEY_PREFIX = 'cfg_gz10:';
-const CFG_STALE_PREFIX = 'cfg_stale_gz10:';
-const CFG_CACHE_PREFIX = 'cfg_v15_';
-const CFG_LAST_PREFIX = 'cfg_last3_';
+const CFG_KEY_PREFIX = 'cfg_gz11:';
+const CFG_STALE_PREFIX = 'cfg_stale_gz11:';
+const CFG_CACHE_PREFIX = 'cfg_v16_';
+const CFG_LAST_PREFIX = 'cfg_last4_';
 
 async function resolveCfgSource(env, code) {
   let c = null;
@@ -3604,7 +3625,8 @@ export default {
           }
         } catch (e) { ghCacheKey = null; }
       }
-      const up2 = await ghFetchRace(urls, noStore);
+      const heavyFile = /\.(?:jar|zip|apk|jpg|jpeg|png|webp|gif|bmp|mp4|mkv|iso|gz)$/i.test(rest.split('?')[0]);
+      const up2 = heavyFile ? await ghFetchSequential(urls, noStore) : await ghFetchRace(urls, noStore);
       if (up2) {
         const ct = ghNormalizeCT(rest, up2.ct);
         let bodyOut = up2.ab;
@@ -3962,7 +3984,7 @@ export default {
         'access-control-allow-origin': '*',
         'x-config-source': c.source,
         'x-config-updated': updated,
-        'x-config-cache': 'swr15'
+        'x-config-cache': 'swr16'
       }
     });
   }
