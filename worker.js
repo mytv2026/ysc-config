@@ -3065,6 +3065,249 @@ async function moduImgRoute(request, env, ctx, url) {
   return new Response('image upstream unavailable (' + lastStatus + ')', { status: 502, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
 }
 
+// === QUARK DAV START ===
+const QUARK_DAV_BASE = '/dav/quark';
+const QUARK_DAV_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) quark-cloud-drive/2.5.20 Chrome/100.0.4896.160 Electron/18.3.5.4-b478491100 Safari/537.36 Channel/now';
+
+function quarkDavEsc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function quarkDavMime(name, fmt) {
+  if (fmt && /^[\w.+-]+\/[\w.+-]+$/.test(String(fmt))) return String(fmt);
+  const ext = (String(name || '').match(/\.([A-Za-z0-9]{1,8})$/) || [])[1];
+  const m = { mp4: 'video/mp4', m4v: 'video/mp4', mkv: 'video/x-matroska', avi: 'video/x-msvideo', ts: 'video/mp2t', mov: 'video/quicktime', wmv: 'video/x-ms-wmv', webm: 'video/webm', flv: 'video/x-flv', rmvb: 'video/vnd.rn-realvideo', mp3: 'audio/mpeg', m4a: 'audio/mp4', flac: 'audio/flac', wav: 'audio/wav', aac: 'audio/aac', ogg: 'audio/ogg', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', nfo: 'text/plain; charset=utf-8', srt: 'text/plain; charset=utf-8', ass: 'text/plain; charset=utf-8', vtt: 'text/vtt; charset=utf-8', pdf: 'application/pdf', zip: 'application/zip' };
+  return (ext && m[ext.toLowerCase()]) || 'application/octet-stream';
+}
+async function quarkDavAuthOk(request, env) {
+  let a = null;
+  try {
+    const raw = await env.CFGLOG.get('quark_dav_auth');
+    if (raw) a = JSON.parse(raw);
+  } catch (e) { a = null; }
+  if (!a || !a.u || !a.p) return false;
+  const h = request.headers.get('authorization') || '';
+  const m = /^Basic\s+([A-Za-z0-9+/=]+)$/i.exec(h.trim());
+  if (!m) return false;
+  let s = '';
+  try { s = atob(m[1]); } catch (e) { return false; }
+  const k = s.indexOf(':');
+  if (k < 0) return false;
+  return s.slice(0, k) === String(a.u) && s.slice(k + 1) === String(a.p);
+}
+async function quarkDavCookie(env) {
+  try {
+    const r = await env.DB.prepare("SELECT v FROM meta WHERE k = 'quark_cookie_private'").first();
+    if (r && r.v) return String(r.v);
+  } catch (e) {}
+  return '';
+}
+function quarkDavHeaders(ck, extra) {
+  const h = new Headers();
+  h.set('User-Agent', QUARK_DAV_UA);
+  h.set('Cookie', ck);
+  h.set('Referer', 'https://pan.quark.cn/');
+  if (extra) for (const k in extra) { try { h.set(k, extra[k]); } catch (e) {} }
+  return h;
+}
+async function quarkDavList(env, ck, fid) {
+  const out = [];
+  for (let page = 1; page <= 10; page++) {
+    const u = 'https://drive-pc.quark.cn/1/clouddrive/file/sort?pr=ucpro&fr=pc&uc_param_str=&pdir_fid=' + encodeURIComponent(fid) +
+      '&_page=' + page + '&_size=200&_fetch_total=1&_fetch_sub_dirs=0&_sort=file_type:asc,updated_at:desc&fetch_all_file=1&fetch_risk_file_name=1';
+    const r = await fetch(u, { headers: quarkDavHeaders(ck), cf: { cacheTtl: 0, cacheEverything: false } });
+    let j = null;
+    try { j = await r.json(); } catch (e) { j = null; }
+    if (!j || Number(j.status) === 401 || Number(j.code) === 401) throw new Error('夸克登录已失效，请重新获取 cookie');
+    const list = (j && j.data && Array.isArray(j.data.list)) ? j.data.list : [];
+    out.push.apply(out, list);
+    if (list.length < 200) break;
+  }
+  return out;
+}
+function quarkDavSegs(pathname) {
+  let rest = pathname.slice(QUARK_DAV_BASE.length);
+  rest = rest.replace(/^\/+/, '').replace(/\/+$/, '');
+  if (!rest) return [];
+  const out = [];
+  for (const x of rest.split('/')) {
+    if (!x) continue;
+    let s = x;
+    try { s = decodeURIComponent(x); } catch (e) { s = x; }
+    if (!s || s === '.' || s === '..') continue;
+    out.push(s);
+  }
+  return out;
+}
+function quarkDavHref(segs, isDir) {
+  const p = segs.map(x => encodeURIComponent(x)).join('/');
+  if (!p) return QUARK_DAV_BASE + '/';
+  return QUARK_DAV_BASE + '/' + p + (isDir ? '/' : '');
+}
+async function quarkDavResolve(env, ck, segs) {
+  if (!segs.length) return { dir: true, file_name: '夸克网盘', fid: '0', updated_at: Date.now(), created_at: Date.now() };
+  let fid = '0';
+  let item = null;
+  for (let i = 0; i < segs.length; i++) {
+    const list = await quarkDavList(env, ck, fid);
+    item = list.find(x => String(x.file_name || '') === segs[i]) || null;
+    if (!item) return null;
+    if (i < segs.length - 1 && !item.dir) return null;
+    fid = item.fid;
+  }
+  return item;
+}
+function quarkDavEntry(segs, item, isDir) {
+  const href = quarkDavHref(segs, isDir);
+  const name = item.file_name || '夸克网盘';
+  const mtime = Number(item.updated_at || item.created_at || Date.now());
+  const ctime = Number(item.created_at || mtime);
+  const d = new Date(Number.isFinite(mtime) ? mtime : Date.now());
+  const cd = new Date(Number.isFinite(ctime) ? ctime : Date.now());
+  const size = Math.max(0, Number(item.size || 0));
+  let p = '<D:displayname>' + quarkDavEsc(name) + '</D:displayname>' +
+    '<D:getlastmodified>' + d.toUTCString() + '</D:getlastmodified>' +
+    '<D:creationdate>' + cd.toISOString() + '</D:creationdate>' +
+    '<D:resourcetype>' + (isDir ? '<D:collection/>' : '') + '</D:resourcetype>';
+  if (isDir) {
+    p += '<D:getcontenttype>httpd/unix-directory</D:getcontenttype>';
+  } else {
+    p += '<D:getcontentlength>' + size + '</D:getcontentlength>' +
+      '<D:getcontenttype>' + quarkDavEsc(quarkDavMime(name, item.format_type)) + '</D:getcontenttype>' +
+      '<D:getetag>"' + quarkDavEsc(item.fid || '') + '-' + size + '-' + Math.floor(mtime) + '"</D:getetag>';
+  }
+  return '<D:response><D:href>' + quarkDavEsc(href) + '</D:href><D:propstat><D:prop>' + p + '</D:prop><D:status>HTTP/1.1 200 OK</D:status></D:propstat></D:response>';
+}
+function quarkDavRange(header, size) {
+  if (!header || !size || size <= 0) return null;
+  const m = /^bytes=(\d*)-(\d*)$/.exec(String(header).trim());
+  if (!m) return null;
+  if (!m[1] && !m[2]) return null;
+  if (!m[1]) {
+    const n = parseInt(m[2], 10);
+    if (!Number.isFinite(n) || n <= 0) return null;
+    return [Math.max(0, size - n), size - 1];
+  }
+  const start = parseInt(m[1], 10);
+  let end = m[2] ? parseInt(m[2], 10) : size - 1;
+  if (!Number.isFinite(start) || start < 0 || start >= size) return null;
+  if (!Number.isFinite(end)) end = size - 1;
+  end = Math.min(end, size - 1);
+  if (end < start) return null;
+  return [start, end];
+}
+async function quarkDavDownloadUrl(env, ck, item) {
+  const r = await fetch('https://drive-pc.quark.cn/1/clouddrive/file/download?pr=ucpro&fr=pc&uc_param_str=', {
+    method: 'POST',
+    headers: quarkDavHeaders(ck, { 'Content-Type': 'application/json' }),
+    body: JSON.stringify({ fids: [item.fid] }),
+    cf: { cacheTtl: 0, cacheEverything: false }
+  });
+  let j = null;
+  try { j = await r.json(); } catch (e) { j = null; }
+  if (!j || Number(j.status) === 401 || Number(j.code) === 401) throw new Error('夸克登录已失效');
+  const a = (j && j.data && Array.isArray(j.data)) ? j.data[0] : null;
+  const url = a && (a.download_url || a.preview_url);
+  if (!url) throw new Error('夸克没有返回下载地址');
+  return String(url);
+}
+async function quarkDavRoute(request, env, url) {
+  const noStore = { 'cache-control': 'no-store', 'access-control-allow-origin': '*' };
+  let authed = false;
+  try { authed = await quarkDavAuthOk(request, env); } catch (e) { authed = false; }
+  if (!authed) {
+    return new Response('Unauthorized', { status: 401, headers: Object.assign({ 'WWW-Authenticate': 'Basic realm="QuarkDav", charset="UTF-8"' }, noStore) });
+  }
+  const method = String(request.method || 'GET').toUpperCase();
+  if (method === 'OPTIONS') {
+    return new Response(null, { status: 200, headers: Object.assign({ 'DAV': '1', 'MS-Author-Via': 'DAV', 'Allow': 'OPTIONS, GET, HEAD, PROPFIND', 'Accept-Ranges': 'bytes' }, noStore) });
+  }
+  if (method === 'PROPFIND' || method === 'GET' || method === 'HEAD') {
+    try {
+      const ck = await quarkDavCookie(env);
+      if (!ck) return new Response('Quark cookie missing', { status: 503, headers: noStore });
+      const segs = quarkDavSegs(url.pathname);
+      let item = null;
+      try { item = await quarkDavResolve(env, ck, segs); } catch (e) {
+        return new Response(String(e && e.message || e), { status: 502, headers: noStore });
+      }
+      if (!item) return new Response('Not Found', { status: 404, headers: noStore });
+      const isDir = item.dir === true || Number(item.file_type) === 0;
+      if (method === 'PROPFIND') {
+        const depth = String(request.headers.get('depth') || '1').trim().toLowerCase();
+        let body = '<?xml version="1.0" encoding="utf-8"?><D:multistatus xmlns:D="DAV:">';
+        body += quarkDavEntry(segs, item, isDir);
+        if (isDir && depth !== '0') {
+          let children = [];
+          try { children = await quarkDavList(env, ck, item.fid); } catch (e) {
+            return new Response(String(e && e.message || e), { status: 502, headers: noStore });
+          }
+          for (const ch of children) {
+            const cdir = ch.dir === true || Number(ch.file_type) === 0;
+            body += quarkDavEntry(segs.concat([String(ch.file_name || '')]), ch, cdir);
+          }
+        }
+        body += '</D:multistatus>';
+        return new Response(body, { status: 207, headers: Object.assign({ 'content-type': 'application/xml; charset=utf-8', 'DAV': '1', 'MS-Author-Via': 'DAV' }, noStore) });
+      }
+      if (isDir) return new Response('Method Not Allowed', { status: 405, headers: Object.assign({ 'Allow': 'OPTIONS, PROPFIND' }, noStore) });
+      const name = item.file_name || segs[segs.length - 1] || 'file';
+      const mime = quarkDavMime(name, item.format_type);
+      const size = Math.max(0, Number(item.size || 0));
+      const rangeHeader = request.headers.get('range') || '';
+      const range = quarkDavRange(rangeHeader, size);
+      if (method === 'HEAD') {
+        const h = new Headers(Object.assign({ 'content-type': mime, 'accept-ranges': 'bytes', 'last-modified': new Date(Number(item.updated_at || Date.now())).toUTCString() }, noStore));
+        if (range) {
+          h.set('content-range', 'bytes ' + range[0] + '-' + range[1] + '/' + size);
+          h.set('content-length', String(range[1] - range[0] + 1));
+          return new Response(null, { status: 206, headers: h });
+        }
+        h.set('content-length', String(size));
+        return new Response(null, { status: 200, headers: h });
+      }
+      let dl = '';
+      try { dl = await quarkDavDownloadUrl(env, ck, item); } catch (e) {
+        return new Response(String(e && e.message || e), { status: 502, headers: noStore });
+      }
+      let up = null;
+      try {
+        const hh = { 'Range': rangeHeader || ('bytes=0-' + (size ? size - 1 : '')) };
+        const hdr = quarkDavHeaders(ck, hh);
+        up = await fetch(dl, { headers: hdr, redirect: 'follow', cf: { cacheTtl: 0, cacheEverything: false } });
+      } catch (e) { up = null; }
+      if (up && (up.status === 200 || up.status === 206)) {
+        const h = new Headers();
+        h.set('content-type', up.headers.get('content-type') || mime);
+        const cl = up.headers.get('content-length');
+        if (cl) h.set('content-length', cl);
+        else if (size) h.set('content-length', String(size));
+        const cr = up.headers.get('content-range');
+        if (cr) h.set('content-range', cr);
+        h.set('accept-ranges', 'bytes');
+        h.set('cache-control', 'no-store');
+        h.set('access-control-allow-origin', '*');
+        h.set('last-modified', new Date(Number(item.updated_at || Date.now())).toUTCString());
+        return new Response(up.body, { status: up.status, headers: h });
+      }
+      if (up && up.status === 416) {
+        return new Response(null, { status: 416, headers: Object.assign({ 'content-range': 'bytes */' + size }, noStore) });
+      }
+      // 部分网络环境夸克 CDN 会拒绝代理出口 IP，改让播放器直连签名地址
+      const h = new Headers(noStore);
+      h.set('location', dl);
+      h.set('accept-ranges', 'bytes');
+      return new Response(null, { status: 302, headers: h });
+    } catch (e) {
+      return new Response('quark dav error: ' + String(e && e.message || e), { status: 502, headers: noStore });
+    }
+  }
+  if (method === 'PROPPATCH' || method === 'PUT' || method === 'DELETE' || method === 'MKCOL' || method === 'COPY' || method === 'MOVE' || method === 'LOCK' || method === 'UNLOCK') {
+    return new Response('Read Only', { status: 403, headers: noStore });
+  }
+  return new Response('Method Not Allowed', { status: 405, headers: Object.assign({ 'Allow': 'OPTIONS, GET, HEAD, PROPFIND' }, noStore) });
+}
+// === QUARK DAV END ===
+
 export default {
 
   async scheduled(event, env, ctx) {
@@ -3130,6 +3373,7 @@ export default {
     const url = new URL(request.url);
     const __guard = await guardRequest(request, env, ctx, url);
     if (__guard) return __guard;
+    if (url.pathname === '/dav/quark' || url.pathname.startsWith('/dav/quark/')) return await quarkDavRoute(request, env, url);
     if (url.pathname === '/api/xw/activate' || url.pathname === '/api/xw/check') {
       return await xwLicenseRoute(request, env, url);
     }
