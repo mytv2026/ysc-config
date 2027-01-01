@@ -3292,8 +3292,7 @@ async function quarkDavRoute(request, env, url) {
       }
       let up = null;
       try {
-        const hh = { 'Range': rangeHeader || ('bytes=0-' + (size ? size - 1 : '')) };
-        const hdr = quarkDavHeaders(ck, hh);
+        const hdr = quarkDavHeaders(ck, rangeHeader ? { 'Range': rangeHeader } : null);
         up = await fetch(dl, { headers: hdr, redirect: 'follow', cf: { cacheTtl: 0, cacheEverything: false } });
       } catch (e) { up = null; }
       if (up && (up.status === 200 || up.status === 206)) {
