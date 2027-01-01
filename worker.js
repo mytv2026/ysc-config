@@ -3095,7 +3095,6 @@ async function quarkDavAuthOk(request, env) {
   return s.slice(0, k) === String(a.u) && s.slice(k + 1) === String(a.p);
 }
 let quarkDavCkCache = null;
-let quarkDavDiag = { ever: 0, puus: 0 };
 async function quarkDavCookie(env) {
   if (quarkDavCkCache && Date.now() - quarkDavCkCache.t < 5 * 60 * 1000) return quarkDavCkCache.ck;
   let ck = '';
@@ -3108,24 +3107,19 @@ async function quarkDavCookie(env) {
     const r = await fetch('https://drive-pc.quark.cn/1/clouddrive/devices/ever_login?pr=ucpro&fr=pc&uc_param_str=&device_platform=PC_APP&_t=' + Date.now(), {
       headers: { 'User-Agent': QUARK_DAV_UA, 'Cookie': ck, 'Referer': 'https://pan.quark.cn/' }
     });
-    quarkDavDiag = { ever: r.status, puus: 0, sc: 0, keys: '', iter: 0 };
     if (r.status !== 401) {
       let sc = '';
       try { if (typeof r.headers.getSetCookie === 'function') sc = (r.headers.getSetCookie() || []).join('; '); } catch (e) {}
       if (!sc) { try { r.headers.forEach((v, k) => { if (String(k).toLowerCase() === 'set-cookie') sc += '; ' + v; }); } catch (e) {} }
       if (!sc) sc = r.headers.get('set-cookie') || '';
-      quarkDavDiag.sc = sc.length;
-      try { quarkDavDiag.keys = Array.from(r.headers.keys()).join(','); } catch (e) {}
-      try { r.headers.forEach((v, k) => { if (String(k).toLowerCase() === 'set-cookie') quarkDavDiag.iter = 1; }); } catch (e) {}
       const m = /__puus=([^;]+)/i.exec(sc);
       if (m) {
-        quarkDavDiag.puus = 1;
         if (/__puus=/.test(ck)) ck = ck.replace(/__puus=[^;]*/i, '__puus=' + m[1]);
         else ck = ck + '; __puus=' + m[1];
+        quarkDavCkCache = { ck: ck, t: Date.now() };
       }
     }
-  } catch (e) { quarkDavDiag = { ever: -1, puus: 0, sc: 0 }; }
-  if (quarkDavDiag.puus) quarkDavCkCache = { ck: ck, t: Date.now() };
+  } catch (e) {}
   return ck;
 }
 function quarkDavHeaders(ck, extra) {
@@ -3323,11 +3317,6 @@ async function quarkDavRoute(request, env, url) {
       const h = new Headers(noStore);
       h.set('location', dl);
       h.set('accept-ranges', 'bytes');
-      h.set('x-qk-ever', String(quarkDavDiag.ever || 0));
-      h.set('x-qk-puus', String(quarkDavDiag.puus || 0));
-      h.set('x-qk-up', up ? String(up.status) : 'err');
-      h.set('x-qk-sc', String((quarkDavDiag && quarkDavDiag.sc) || 0));
-      h.set('x-qk-iter', String((quarkDavDiag && quarkDavDiag.iter) || 0));
       return new Response(null, { status: 302, headers: h });
     } catch (e) {
       return new Response('quark dav error: ' + String(e && e.message || e), { status: 502, headers: noStore });
