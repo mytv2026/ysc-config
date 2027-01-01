@@ -3095,6 +3095,7 @@ async function quarkDavAuthOk(request, env) {
   return s.slice(0, k) === String(a.u) && s.slice(k + 1) === String(a.p);
 }
 let quarkDavCkCache = null;
+let quarkDavDiag = { ever: 0, puus: 0 };
 async function quarkDavCookie(env) {
   if (quarkDavCkCache && Date.now() - quarkDavCkCache.t < 5 * 60 * 1000) return quarkDavCkCache.ck;
   let ck = '';
@@ -3108,15 +3109,17 @@ async function quarkDavCookie(env) {
       headers: { 'User-Agent': QUARK_DAV_UA, 'Cookie': ck, 'Referer': 'https://pan.quark.cn/' },
       cf: { cacheTtl: 0, cacheEverything: false }
     });
+    quarkDavDiag = { ever: r.status, puus: 0 };
     if (r.status !== 401) {
       const sc = r.headers.get('set-cookie') || '';
       const m = /__puus=([^;]+)/i.exec(sc);
       if (m) {
+        quarkDavDiag.puus = 1;
         if (/__puus=/.test(ck)) ck = ck.replace(/__puus=[^;]*/i, '__puus=' + m[1]);
         else ck = ck + '; __puus=' + m[1];
       }
     }
-  } catch (e) {}
+  } catch (e) { quarkDavDiag = { ever: -1, puus: 0 }; }
   quarkDavCkCache = { ck: ck, t: Date.now() };
   return ck;
 }
@@ -3315,6 +3318,9 @@ async function quarkDavRoute(request, env, url) {
       const h = new Headers(noStore);
       h.set('location', dl);
       h.set('accept-ranges', 'bytes');
+      h.set('x-qk-ever', String(quarkDavDiag.ever || 0));
+      h.set('x-qk-puus', String(quarkDavDiag.puus || 0));
+      h.set('x-qk-up', up ? String(up.status) : 'err');
       return new Response(null, { status: 302, headers: h });
     } catch (e) {
       return new Response('quark dav error: ' + String(e && e.message || e), { status: 502, headers: noStore });
