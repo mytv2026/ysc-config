@@ -181,6 +181,56 @@ function ghNormalizeCT(rest, ct) {
   if (/\.xml$/i.test(p)) return 'application/xml; charset=utf-8';
   return ct || 'application/octet-stream';
 }
+async function ghFetchRace(urls, noCache) {
+  if (!urls || !urls.length) return null;
+  return new Promise((resolve) => {
+    let left = urls.length;
+    let done = false;
+    const ctrls = [];
+    let timer = null;
+    const finish = (v) => {
+      if (done) return;
+      done = true;
+      if (timer) clearTimeout(timer);
+      for (const c of ctrls) { try { c.abort(); } catch (e) {} }
+      resolve(v);
+    };
+    timer = setTimeout(() => finish(null), 6500);
+    for (const u of urls) {
+      const ac = new AbortController();
+      ctrls.push(ac);
+      const opts = noCache ? {
+        headers: { 'user-agent': 'ysc-config-worker', 'cache-control': 'no-cache' },
+        cf: { cacheTtl: 0 },
+        signal: ac.signal
+      } : {
+        headers: { 'user-agent': 'ysc-config-worker' },
+        cf: { cacheTtl: 86400, cacheEverything: true },
+        signal: ac.signal
+      };
+      fetch(u, opts).then(async (r) => {
+        if (done) return;
+        if (!r.ok) {
+          left--;
+          if (!left) finish(null);
+          return;
+        }
+        const ab = await r.arrayBuffer();
+        if (done) return;
+        if (!ab.byteLength) {
+          left--;
+          if (!left) finish(null);
+          return;
+        }
+        finish({ url: u, ab, ct: r.headers.get('content-type') || '' });
+      }).catch(() => {
+        if (done) return;
+        left--;
+        if (!left) finish(null);
+      });
+    }
+  });
+}
 async function guardAdminAuthed(request, env) {
   try { return await adminAuthOk(request, env); } catch (e) { return false; }
 }
@@ -726,6 +776,146 @@ function cfgResponse(body, source, stale) {
   if (up) headers['x-config-updated'] = up;
   if (stale) headers['x-config-stale'] = '1';
   return new Response(body, { headers });
+}
+
+const CFG_KEY_PREFIX = 'cfg_gz10:';
+const CFG_STALE_PREFIX = 'cfg_stale_gz10:';
+const CFG_CACHE_PREFIX = 'cfg_v15_';
+const CFG_LAST_PREFIX = 'cfg_last3_';
+
+async function resolveCfgSource(env, code) {
+  let c = null;
+  if (code) {
+    try {
+      const cl = String((await env.CFGLOG.get('cardline_' + code)) || '').trim().toLowerCase();
+      if (/^[a-z0-9_-]{1,40}$/.test(cl)) {
+        const lv = await env.CFGLOG.get('line_' + cl);
+        if (lv && cfgOk(lv)) c = { text: lv, source: 'line:' + cl };
+      }
+    } catch (e) {}
+  }
+  if (!c) c = await loadConfig(env);
+  if (c.source === 'fallback') c = await loadConfig(env);
+  return c;
+}
+
+async function buildCfgBody(env, c, ccNow) {
+  let exactBody = '';
+  try {
+    const ej = JSON.parse(c.text);
+    if (ej && ej.repoExact === true) { delete ej.repoExact; exactBody = JSON.stringify(ej); }
+  } catch (e) {}
+  let body;
+  if (exactBody) {
+    // 标记 repoExact 的配置按仓库原文下发，不叠加 D1 附加站、不改站名/顺序/logo
+    body = exactBody;
+  } else {
+    try {
+      body = trimJars(await stampDates(env, stampLogo(await mergeExtras(env, c.text), await logoVer(env))));
+    } catch (e) {
+      body = c.text;
+    }
+    body = body.replace(/https:\/\/raw\.githubusercontent\.com\//g, 'https://cfg.m2027.icu/gh/');
+    body = body.replace(/https:\/\/cfg\.m2027\.icu\/img(?![a-z0-9_\-])/gi, 'https://img27.icu');
+    try {
+      const o = JSON.parse(body);
+      if (Array.isArray(o.lives)) {
+        const norm = (u) => String(u || '').replace(/^https?:\/\/raw\.githubusercontent\.com\//i, 'https://cfg.m2027.icu/gh/').replace(/\s+$/, '').toLowerCase();
+        const seen = new Set();
+        const out = [];
+        for (const l of o.lives) {
+          if (!l || !l.url) continue;
+          const k = norm(l.url);
+          if (seen.has(k)) continue;
+          seen.add(k); out.push(l);
+        }
+        if (out.length !== o.lives.length) { o.lives = out; body = JSON.stringify(o); }
+      }
+    } catch (e) {}
+  }
+  try {
+    if (ccNow) {
+      const cr = await env.DB.prepare('SELECT data FROM cards WHERE code = ?').bind(ccNow).first();
+      if (cr) {
+        const cc = JSON.parse(cr.data);
+        if (cc && (cc.cfgName || (Array.isArray(cc.siteFilter) && cc.siteFilter.length))) {
+          const o = JSON.parse(body);
+          if (cc.cfgName) o.name = String(cc.cfgName).slice(0, 40);
+          if (Array.isArray(cc.siteFilter) && cc.siteFilter.length) {
+            const allow = {};
+            for (const k of cc.siteFilter) allow[k] = 1;
+            const before = (o.sites || []).length;
+            o.sites = (o.sites || []).filter((x) => x && allow[x.key]);
+            o.siteFilterApplied = before + '->' + o.sites.length;
+          }
+          if (cc.siteOverrides && typeof cc.siteOverrides === 'object') {
+            for (const x of (o.sites || [])) {
+              const ov = cc.siteOverrides[x.key];
+              if (ov && typeof ov === 'object') Object.assign(x, ov);
+            }
+          }
+          body = JSON.stringify(o);
+        }
+      }
+    }
+  } catch (e) {}
+  body = await injectPrivateCookies(env, body);
+  let updated = FALLBACK_UPDATED;
+  try {
+    const j = JSON.parse(body);
+    const m = String(j.updateTime || '').match(/\d{4}-\d{2}-\d{2} \d{2}:\d{2}/);
+    if (m) updated = m[0] + ' (北京时间)';
+  } catch (e) {}
+  return { body, updated };
+}
+
+async function putCfgCache(env, code, body, updated, source) {
+  if (!code) return;
+  const writes = [];
+  if (env && env.CFGLOG) {
+    writes.push(env.CFGLOG.put(CFG_KEY_PREFIX + code, body, { expirationTtl: CFG_TTL }).catch(() => {}));
+    writes.push(env.CFGLOG.put(CFG_STALE_PREFIX + code, body).catch(() => {}));
+  }
+  try {
+    writes.push(caches.default.put(new Request('https://cfg.m2027.icu/__' + CFG_CACHE_PREFIX + code), new Response(body, {
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        'cache-control': 'public, max-age=60',
+        'access-control-allow-origin': '*',
+        'x-config-source': source || 'repo',
+        'x-config-updated': updated || FALLBACK_UPDATED
+      }
+    })));
+    writes.push(caches.default.put(new Request('https://cfg.m2027.icu/__' + CFG_LAST_PREFIX + code), new Response(body, {
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        'cache-control': 'public, max-age=604800',
+        'access-control-allow-origin': '*'
+      }
+    })));
+  } catch (e) {}
+  if (writes.length) await Promise.allSettled(writes);
+}
+
+async function refreshCfgCache(env, code) {
+  if (!code) return;
+  const lockKey = 'cfg_refresh_lock:' + code;
+  try {
+    if (env && env.CFGLOG) {
+      if (await env.CFGLOG.get(lockKey)) return;
+      await env.CFGLOG.put(lockKey, '1', { expirationTtl: 60 });
+    }
+  } catch (e) {}
+  try {
+    const c = await resolveCfgSource(env, code);
+    if (!c || c.source === 'fallback') return;
+    const built = await buildCfgBody(env, c, code);
+    await putCfgCache(env, code, built.body, built.updated, c.source);
+    try { await selfHeal(c.text, env); } catch (e) {}
+  } catch (e) {
+  } finally {
+    try { if (env && env.CFGLOG) await env.CFGLOG.delete(lockKey); } catch (e) {}
+  }
 }
 
 function robotReject() {
@@ -3400,41 +3590,40 @@ export default {
         urls.push('https://ghfast.top/https://raw.githubusercontent.com/' + rest);
         urls.push('https://raw.githubusercontent.com/' + rest);
       }
-      for (const u of urls) {
+      const noStore = isUpdateManifest || isXiangweiNoCache;
+      let ghCacheKey = null;
+      if (!noStore) {
         try {
-          const noCache = isUpdateManifest || isXiangweiNoCache;
-          const up2 = await fetch(u, noCache ? {
-            headers: { 'user-agent': 'ysc-config-worker', 'cache-control': 'no-cache' },
-            cf: { cacheTtl: 0 },
-            signal: AbortSignal.timeout(5000)
-          } : {
-            headers: { 'user-agent': 'ysc-config-worker' },
-            cf: { cacheTtl: 86400, cacheEverything: true },
-            signal: AbortSignal.timeout(5000)
-          });
-          if (!up2.ok) continue;
-          const ab = await up2.arrayBuffer();
-          if (!ab.byteLength) continue;
-          const ct = ghNormalizeCT(rest, up2.headers.get('content-type'));
-          const noStore = isUpdateManifest || isXiangweiNoCache;
-          let bodyOut = ab;
-          let cleanedM3u = false;
-          if (/\.m3u$/i.test(rest.split('?')[0])) {
-            try {
-              const cleaned = xwCleanM3uText(new TextDecoder().decode(ab));
-              bodyOut = cleaned.text;
-              cleanedM3u = cleaned.removed > 0;
-            } catch (e) {}
+          ghCacheKey = new Request('https://cfg.m2027.icu/__ghv3/' + rest);
+          const hit = await caches.default.match(ghCacheKey);
+          if (hit) return hit;
+        } catch (e) { ghCacheKey = null; }
+      }
+      const up2 = await ghFetchRace(urls, noStore);
+      if (up2) {
+        const ct = ghNormalizeCT(rest, up2.ct);
+        let bodyOut = up2.ab;
+        let cleanedM3u = false;
+        if (/\.m3u$/i.test(rest.split('?')[0])) {
+          try {
+            const cleaned = xwCleanM3uText(new TextDecoder().decode(up2.ab));
+            bodyOut = cleaned.text;
+            cleanedM3u = cleaned.removed > 0;
+          } catch (e) {}
+        }
+        const cc = noStore ? 'no-store' : (cleanedM3u ? 'public, max-age=600' : 'public, max-age=86400');
+        const resp = new Response(bodyOut, {
+          status: 200,
+          headers: {
+            'content-type': ct,
+            'access-control-allow-origin': '*',
+            'cache-control': cc
           }
-          return new Response(bodyOut, {
-            status: 200,
-            headers: {
-              'content-type': ct,
-              'access-control-allow-origin': '*',
-              'cache-control': (noStore || cleanedM3u) ? 'no-store' : 'public, max-age=86400'
-            }
-          });
-        } catch (e) {}
+        });
+        if (ghCacheKey && ctx && ctx.waitUntil) {
+          try { ctx.waitUntil(caches.default.put(ghCacheKey, resp.clone()).catch(() => {})); } catch (e) {}
+        }
+        return resp;
       }
       return new Response('not found', {
         status: 404,
@@ -3693,8 +3882,8 @@ export default {
     try {
       ccNow = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
       if (ccNow) {
-        cfgKey = 'cfg_gz9:' + ccNow;
-        cfgStaleKey = 'cfg_stale_gz9:' + ccNow;
+        cfgKey = CFG_KEY_PREFIX + ccNow;
+        cfgStaleKey = CFG_STALE_PREFIX + ccNow;
         const ua0 = request.headers.get('user-agent') || '';
         cfgRobot = /curl|wget|python|headless|postman|scrapy|httpie/i.test(ua0);
         const primary = await kvRead(env, cfgKey);
@@ -3704,11 +3893,17 @@ export default {
         }
         const st = await kvRead(env, cfgStaleKey);
         if (st.ok && cfgOk(st.value)) cfgStale = st.value;
+        // 旧缓存先秒回，后台异步刷新，避免缓存过期时让电视端等回源
+        if (primary.ok && cfgStale && ctx && ctx.waitUntil) {
+          if (cfgRobot) return robotReject();
+          ctx.waitUntil(refreshCfgCache(env, ccNow));
+          return cfgResponse(cfgStale, 'kv-stale', true);
+        }
         // 读 KV 失败时不再直接返回旧缓存，优先从 GitHub 拉最新配置
         // KV 不可用、stale 也没有时，才用 Cache API 做最后兜底
         if (!primary.ok && !cfgStale) {
           try {
-            const h0 = await caches.default.match(new Request('https://cfg.m2027.icu/__cfgv14/' + ccNow));
+            const h0 = await caches.default.match(new Request('https://cfg.m2027.icu/__' + CFG_CACHE_PREFIX + ccNow));
             if (h0) {
               if (cfgRobot) return robotReject();
               return h0;
@@ -3733,7 +3928,7 @@ export default {
       if (cfgStale) return cfgResponse(cfgStale, 'kv-stale', true);
       if (ccNow) {
         try {
-          const last = await caches.default.match(new Request('https://cfg.m2027.icu/__cfglast2/' + ccNow));
+          const last = await caches.default.match(new Request('https://cfg.m2027.icu/__' + CFG_LAST_PREFIX + ccNow));
           if (last) return new Response(last.body, {
             headers: {
               'content-type': 'application/json; charset=utf-8',
@@ -3745,103 +3940,14 @@ export default {
         } catch (e) {}
       }
     }
-    let exactBody = '';
-    try {
-      const ej = JSON.parse(c.text);
-      if (ej && ej.repoExact === true) { delete ej.repoExact; exactBody = JSON.stringify(ej); }
-    } catch (e) {}
-    let body;
-    if (exactBody) {
-      // 标记 repoExact 的配置按仓库原文下发，不叠加 D1 附加站、不改站名/顺序/logo
-      body = exactBody;
-    } else {
-      try {
-        body = trimJars(await stampDates(env, stampLogo(await mergeExtras(env, c.text), await logoVer(env))));
-      } catch (e) {
-        body = c.text;
-      }
-      body = body.replace(/https:\/\/raw\.githubusercontent\.com\//g, 'https://cfg.m2027.icu/gh/');
-      body = body.replace(/https:\/\/cfg\.m2027\.icu\/img(?![a-z0-9_\-])/gi, 'https://img27.icu');
-      try {
-        const o = JSON.parse(body);
-        if (Array.isArray(o.lives)) {
-          const norm = (u) => String(u || '').replace(/^https?:\/\/raw\.githubusercontent\.com\//i, 'https://cfg.m2027.icu/gh/').replace(/\s+$/, '').toLowerCase();
-          const seen = new Set();
-          const out = [];
-          for (const l of o.lives) {
-            if (!l || !l.url) continue;
-            const k = norm(l.url);
-            if (seen.has(k)) continue;
-            seen.add(k); out.push(l);
-          }
-          if (out.length !== o.lives.length) { o.lives = out; body = JSON.stringify(o); }
-        }
-      } catch (e) {}
-    }
-    try {
-      const ccode = String(url.searchParams.get('t') || url.searchParams.get('code') || '').trim().toUpperCase();
-      if (ccode) {
-        const cr = await env.DB.prepare('SELECT data FROM cards WHERE code = ?').bind(ccode).first();
-        if (cr) {
-          const cc = JSON.parse(cr.data);
-          if (cc && (cc.cfgName || (Array.isArray(cc.siteFilter) && cc.siteFilter.length))) {
-            const o = JSON.parse(body);
-            if (cc.cfgName) o.name = String(cc.cfgName).slice(0, 40);
-            if (Array.isArray(cc.siteFilter) && cc.siteFilter.length) {
-              const allow = {};
-              for (const k of cc.siteFilter) allow[k] = 1;
-              const before = (o.sites || []).length;
-              o.sites = (o.sites || []).filter((x) => x && allow[x.key]);
-              o.siteFilterApplied = before + '->' + o.sites.length;
-            }
-            if (cc.siteOverrides && typeof cc.siteOverrides === 'object') {
-              for (const x of (o.sites || [])) {
-                const ov = cc.siteOverrides[x.key];
-                if (ov && typeof ov === 'object') Object.assign(x, ov);
-              }
-            }
-            body = JSON.stringify(o);
-          }
-        }
-      }
-    } catch (e) {}
-    body = await injectPrivateCookies(env, body);
-    let updated = FALLBACK_UPDATED;
-    try {
-      const j = JSON.parse(body);
-      const m = String(j.updateTime || '').match(/\d{4}-\d{2}-\d{2} \d{2}:\d{2}/);
-      if (m) updated = m[0] + ' (北京时间)';
-    } catch (e) {}
+    const built = await buildCfgBody(env, c, ccNow);
+    const body = built.body;
+    const updated = built.updated;
     if (ctx && ctx.waitUntil) ctx.waitUntil(selfHeal(c.text, env));
     if (cfgKey && cfgStaleKey && c.source !== 'fallback') {
-      const writes = [];
-      if (env && env.CFGLOG) {
-        writes.push(env.CFGLOG.put(cfgKey, body, { expirationTtl: CFG_TTL }).catch(() => {}));
-        writes.push(env.CFGLOG.put(cfgStaleKey, body).catch(() => {}));
-      }
-      // Cache API 只保留最后一层兜底
-      try {
-        writes.push(caches.default.put(new Request('https://cfg.m2027.icu/__cfgv14/' + ccNow), new Response(body, {
-          headers: {
-            'content-type': 'application/json; charset=utf-8',
-            'cache-control': 'public, max-age=60',
-            'access-control-allow-origin': '*',
-            'x-config-source': c.source,
-            'x-config-updated': updated
-          }
-        })));
-        writes.push(caches.default.put(new Request('https://cfg.m2027.icu/__cfglast2/' + ccNow), new Response(body, {
-          headers: {
-            'content-type': 'application/json; charset=utf-8',
-            'cache-control': 'public, max-age=604800',
-            'access-control-allow-origin': '*'
-          }
-        })));
-      } catch (e) {}
-      if (writes.length) {
-        if (ctx && ctx.waitUntil) ctx.waitUntil(Promise.allSettled(writes));
-        else await Promise.allSettled(writes);
-      }
+      const writes = putCfgCache(env, ccNow, body, updated, c.source);
+      if (ctx && ctx.waitUntil) ctx.waitUntil(writes);
+      else await writes;
     }
     return new Response(body, {
       headers: {
