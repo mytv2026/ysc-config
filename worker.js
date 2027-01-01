@@ -3146,6 +3146,16 @@ function quarkDavHeaders(ck, extra) {
 async function quarkDavList(env, ck, fid) {
   const cached = quarkDavListCache.get(String(fid));
   if (cached && Date.now() - cached.t < 60000) return cached.list;
+  try {
+    const kv = await env.CFGLOG.get('qdl_' + fid);
+    if (kv) {
+      const arr = JSON.parse(kv);
+      if (Array.isArray(arr)) {
+        quarkDavListCache.set(String(fid), { t: Date.now(), list: arr });
+        return arr;
+      }
+    }
+  } catch (e) {}
   const out = [];
   for (let page = 1; page <= 10; page++) {
     const u = 'https://drive-pc.quark.cn/1/clouddrive/file/sort?pr=ucpro&fr=pc&uc_param_str=&pdir_fid=' + encodeURIComponent(fid) +
@@ -3160,6 +3170,10 @@ async function quarkDavList(env, ck, fid) {
   }
   if (quarkDavListCache.size > 120) quarkDavListCache.clear();
   quarkDavListCache.set(String(fid), { t: Date.now(), list: out });
+  try {
+    const js = JSON.stringify(out);
+    if (js.length < 200000) await env.CFGLOG.put('qdl_' + fid, js, { expirationTtl: 300 });
+  } catch (e) {}
   return out;
 }
 function quarkDavSegs(pathname) {
@@ -3236,6 +3250,13 @@ function quarkDavRange(header, size) {
 async function quarkDavDownloadUrl(env, ck, item) {
   const dc = quarkDavDlCache.get(String(item.fid));
   if (dc && Date.now() - dc.t < 120000) return dc.url;
+  try {
+    const kv = await env.CFGLOG.get('qdd_' + item.fid);
+    if (kv && /^https?:\/\//.test(kv)) {
+      quarkDavDlCache.set(String(item.fid), { t: Date.now(), url: kv });
+      return kv;
+    }
+  } catch (e) {}
   const r = await fetch('https://drive-pc.quark.cn/1/clouddrive/file/download?pr=ucpro&fr=pc&uc_param_str=', {
     method: 'POST',
     headers: quarkDavHeaders(ck, { 'Content-Type': 'application/json' }),
@@ -3250,6 +3271,7 @@ async function quarkDavDownloadUrl(env, ck, item) {
   if (!url) throw new Error('夸克没有返回下载地址');
   if (quarkDavDlCache.size > 60) quarkDavDlCache.clear();
   quarkDavDlCache.set(String(item.fid), { t: Date.now(), url: String(url) });
+  try { await env.CFGLOG.put('qdd_' + item.fid, String(url), { expirationTtl: 120 }); } catch (e) {}
   return String(url);
 }
 async function quarkDavRoute(request, env, url) {
