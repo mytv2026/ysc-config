@@ -3886,8 +3886,8 @@ export default {
       if (isXiangweiUpdate) {
         return new Response(JSON.stringify({
           version: '3.1.12.80',
-          url: 'https://aka.doubaocdn.com/s/Eq69QJOYdE',
-          notes: '3.1.12.80：以 3.1.12.79 为基线重做专属 EXO/Media3 内核，接入 Nextlib FFmpeg 音频渲染，补齐 TrueHD / DTS-HD 等音频解码与 8 声道下混；共享预读限速提升到 660Mbps，兼容飞牛 Emby、免扫4K、网盘代理、WebDAV 及 HLS/DASH 无扩展名片源；双 DEX 加固。覆盖安装即可。'
+          url: 'https://aka.doubaocdn.com/s/SCbw7TVF4l',
+          notes: '3.1.12.80：修好专属 Media3 反射字符串残留，HLS/DASH/SmoothStreaming/RTSP 不再掉回 visionmpv；补全飞牛 Emby 直连的 X-Emby-Authorization 请求头，回退 visionmpv 也生效；后台 URL 日志改为脱敏输出。覆盖安装即可。'
         }), {
           status: 200,
           headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'no-store, max-age=0' }
