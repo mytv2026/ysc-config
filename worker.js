@@ -3105,13 +3105,17 @@ async function quarkDavCookie(env) {
   } catch (e) { ck = ''; }
   if (!ck) return '';
   try {
-    const r = await fetch('https://drive-pc.quark.cn/1/clouddrive/devices/ever_login?pr=ucpro&fr=pc&uc_param_str=&device_platform=PC_APP', {
+    const r = await fetch('https://drive-pc.quark.cn/1/clouddrive/devices/ever_login?pr=ucpro&fr=pc&uc_param_str=&device_platform=PC_APP&_t=' + Date.now(), {
       headers: { 'User-Agent': QUARK_DAV_UA, 'Cookie': ck, 'Referer': 'https://pan.quark.cn/' },
+      cache: 'no-store',
       cf: { cacheTtl: 0, cacheEverything: false }
     });
-    quarkDavDiag = { ever: r.status, puus: 0 };
+    quarkDavDiag = { ever: r.status, puus: 0, sc: 0 };
     if (r.status !== 401) {
-      const sc = r.headers.get('set-cookie') || '';
+      let sc = '';
+      try { if (typeof r.headers.getSetCookie === 'function') sc = (r.headers.getSetCookie() || []).join('; '); } catch (e) {}
+      if (!sc) sc = r.headers.get('set-cookie') || '';
+      quarkDavDiag.sc = sc.length;
       const m = /__puus=([^;]+)/i.exec(sc);
       if (m) {
         quarkDavDiag.puus = 1;
@@ -3119,8 +3123,8 @@ async function quarkDavCookie(env) {
         else ck = ck + '; __puus=' + m[1];
       }
     }
-  } catch (e) { quarkDavDiag = { ever: -1, puus: 0 }; }
-  quarkDavCkCache = { ck: ck, t: Date.now() };
+  } catch (e) { quarkDavDiag = { ever: -1, puus: 0, sc: 0 }; }
+  if (quarkDavDiag.puus) quarkDavCkCache = { ck: ck, t: Date.now() };
   return ck;
 }
 function quarkDavHeaders(ck, extra) {
@@ -3321,6 +3325,7 @@ async function quarkDavRoute(request, env, url) {
       h.set('x-qk-ever', String(quarkDavDiag.ever || 0));
       h.set('x-qk-puus', String(quarkDavDiag.puus || 0));
       h.set('x-qk-up', up ? String(up.status) : 'err');
+      h.set('x-qk-sc', String((quarkDavDiag && quarkDavDiag.sc) || 0));
       return new Response(null, { status: 302, headers: h });
     } catch (e) {
       return new Response('quark dav error: ' + String(e && e.message || e), { status: 502, headers: noStore });
