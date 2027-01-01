@@ -3097,9 +3097,10 @@ async function quarkDavAuthOk(request, env) {
 let quarkDavCkCache = null;
 const quarkDavListCache = new Map();
 const quarkDavDlCache = new Map();
-async function quarkDavCookie(env) {
-  if (quarkDavCkCache && Date.now() - quarkDavCkCache.t < 5 * 60 * 1000) return quarkDavCkCache.ck;
+async function quarkDavCookie(env, force) {
+  if (!force && quarkDavCkCache && Date.now() - quarkDavCkCache.t < 5 * 60 * 1000) return quarkDavCkCache.ck;
   try {
+    if (force) throw new Error('skip');
     const kv = await env.CFGLOG.get('quark_dav_ck');
     if (kv) {
       const o = JSON.parse(kv);
@@ -3287,9 +3288,7 @@ async function quarkDavRoute(request, env, url) {
   }
   if (method === 'PROPFIND' || method === 'GET' || method === 'HEAD') {
     try {
-      const t0 = Date.now();
-      const ck = await quarkDavCookie(env);
-      const t1 = Date.now();
+      let ck = await quarkDavCookie(env);
       if (!ck) return new Response('Quark cookie missing', { status: 503, headers: noStore });
       const segs = quarkDavSegs(url.pathname);
       let item = null;
@@ -3331,17 +3330,26 @@ async function quarkDavRoute(request, env, url) {
         h.set('content-length', String(size));
         return new Response(null, { status: 200, headers: h });
       }
-      const t2 = Date.now();
       let dl = '';
       try { dl = await quarkDavDownloadUrl(env, ck, item); } catch (e) {
         return new Response(String(e && e.message || e), { status: 502, headers: noStore });
       }
-      const t3 = Date.now();
       let up = null;
-      try {
-        const hdr = quarkDavHeaders(ck, rangeHeader ? { 'Range': rangeHeader } : null);
-        up = await fetch(dl, { headers: hdr, redirect: 'follow', cf: { cacheTtl: 0, cacheEverything: false } });
-      } catch (e) { up = null; }
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const hdr = quarkDavHeaders(ck, rangeHeader ? { 'Range': rangeHeader } : null);
+          up = await fetch(dl, { headers: hdr, redirect: 'follow', cf: { cacheTtl: 0, cacheEverything: false } });
+        } catch (e) { up = null; }
+        if (up && (up.status === 412 || up.status === 403) && attempt === 0) {
+          try { quarkDavDlCache.delete(String(item.fid)); await env.CFGLOG.delete('qdd_' + item.fid); } catch (e) {}
+          try {
+            ck = await quarkDavCookie(env, true);
+            dl = await quarkDavDownloadUrl(env, ck, item);
+            continue;
+          } catch (e) {}
+        }
+        break;
+      }
       if (up && (up.status === 200 || up.status === 206)) {
         const h = new Headers();
         h.set('content-type', up.headers.get('content-type') || mime);
@@ -3354,17 +3362,12 @@ async function quarkDavRoute(request, env, url) {
         h.set('cache-control', 'no-store');
         h.set('access-control-allow-origin', '*');
         h.set('last-modified', new Date(Number(item.updated_at || Date.now())).toUTCString());
-        h.set('x-qk-t', [t1 - t0, t2 - t1, t3 - t2, Date.now() - t3].join(','));
         return new Response(up.body, { status: up.status, headers: h });
       }
       if (up && up.status === 416) {
         return new Response(null, { status: 416, headers: Object.assign({ 'content-range': 'bytes */' + size }, noStore) });
       }
-      // 部分网络环境夸克 CDN 会拒绝代理出口 IP，改让播放器直连签名地址
-      const h = new Headers(noStore);
-      h.set('location', dl);
-      h.set('accept-ranges', 'bytes');
-      return new Response(null, { status: 302, headers: h });
+      return new Response('Quark upstream ' + (up ? up.status : 'error'), { status: 502, headers: noStore });
     } catch (e) {
       return new Response('quark dav error: ' + String(e && e.message || e), { status: 502, headers: noStore });
     }
