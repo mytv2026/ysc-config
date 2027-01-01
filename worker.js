@@ -3106,15 +3106,17 @@ async function quarkDavCookie(env) {
   if (!ck) return '';
   try {
     const r = await fetch('https://drive-pc.quark.cn/1/clouddrive/devices/ever_login?pr=ucpro&fr=pc&uc_param_str=&device_platform=PC_APP&_t=' + Date.now(), {
-      headers: { 'User-Agent': QUARK_DAV_UA, 'Cookie': ck, 'Referer': 'https://pan.quark.cn/' },
-      cf: { cacheTtl: 0, cacheEverything: false }
+      headers: { 'User-Agent': QUARK_DAV_UA, 'Cookie': ck, 'Referer': 'https://pan.quark.cn/' }
     });
-    quarkDavDiag = { ever: r.status, puus: 0, sc: 0 };
+    quarkDavDiag = { ever: r.status, puus: 0, sc: 0, keys: '', iter: 0 };
     if (r.status !== 401) {
       let sc = '';
       try { if (typeof r.headers.getSetCookie === 'function') sc = (r.headers.getSetCookie() || []).join('; '); } catch (e) {}
+      if (!sc) { try { r.headers.forEach((v, k) => { if (String(k).toLowerCase() === 'set-cookie') sc += '; ' + v; }); } catch (e) {} }
       if (!sc) sc = r.headers.get('set-cookie') || '';
       quarkDavDiag.sc = sc.length;
+      try { quarkDavDiag.keys = Array.from(r.headers.keys()).join(','); } catch (e) {}
+      try { r.headers.forEach((v, k) => { if (String(k).toLowerCase() === 'set-cookie') quarkDavDiag.iter = 1; }); } catch (e) {}
       const m = /__puus=([^;]+)/i.exec(sc);
       if (m) {
         quarkDavDiag.puus = 1;
@@ -3325,6 +3327,7 @@ async function quarkDavRoute(request, env, url) {
       h.set('x-qk-puus', String(quarkDavDiag.puus || 0));
       h.set('x-qk-up', up ? String(up.status) : 'err');
       h.set('x-qk-sc', String((quarkDavDiag && quarkDavDiag.sc) || 0));
+      h.set('x-qk-iter', String((quarkDavDiag && quarkDavDiag.iter) || 0));
       return new Response(null, { status: 302, headers: h });
     } catch (e) {
       return new Response('quark dav error: ' + String(e && e.message || e), { status: 502, headers: noStore });
