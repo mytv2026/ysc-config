@@ -3265,7 +3265,9 @@ async function quarkDavRoute(request, env, url) {
   }
   if (method === 'PROPFIND' || method === 'GET' || method === 'HEAD') {
     try {
+      const t0 = Date.now();
       const ck = await quarkDavCookie(env);
+      const t1 = Date.now();
       if (!ck) return new Response('Quark cookie missing', { status: 503, headers: noStore });
       const segs = quarkDavSegs(url.pathname);
       let item = null;
@@ -3307,10 +3309,12 @@ async function quarkDavRoute(request, env, url) {
         h.set('content-length', String(size));
         return new Response(null, { status: 200, headers: h });
       }
+      const t2 = Date.now();
       let dl = '';
       try { dl = await quarkDavDownloadUrl(env, ck, item); } catch (e) {
         return new Response(String(e && e.message || e), { status: 502, headers: noStore });
       }
+      const t3 = Date.now();
       let up = null;
       try {
         const hdr = quarkDavHeaders(ck, rangeHeader ? { 'Range': rangeHeader } : null);
@@ -3328,6 +3332,7 @@ async function quarkDavRoute(request, env, url) {
         h.set('cache-control', 'no-store');
         h.set('access-control-allow-origin', '*');
         h.set('last-modified', new Date(Number(item.updated_at || Date.now())).toUTCString());
+        h.set('x-qk-t', [t1 - t0, t2 - t1, t3 - t2, Date.now() - t3].join(','));
         return new Response(up.body, { status: up.status, headers: h });
       }
       if (up && up.status === 416) {
