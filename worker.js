@@ -3095,8 +3095,20 @@ async function quarkDavAuthOk(request, env) {
   return s.slice(0, k) === String(a.u) && s.slice(k + 1) === String(a.p);
 }
 let quarkDavCkCache = null;
+const quarkDavListCache = new Map();
+const quarkDavDlCache = new Map();
 async function quarkDavCookie(env) {
   if (quarkDavCkCache && Date.now() - quarkDavCkCache.t < 5 * 60 * 1000) return quarkDavCkCache.ck;
+  try {
+    const kv = await env.CFGLOG.get('quark_dav_ck');
+    if (kv) {
+      const o = JSON.parse(kv);
+      if (o && o.ck && Date.now() - Number(o.t || 0) < 10 * 60 * 1000) {
+        quarkDavCkCache = { ck: String(o.ck), t: Date.now() };
+        return quarkDavCkCache.ck;
+      }
+    }
+  } catch (e) {}
   let ck = '';
   try {
     const r = await env.DB.prepare("SELECT v FROM meta WHERE k = 'quark_cookie_private'").first();
@@ -3117,6 +3129,7 @@ async function quarkDavCookie(env) {
         if (/__puus=/.test(ck)) ck = ck.replace(/__puus=[^;]*/i, '__puus=' + m[1]);
         else ck = ck + '; __puus=' + m[1];
         quarkDavCkCache = { ck: ck, t: Date.now() };
+        try { await env.CFGLOG.put('quark_dav_ck', JSON.stringify({ ck: ck, t: Date.now() }), { expirationTtl: 600 }); } catch (e) {}
       }
     }
   } catch (e) {}
@@ -3131,6 +3144,8 @@ function quarkDavHeaders(ck, extra) {
   return h;
 }
 async function quarkDavList(env, ck, fid) {
+  const cached = quarkDavListCache.get(String(fid));
+  if (cached && Date.now() - cached.t < 60000) return cached.list;
   const out = [];
   for (let page = 1; page <= 10; page++) {
     const u = 'https://drive-pc.quark.cn/1/clouddrive/file/sort?pr=ucpro&fr=pc&uc_param_str=&pdir_fid=' + encodeURIComponent(fid) +
@@ -3143,6 +3158,8 @@ async function quarkDavList(env, ck, fid) {
     out.push.apply(out, list);
     if (list.length < 200) break;
   }
+  if (quarkDavListCache.size > 120) quarkDavListCache.clear();
+  quarkDavListCache.set(String(fid), { t: Date.now(), list: out });
   return out;
 }
 function quarkDavSegs(pathname) {
@@ -3217,6 +3234,8 @@ function quarkDavRange(header, size) {
   return [start, end];
 }
 async function quarkDavDownloadUrl(env, ck, item) {
+  const dc = quarkDavDlCache.get(String(item.fid));
+  if (dc && Date.now() - dc.t < 120000) return dc.url;
   const r = await fetch('https://drive-pc.quark.cn/1/clouddrive/file/download?pr=ucpro&fr=pc&uc_param_str=', {
     method: 'POST',
     headers: quarkDavHeaders(ck, { 'Content-Type': 'application/json' }),
@@ -3229,6 +3248,8 @@ async function quarkDavDownloadUrl(env, ck, item) {
   const a = (j && j.data && Array.isArray(j.data)) ? j.data[0] : null;
   const url = a && (a.download_url || a.preview_url);
   if (!url) throw new Error('夸克没有返回下载地址');
+  if (quarkDavDlCache.size > 60) quarkDavDlCache.clear();
+  quarkDavDlCache.set(String(item.fid), { t: Date.now(), url: String(url) });
   return String(url);
 }
 async function quarkDavRoute(request, env, url) {
