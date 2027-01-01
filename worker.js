@@ -3885,9 +3885,9 @@ export default {
       }
       if (isXiangweiUpdate) {
         return new Response(JSON.stringify({
-          version: '3.1.12.33',
-          url: 'https://aka.doubaocdn.com/s/gUhbbcs9HL',
-          notes: '3.1.12.33：蓝光原盘改为直达播放，不再先回影库首页；底层继续用 mpv + libbluray（bdhttp 多块缓存）解析播放，播放页改成和主播放器同款的控制界面：标题、进度条、播放列表/章节、音频、字幕、画面与倍速、信号窗都能用。顺手修正 Seeking/回溯和播放结束卡死问题。覆盖安装即可。'
+          version: '3.1.12.80',
+          url: 'https://aka.doubaocdn.com/s/Eq69QJOYdE',
+          notes: '3.1.12.80：以 3.1.12.79 为基线重做专属 EXO/Media3 内核，接入 Nextlib FFmpeg 音频渲染，补齐 TrueHD / DTS-HD 等音频解码与 8 声道下混；共享预读限速提升到 660Mbps，兼容飞牛 Emby、免扫4K、网盘代理、WebDAV 及 HLS/DASH 无扩展名片源；双 DEX 加固。覆盖安装即可。'
         }), {
           status: 200,
           headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'no-store, max-age=0' }
