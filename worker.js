@@ -770,7 +770,8 @@ function cfgResponse(body, source, stale) {
     'content-type': 'application/json; charset=utf-8',
     'cache-control': 'no-store, max-age=0',
     'access-control-allow-origin': '*',
-    'x-config-source': source
+    'x-config-source': source,
+    'x-config-cache': 'swr15'
   };
   const up = cfgUpdated(body);
   if (up) headers['x-config-updated'] = up;
@@ -3596,7 +3597,11 @@ export default {
         try {
           ghCacheKey = new Request('https://cfg.m2027.icu/__ghv3/' + rest);
           const hit = await caches.default.match(ghCacheKey);
-          if (hit) return hit;
+          if (hit) {
+            const hh = new Headers(hit.headers);
+            hh.set('x-gh-cache', 'hit');
+            return new Response(hit.body, { status: hit.status, headers: hh });
+          }
         } catch (e) { ghCacheKey = null; }
       }
       const up2 = await ghFetchRace(urls, noStore);
@@ -3617,7 +3622,8 @@ export default {
           headers: {
             'content-type': ct,
             'access-control-allow-origin': '*',
-            'cache-control': cc
+            'cache-control': cc,
+            'x-gh-cache': 'miss'
           }
         });
         if (ghCacheKey && ctx && ctx.waitUntil) {
@@ -3955,7 +3961,8 @@ export default {
         'cache-control': 'no-store, max-age=0',
         'access-control-allow-origin': '*',
         'x-config-source': c.source,
-        'x-config-updated': updated
+        'x-config-updated': updated,
+        'x-config-cache': 'swr15'
       }
     });
   }
