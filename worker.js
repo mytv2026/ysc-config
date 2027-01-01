@@ -3277,14 +3277,15 @@ async function quarkDavDownloadUrl(env, ck, item) {
 }
 async function quarkDavRoute(request, env, url) {
   const noStore = { 'cache-control': 'no-store', 'access-control-allow-origin': '*' };
+  const method = String(request.method || 'GET').toUpperCase();
+  // OPTIONS 不暴露目录内容，免认证以兼容只做能力探测再发凭据的客户端
+  if (method === 'OPTIONS') {
+    return new Response(null, { status: 200, headers: Object.assign({ 'DAV': '1', 'MS-Author-Via': 'DAV', 'Allow': 'OPTIONS, GET, HEAD, PROPFIND', 'Accept-Ranges': 'bytes' }, noStore) });
+  }
   let authed = false;
   try { authed = await quarkDavAuthOk(request, env); } catch (e) { authed = false; }
   if (!authed) {
     return new Response('Unauthorized', { status: 401, headers: Object.assign({ 'WWW-Authenticate': 'Basic realm="QuarkDav", charset="UTF-8"' }, noStore) });
-  }
-  const method = String(request.method || 'GET').toUpperCase();
-  if (method === 'OPTIONS') {
-    return new Response(null, { status: 200, headers: Object.assign({ 'DAV': '1', 'MS-Author-Via': 'DAV', 'Allow': 'OPTIONS, GET, HEAD, PROPFIND', 'Accept-Ranges': 'bytes' }, noStore) });
   }
   if (method === 'PROPFIND' || method === 'GET' || method === 'HEAD') {
     try {
