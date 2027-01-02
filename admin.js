@@ -381,6 +381,27 @@ async function handleAdmin(request, env, ctx) {
           await save(env, c);
           return Response.json({ ok: true, on: c.on, days: c.days, exp: c.exp });
         }
+        if (p === '/cache/cfgclear') {
+          if (!env.CFGLOG) return Response.json({ ok: false, err: 'no kv' }, { status: 500 });
+          let deleted = 0;
+          let scanned = 0;
+          for (const prefix of ['cfg_gz11:', 'cfg_stale_gz11:', 'cfg_refresh_lock:']) {
+            let cursor = undefined;
+            do {
+              const opts = { prefix };
+              if (cursor) opts.cursor = cursor;
+              const r = await env.CFGLOG.list(opts);
+              const keys = (r && r.keys) || [];
+              for (const k of keys) {
+                await env.CFGLOG.delete(k.name);
+                deleted++;
+              }
+              scanned += keys.length;
+              cursor = r && r.list_complete ? null : (r && r.cursor);
+            } while (cursor);
+          }
+          return Response.json({ ok: true, deleted, scanned });
+        }
         if (p === '/cache/ghclear') {
           if (!env.CFGLOG) return Response.json({ ok: false, err: 'no kv' }, { status: 500 });
           let cursor = undefined;
