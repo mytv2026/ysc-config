@@ -112,7 +112,8 @@
       "api": "csp_AiNewGuanYingGuard",
       "searchable": 1,
       "quickSearch": 1,
-      "changeable": 0
+      "changeable": 0,
+      "jar": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901"
     },
     {
       "key": "原盘",
@@ -366,6 +367,6 @@
     }
   ],
   "parses": [],
-  "spider": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261224.jpg;md5;d9a7b9f8074eb7fac55ac64a5f045227",
+  "spider": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg;md5;a04d6d7aaf9256629c06116f457d8901",
   "lives": []
 }
