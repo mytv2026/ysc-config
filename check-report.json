@@ -1,11 +1,11 @@
 {
   "source": "doubao.json",
-  "version": "auto202701021356",
-  "updateTime": "2027-01-02 13:56 (北京时间)",
-  "checkedAt": "2027-01-02 14:01 (北京时间)",
-  "total": 172,
-  "directOk": 103,
-  "cspCount": 69,
+  "version": "auto202701021457",
+  "updateTime": "2027-01-02 14:57 (北京时间)",
+  "checkedAt": "2027-01-02 15:01 (北京时间)",
+  "total": 128,
+  "directOk": 69,
+  "cspCount": 59,
   "failedPriority": [],
   "failedOther": [],
   "jars": [
@@ -17,7 +17,7 @@
       "md5ok": true
     },
     {
-      "owner": "观影🆑原盘",
+      "owner": "🍀观影┃4K🍀 · 内置",
       "url": "http://oss4liview.moji.com/thd_file/2026/12/31/6a22c7422ce04211a44f0d7e1dbc50b5.jpg",
       "ok": true,
       "size": 1119315,
@@ -31,14 +31,14 @@
       "md5ok": true
     },
     {
-      "owner": "😉┆光鸭┆4K · 12-15",
+      "owner": "🔋┆6V┆磁力 · 12-15",
       "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_fish_20261215.jpg",
       "ok": true,
       "size": 2998750,
       "md5ok": true
     },
     {
-      "owner": "💡布布┃影视 · 内置",
+      "owner": "🧩热播┃秒播 · 内置",
       "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_d095_20261122.png",
       "ok": true,
       "size": 1126692,
