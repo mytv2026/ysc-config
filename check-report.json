@@ -1,8 +1,8 @@
 {
   "source": "doubao.json",
-  "version": "auto202701021245",
-  "updateTime": "2027-01-02 12:45 (北京时间)",
-  "checkedAt": "2027-01-02 13:01 (北京时间)",
+  "version": "auto202701021356",
+  "updateTime": "2027-01-02 13:56 (北京时间)",
+  "checkedAt": "2027-01-02 14:01 (北京时间)",
   "total": 172,
   "directOk": 103,
   "cspCount": 69,
@@ -10,8 +10,15 @@
   "failedOther": [],
   "jars": [
     {
-      "owner": "🐲配置｜中心 · 内置",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_wex_20261231b.jpg",
+      "owner": "全局spider",
+      "url": "http://oss4liview.moji.com/thd_file/2026/12/31/6a22c7422ce04211a44f0d7e1dbc50b5.jpg",
+      "ok": true,
+      "size": 1119315,
+      "md5ok": true
+    },
+    {
+      "owner": "观影🆑原盘",
+      "url": "http://oss4liview.moji.com/thd_file/2026/12/31/6a22c7422ce04211a44f0d7e1dbc50b5.jpg",
       "ok": true,
       "size": 1119315,
       "md5ok": true
