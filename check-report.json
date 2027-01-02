@@ -2,12 +2,163 @@
   "source": "doubao.json",
   "version": "auto202701021526",
   "updateTime": "2027-01-02 15:26 (北京时间)",
-  "checkedAt": "2027-01-02 17:01 (北京时间)",
+  "checkedAt": "2027-01-02 18:01 (北京时间)",
   "total": 126,
-  "directOk": 67,
+  "directOk": 61,
   "cspCount": 59,
   "failedPriority": [],
-  "failedOther": [],
+  "failedOther": [
+    {
+      "name": "👖网盘 · 外部",
+      "api": "https://jsnz.pages.dev/f/261c1664.py",
+      "reason": "HTTP 404",
+      "attempts": [
+        {
+          "try": 1,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        },
+        {
+          "try": 2,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        },
+        {
+          "try": 3,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        }
+      ]
+    },
+    {
+      "name": "👖动漫 · 外部",
+      "api": "https://jsnz.pages.dev/f/7e20bdb7.py",
+      "reason": "HTTP 404",
+      "attempts": [
+        {
+          "try": 1,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        },
+        {
+          "try": 2,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        },
+        {
+          "try": 3,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        }
+      ]
+    },
+    {
+      "name": "👖音乐 · 外部",
+      "api": "https://jsnz.pages.dev/f/eded33cf.py",
+      "reason": "HTTP 404",
+      "attempts": [
+        {
+          "try": 1,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        },
+        {
+          "try": 2,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        },
+        {
+          "try": 3,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        }
+      ]
+    },
+    {
+      "name": "👖采集 · 外部",
+      "api": "https://jsnz.pages.dev/f/72b7239d.py",
+      "reason": "HTTP 404",
+      "attempts": [
+        {
+          "try": 1,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        },
+        {
+          "try": 2,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        },
+        {
+          "try": 3,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        }
+      ]
+    },
+    {
+      "name": "👖短剧 · 外部",
+      "api": "https://jsnz.pages.dev/f/29b94aff.py",
+      "reason": "HTTP 404",
+      "attempts": [
+        {
+          "try": 1,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        },
+        {
+          "try": 2,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        },
+        {
+          "try": 3,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        }
+      ]
+    },
+    {
+      "name": "👖娱乐 · 外部",
+      "api": "https://jsnz.pages.dev/f/26511242.py",
+      "reason": "HTTP 404",
+      "attempts": [
+        {
+          "try": 1,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        },
+        {
+          "try": 2,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        },
+        {
+          "try": 3,
+          "status": 404,
+          "ok": false,
+          "err": ""
+        }
+      ]
+    }
+  ],
   "jars": [
     {
       "owner": "全局spider",
