@@ -1,5 +1,5 @@
 {
-  "version": 17,
+  "version": 18,
   "default": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_mytv_full_20261225_v6.json.gz",
   "sources": [
     {
@@ -44,12 +44,12 @@
     },
     {
       "name": "直播｜ZBDS央视卫视（386台）",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_zbds_clean_20270102.txt",
+      "url": "https://raw.githubusercontent.com/mytv2026/ysc-config/refs/heads/main/pkg/xw_src_zbds_clean_20270102.txt",
       "enabled": true
     },
     {
       "name": "直播｜THCY8（实测887条可用）",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_thcy8_clean_20270102.m3u",
+      "url": "https://raw.githubusercontent.com/mytv2026/ysc-config/refs/heads/main/pkg/xw_src_thcy8_clean_20270102.m3u",
       "enabled": true
     }
   ]
