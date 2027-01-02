@@ -1,19 +1,19 @@
 {
   "source": "doubao.json",
-  "version": "auto202701021457",
-  "updateTime": "2027-01-02 14:57 (北京时间)",
-  "checkedAt": "2027-01-02 15:01 (北京时间)",
-  "total": 128,
-  "directOk": 69,
+  "version": "auto202701021526",
+  "updateTime": "2027-01-02 15:26 (北京时间)",
+  "checkedAt": "2027-01-02 16:01 (北京时间)",
+  "total": 126,
+  "directOk": 67,
   "cspCount": 59,
   "failedPriority": [],
   "failedOther": [],
   "jars": [
     {
       "owner": "全局spider",
-      "url": "http://oss4liview.moji.com/thd_file/2026/12/31/6a22c7422ce04211a44f0d7e1dbc50b5.jpg",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_slim_20270102.jpg",
       "ok": true,
-      "size": 1119315,
+      "size": 5905389,
       "md5ok": true
     },
     {
@@ -21,41 +21,6 @@
       "url": "http://oss4liview.moji.com/thd_file/2026/12/31/6a22c7422ce04211a44f0d7e1dbc50b5.jpg",
       "ok": true,
       "size": 1119315,
-      "md5ok": true
-    },
-    {
-      "owner": "🌞橘汁 · 12-27",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_univ_cfgfix_20261227.jpg",
-      "ok": true,
-      "size": 7519666,
-      "md5ok": true
-    },
-    {
-      "owner": "🔋┆6V┆磁力 · 12-15",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_fish_20261215.jpg",
-      "ok": true,
-      "size": 2998750,
-      "md5ok": true
-    },
-    {
-      "owner": "🧩热播┃秒播 · 内置",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_d095_20261122.png",
-      "ok": true,
-      "size": 1126692,
-      "md5ok": true
-    },
-    {
-      "owner": "💡厂长丨影视 · 内置",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_ouge_20261224.png",
-      "ok": true,
-      "size": 1114404,
-      "md5ok": true
-    },
-    {
-      "owner": "🈯指南原盘 ⑤ · 内置",
-      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/jar_piandan_20261215.jpg",
-      "ok": true,
-      "size": 2998750,
       "md5ok": true
     }
   ],
