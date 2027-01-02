@@ -1,0 +1,3867 @@
+#EXTM3U
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://222.223.41.27:8888/hls/1/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://222.223.41.27:8888/hls/2/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://222.223.41.27:8888/hls/3/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://222.223.41.27:8888/hls/4/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://222.223.41.27:8888/hls/5/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+http://183.129.255.66:8480/hls/6/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://222.223.41.27:8888/hls/6/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://222.223.41.27:8888/hls/7/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://222.223.41.27:8888/hls/8/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://222.223.41.27:8888/hls/9/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://222.223.41.27:8888/hls/10/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://222.223.41.27:8888/hls/11/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://222.223.41.27:8888/hls/12/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://222.223.41.27:8888/hls/13/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://222.223.41.27:8888/hls/14/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://222.223.41.27:8888/hls/15/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://183.129.255.66:8480/hls/1/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://183.129.255.66:8480/hls/2/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://183.129.255.66:8480/hls/3/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://183.129.255.66:8480/hls/4/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://183.129.255.66:8480/hls/5/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+http://183.129.255.66:8480/hls/6/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://183.129.255.66:8480/hls/7/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://183.129.255.66:8480/hls/8/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://183.129.255.66:8480/hls/9/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://183.129.255.66:8480/hls/10/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://183.129.255.66:8480/hls/11/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://183.129.255.66:8480/hls/12/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://183.129.255.66:8480/hls/13/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://183.129.255.66:8480/hls/14/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://183.129.255.66:8480/hls/15/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://183.129.255.66:8480/hls/16/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://183.129.255.66:8480/hls/17/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://183.129.255.66:8480/hls/18/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://180.165.8.71:19999/rtp/233.18.204.114:5140
+#EXTINF:-1 group-title="央卫IPV4",广西卫视
+http://222.223.41.27:8888/hls/46/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://222.223.41.27:8888/hls/45/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://222.223.41.27:8888/hls/40/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",海南卫视
+http://183.237.71.182:40000/hls/45/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",海南卫视
+https://kavencat01.kodview.com/live/hnntv.php?id=hnws
+#EXTINF:-1 group-title="央卫IPV4",三沙卫视
+https://tv1288.xyz/hainantv.php?proxy=1&id=ssws
+#EXTINF:-1 group-title="央卫IPV4",三沙卫视
+https://kavencat01.kodview.com/live/hnntv.php?id=ssws
+#EXTINF:-1 group-title="央卫IPV4",三沙卫视
+http://47.108.20.161:8866/hainan/hainan.php?id=ssws
+#EXTINF:-1 group-title="央卫IPV4",三沙卫视
+https://livessws.hnntv.cn/live/ssws_260111hnntv.m3u8?_upt=78873a951791187077
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://222.223.41.27:8888/hls/27/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://222.223.41.27:8888/hls/42/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://222.223.41.27:8888/hls/29/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://222.223.41.27:8888/hls/28/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://222.223.41.27:8888/hls/44/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",厦门卫视
+https://live.chinacert.cftest5.cn/zgst/live/xiamen
+#EXTINF:-1 group-title="央卫IPV4",海峡卫视
+http://woc.iiiya.cn:18888/rtp/239.61.2.151:8894
+#EXTINF:-1 group-title="央卫IPV4",海峡卫视
+http://e1.woc.iiiya.cn:18888/rtp/239.61.2.151:8894
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://222.223.41.27:8888/hls/31/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://222.223.41.27:8888/hls/32/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://222.223.41.27:8888/hls/16/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://222.223.41.27:8888/hls/34/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://222.223.41.27:8888/hls/37/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://175.154.151.98:808/hls/26/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://222.223.41.27:8888/hls/43/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://222.223.41.27:8888/hls/39/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://192.151.150.154/live/ynwshd.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://222.223.41.27:8888/hls/38/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://222.223.41.27:8888/hls/41/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://222.223.41.27:8888/hls/30/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://222.223.41.27:8888/hls/36/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://222.223.41.27:8888/hls/33/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://222.223.41.27:8888/hls/47/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广西卫视
+https://live.chinacert.cftest5.cn/zgst/live/guangxi
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://36.110.54.118:866/hls/32/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://36.110.54.118:866/hls/26/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://36.110.54.118:866/hls/28/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://36.110.54.118:866/hls/27/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://36.110.54.118:866/hls/29/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://36.110.54.118:866/hls/24/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://36.110.54.118:866/hls/30/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://36.110.54.118:866/hls/14/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://36.110.54.118:866/hls/33/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广西卫视
+http://221.7.175.154:8445/tsfile/live/0113_2.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://118.122.144.115:8888/newlive/live/hls/31/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://118.122.144.115:8888/newlive/live/hls/33/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://118.122.144.115:8888/newlive/live/hls/22/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://118.122.144.115:8888/newlive/live/hls/20/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://118.122.144.115:8888/newlive/live/hls/21/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://118.122.144.115:8888/newlive/live/hls/19/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://118.122.144.115:8888/newlive/live/hls/25/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://118.122.144.115:8888/newlive/live/hls/23/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://118.122.144.115:8888/newlive/live/hls/18/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://118.122.144.115:8888/newlive/live/hls/26/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://118.122.144.115:8888/newlive/live/hls/27/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://118.122.144.115:8888/newlive/live/hls/28/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://118.122.144.115:8888/newlive/live/hls/29/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://118.122.144.115:8888/newlive/live/hls/30/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://118.122.144.115:8888/newlive/live/hls/24/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://36.110.54.118:866/hls/1/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://36.110.54.118:866/hls/2/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://36.110.54.118:866/hls/3/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://36.110.54.118:866/hls/4/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://36.110.54.118:866/hls/5/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+http://36.110.54.118:866/hls/13/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://36.110.54.118:866/hls/6/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://36.110.54.118:866/hls/7/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://36.110.54.118:866/hls/8/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://36.110.54.118:866/hls/9/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://36.110.54.118:866/hls/10/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://36.110.54.118:866/hls/11/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://36.110.54.118:866/hls/12/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://183.129.255.66:8480/hls/17/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://113.26.251.182:8009/hls/1/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://113.26.251.182:8009/hls/2/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://113.26.251.182:8009/hls/3/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://116.1.148.123:9901/newlive/live/hls/4/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://113.26.251.182:8009/hls/5/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+http://113.26.251.182:8009/hls/18/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://113.26.251.182:8009/hls/6/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://113.26.251.182:8009/hls/7/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://113.26.251.182:8009/hls/8/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://113.26.251.182:8009/hls/9/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://113.26.251.182:8009/hls/10/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://183.129.255.66:8480/hls/12/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://113.26.251.182:8009/hls/12/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://183.129.255.66:8480/hls/14/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://113.26.251.182:8009/hls/14/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://116.1.148.123:9901/newlive/live/hls/14/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://183.129.255.66:8480/hls/17/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://113.26.251.182:8009/hls/17/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://121.57.88.206:898/hls/1/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://121.57.88.206:898/hls/2/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://121.57.88.206:898/hls/3/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://121.57.88.206:898/hls/4/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://121.57.88.206:898/hls/5/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+http://121.57.88.206:898/hls/18/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://121.57.88.206:898/hls/6/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://121.57.88.206:898/hls/7/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://121.57.88.206:898/hls/8/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://121.57.88.206:898/hls/9/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://121.57.88.206:898/hls/10/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://121.57.88.206:898/hls/11/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://61.145.242.11:9088/hls/15/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://121.57.88.206:898/hls/16/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://121.57.88.206:898/hls/17/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://120.40.39.246:352/newlive/live/hls/1/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://120.40.39.246:352/newlive/live/hls/2/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://120.40.39.246:352/newlive/live/hls/3/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://120.40.39.246:352/newlive/live/hls/4/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://120.40.39.246:352/newlive/live/hls/5/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+http://120.40.39.246:352/newlive/live/hls/6/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://120.40.39.246:352/newlive/live/hls/7/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://120.40.39.246:352/newlive/live/hls/8/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://120.40.39.246:352/newlive/live/hls/9/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://120.40.39.246:352/newlive/live/hls/10/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://120.40.39.246:352/newlive/live/hls/11/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://120.40.39.246:352/newlive/live/hls/12/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://120.40.39.246:352/newlive/live/hls/13/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://120.40.39.246:352/newlive/live/hls/14/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://120.40.39.246:352/newlive/live/hls/15/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://120.40.39.246:352/newlive/live/hls/16/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://120.40.39.246:352/newlive/live/hls/25/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://120.40.39.246:352/newlive/live/hls/28/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",海南卫视
+http://iptv.xxika.net:8188/rtp/239.253.43.35:5146
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://120.40.39.246:352/newlive/live/hls/21/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://120.40.39.246:352/newlive/live/hls/20/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://120.40.39.246:352/newlive/live/hls/22/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://120.40.39.246:352/newlive/live/hls/23/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://120.40.39.246:352/newlive/live/hls/19/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://120.40.39.246:352/newlive/live/hls/37/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://120.40.39.246:352/newlive/live/hls/32/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://120.40.39.246:352/newlive/live/hls/24/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://120.40.39.246:352/newlive/live/hls/38/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://120.40.39.246:352/newlive/live/hls/33/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://120.40.39.246:352/newlive/live/hls/36/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://183.129.255.66:8480/hls/40/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://120.40.39.246:352/newlive/live/hls/30/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://120.40.39.246:352/newlive/live/hls/26/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://120.40.39.246:352/newlive/live/hls/31/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://120.40.39.246:352/newlive/live/hls/27/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://120.40.39.246:352/newlive/live/hls/34/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://120.40.39.246:352/newlive/live/hls/35/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://222.223.41.27:8888/hls/47/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://204.12.221.218:8181/3m1080p/jlws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",陕西卫视
+http://111.221.137.234:44330/tsfile/live/0116_2.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 group-title="央卫IPV4",陕西卫视
+http://204.12.221.218:8181/3m1080p/snws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+http://192.151.150.154/live/gswshd.m3u8
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+http://198.204.228.26/live/gswshd.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://183.129.255.66:8480/hls/1/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://183.129.255.66:8480/hls/2/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://183.129.255.66:8480/hls/3/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://183.129.255.66:8480/hls/4/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://183.129.255.66:8480/hls/5/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+http://183.129.255.66:8480/hls/6/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://183.129.255.66:8480/hls/7/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://183.129.255.66:8480/hls/8/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://183.129.255.66:8480/hls/9/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://183.129.255.66:8480/hls/10/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://183.129.255.66:8480/hls/11/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://183.129.255.66:8480/hls/12/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://183.129.255.66:8480/hls/13/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://183.129.255.66:8480/hls/14/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://183.129.255.66:8480/hls/15/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://183.129.255.66:8480/hls/16/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://183.129.255.66:8480/hls/17/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://183.129.255.66:8480/hls/18/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://183.129.255.66:8480/hls/31/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://183.129.255.66:8480/hls/34/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://183.129.255.66:8480/hls/32/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://183.129.255.66:8480/hls/33/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://183.129.255.66:8480/hls/30/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://183.129.255.66:8480/hls/27/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://183.129.255.66:8480/hls/29/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://183.129.255.66:8480/hls/42/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://183.129.255.66:8480/hls/35/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://183.129.255.66:8480/hls/39/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://183.129.255.66:8480/hls/36/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://183.129.255.66:8480/hls/37/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://183.129.255.66:8480/hls/40/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://183.129.255.66:8480/hls/41/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://183.129.255.66:8480/hls/28/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://183.129.255.66:8480/hls/44/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://183.129.255.66:8480/hls/38/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://183.129.255.66:8480/hls/46/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+https://live.chinacert.cftest5.cn/zgst/live/tianjin
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+https://live.chinacert.cftest5.cn/zgst/live/yunnan
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+https://live.chinacert.cftest5.cn/zgst/live/liaoning
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+https://live.chinacert.cftest5.cn/zgst/live/gansu
+#EXTINF:-1 group-title="央卫IPV4",西藏卫视
+http://221.7.175.154:8445/tsfile/live/1017_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="央卫IPV4",三沙卫视
+https://live.chinacert.cftest5.cn/zgst/live/sansha
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://120.198.84.146:9901/tsfile/live/1023_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://120.198.84.146:9901/tsfile/live/1024_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://120.198.84.146:9901/tsfile/live/1025_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+http://120.198.84.146:9901/tsfile/live/1005_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://120.198.84.146:9901/tsfile/live/1027_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://120.198.84.146:9901/tsfile/live/1029_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://120.198.84.146:9901/tsfile/live/1030_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://120.198.84.146:9901/tsfile/live/1031_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://120.198.84.146:9901/tsfile/live/1032_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://120.198.84.146:9901/tsfile/live/1033_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://120.198.84.146:9901/tsfile/live/1034_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://120.198.84.146:9901/tsfile/live/1036_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://120.198.84.146:9901/tsfile/live/1037_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://120.198.84.146:9901/tsfile/live/1087_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://120.198.84.146:9901/tsfile/live/1080_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://120.198.84.146:9901/tsfile/live/1042_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://120.198.84.146:9901/tsfile/live/1066_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://120.198.84.146:9901/tsfile/live/1045_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",兵团卫视
+http://120.198.84.146:9901/tsfile/live/1071_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://120.198.84.146:9901/tsfile/live/1063_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://120.198.84.146:9901/tsfile/live/1090_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://120.198.84.146:9901/tsfile/live/1049_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://120.198.84.146:9901/tsfile/live/1022_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",宁夏卫视
+http://120.198.84.146:9901/tsfile/live/1056_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://120.198.84.146:9901/tsfile/live/1060_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://120.198.84.146:9901/tsfile/live/1061_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山西卫视
+http://120.198.84.146:9901/tsfile/live/1088_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://120.198.84.146:9901/tsfile/live/1000_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广西卫视
+http://120.198.84.146:9901/tsfile/live/1044_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://120.198.84.146:9901/tsfile/live/1051_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://120.198.84.146:9901/tsfile/live/1048_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://120.198.84.146:9901/tsfile/live/1083_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://120.198.84.146:9901/tsfile/live/1046_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://120.198.84.146:9901/tsfile/live/1047_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://120.198.84.146:9901/tsfile/live/1052_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://120.198.84.146:9901/tsfile/live/1043_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://120.198.84.146:9901/tsfile/live/1039_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://120.198.84.146:9901/tsfile/live/1041_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://120.198.84.146:9901/tsfile/live/1055_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://120.198.84.146:9901/tsfile/live/1058_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",陕西卫视
+http://120.198.84.146:9901/tsfile/live/1064_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",青海卫视
+http://120.198.84.146:9901/tsfile/live/1057_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://120.198.84.146:9901/tsfile/live/1026_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://120.198.84.146:9901/tsfile/live/1028_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://120.198.84.146:9901/tsfile/live/1017_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://120.198.84.146:9901/tsfile/live/1035_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://113.195.172.192:1808/hls/158/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://113.195.172.192:1808/hls/159/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://113.195.172.192:1808/hls/160/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://113.195.172.192:1808/hls/161/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://113.195.172.192:1808/hls/162/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+http://113.195.172.192:1808/hls/163/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://113.195.172.192:1808/hls/165/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://113.195.172.192:1808/hls/166/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://113.195.172.192:1808/hls/167/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://113.195.172.192:1808/hls/168/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://113.195.172.192:1808/hls/169/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://113.195.172.192:1808/hls/170/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://113.195.172.192:1808/hls/171/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://113.195.172.192:1808/hls/172/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://113.195.172.192:1808/hls/173/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://113.195.172.192:1808/hls/174/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://113.195.172.192:1808/hls/178/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://113.195.172.192:1808/hls/42/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://113.195.172.192:1808/hls/140/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://113.195.172.192:1808/hls/181/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://113.195.172.192:1808/hls/182/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://113.195.172.192:1808/hls/183/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://113.195.172.192:1808/hls/184/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://113.195.172.192:1808/hls/186/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://113.195.172.192:1808/hls/187/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://113.195.172.192:1808/hls/188/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://113.195.172.192:1808/hls/190/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://113.195.172.192:1808/hls/191/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://113.195.172.192:1808/hls/192/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://113.195.172.192:1808/hls/194/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://113.195.172.192:1808/hls/195/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://113.195.172.192:1808/hls/196/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山西卫视
+http://113.195.172.192:1808/hls/197/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://113.195.172.192:1808/hls/198/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://113.195.172.192:1808/hls/199/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",青海卫视
+http://113.195.172.192:1808/hls/202/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://113.195.172.192:1808/hls/204/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广西卫视
+http://113.195.172.192:1808/hls/208/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://113.195.172.192:1808/hls/213/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://113.195.172.192:1808/hls/200/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://113.195.172.192:1808/hls/118/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",宁夏卫视
+http://113.195.172.192:1808/hls/205/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",新疆卫视
+http://113.195.172.192:1808/hls/206/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",西藏卫视
+http://113.195.172.192:1808/hls/210/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",兵团卫视
+http://113.195.172.192:1808/hls/211/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+http://113.195.172.192:1808/hls/226/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",三沙卫视
+http://113.195.172.192:1808/hls/222/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",厦门卫视
+http://113.195.172.192:1808/hls/209/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",陕西卫视
+http://113.195.172.192:1808/hls/203/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",海南卫视
+http://113.195.172.192:1808/hls/55/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://183.129.255.66:8480/hls/47/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://36.110.54.118:866/hls/25/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://120.40.39.246:352/newlive/live/hls/29/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://120.198.84.146:9901/tsfile/live/1073_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://113.195.172.192:1808/hls/201/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",内蒙古卫视
+http://113.195.172.192:1808/hls/207/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://1.24.39.180:808/hls/1/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://1.24.39.180:808/hls/2/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://1.24.39.180:808/hls/3/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://1.24.39.180:808/hls/4/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://1.24.39.180:808/hls/5/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+http://223.112.114.228:50080/newlive/live/hls/180/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://1.24.39.180:808/hls/6/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://1.24.39.180:808/hls/7/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://1.24.39.180:808/hls/8/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://1.24.39.180:808/hls/9/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://1.24.39.180:808/hls/10/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://1.24.39.180:808/hls/11/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://1.24.39.180:808/hls/12/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://1.24.39.180:808/hls/13/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://1.24.39.180:808/hls/14/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://1.24.39.180:808/hls/15/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://1.24.39.180:808/hls/60/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://1.24.39.180:808/hls/61/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://122.136.195.178:8085/hls/1/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://122.136.195.178:8085/hls/2/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://122.136.195.178:8085/hls/3/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://122.136.195.178:8085/hls/4/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://122.136.195.178:8085/hls/5/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://122.136.195.178:8085/hls/6/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://122.136.195.178:8085/hls/7/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://122.136.195.178:8085/hls/8/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://122.136.195.178:8085/hls/9/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://122.136.195.178:8085/hls/10/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://122.136.195.178:8085/hls/11/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://122.136.195.178:8085/hls/12/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://122.136.195.178:8085/hls/13/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://122.136.195.178:8085/hls/14/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://122.136.195.178:8085/hls/15/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://122.136.195.178:8085/hls/16/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://122.136.195.178:8085/hls/17/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://120.198.84.146:9901/tsfile/live/1000_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://120.198.84.146:9901/tsfile/live/1083_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://120.198.84.146:9901/tsfile/live/1096_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://120.198.84.146:9901/tsfile/live/1090_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",三沙卫视
+http://yanshifen.top:8889/rtp/239.253.43.113:5146
+#EXTINF:-1 group-title="央卫IPV4",三沙卫视
+https://live.chinacert.cftest5.cn/zgst/live/sansha
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://180.165.8.71:19999/rtp/233.18.204.52:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://180.165.8.71:19999/rtp/233.18.204.68:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://180.165.8.71:19999/rtp/233.18.204.69:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://180.165.8.71:19999/rtp/233.18.204.70:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://180.165.8.71:19999/rtp/233.18.204.71:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+http://180.165.8.71:19999/rtp/233.18.204.67:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://180.165.8.71:19999/rtp/233.18.204.72:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://180.165.8.71:19999/rtp/233.18.204.73:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://180.165.8.71:19999/rtp/233.18.204.74:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://180.165.8.71:19999/rtp/233.18.204.75:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://180.165.8.71:19999/rtp/233.18.204.76:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://180.165.8.71:19999/rtp/233.18.204.77:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://180.165.8.71:19999/rtp/233.18.204.78:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://180.165.8.71:19999/rtp/233.18.204.79:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://180.165.8.71:19999/rtp/233.18.204.80:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://180.165.8.71:19999/rtp/233.18.204.81:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://180.165.8.71:19999/rtp/233.18.204.82:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://180.165.8.71:19999/rtp/233.18.204.83:5140
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://180.165.8.71:19999/rtp/233.18.204.99:5140
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://180.165.8.71:19999/rtp/233.18.204.100:5140
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://180.165.8.71:19999/rtp/233.18.204.85:5140
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://180.165.8.71:19999/rtp/233.18.204.84:5140
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://180.165.8.71:19999/rtp/233.18.204.51:5140
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://180.165.8.71:19999/rtp/233.18.204.89:5140
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://180.165.8.71:19999/rtp/233.18.204.87:5140
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://180.165.8.71:19999/rtp/233.18.204.91:5140
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://180.165.8.71:19999/rtp/233.18.204.97:5140
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://180.165.8.71:19999/rtp/233.18.204.101:5140
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://180.165.8.71:19999/rtp/233.18.204.106:5140
+#EXTINF:-1 group-title="央卫IPV4",广西卫视
+http://180.165.8.71:19999/rtp/233.18.204.107:5140
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://180.165.8.71:19999/rtp/233.18.204.93:5140
+#EXTINF:-1 group-title="央卫IPV4",山西卫视
+http://180.165.8.71:19999/rtp/233.18.204.211:5140
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://180.165.8.71:19999/rtp/233.18.204.95:5140
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://180.165.8.71:19999/rtp/233.18.204.92:5140
+#EXTINF:-1 group-title="央卫IPV4",海南卫视
+http://180.165.8.71:19999/rtp/233.18.204.102:5140
+#EXTINF:-1 group-title="央卫IPV4",陕西卫视
+http://180.165.8.71:19999/rtp/233.18.204.223:5140
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://180.165.8.71:19999/rtp/233.18.204.94:5140
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://180.165.8.71:19999/rtp/233.18.204.108:5140
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://180.165.8.71:19999/rtp/233.18.204.96:5140
+#EXTINF:-1 group-title="央卫IPV4",内蒙古卫视
+http://180.165.8.71:19999/rtp/233.18.204.217:5140
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://180.165.8.71:19999/rtp/233.18.204.86:5140
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://180.165.8.71:19999/rtp/233.18.204.88:5140
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://180.165.8.71:19999/rtp/233.18.204.105:5140
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://180.165.8.71:19999/rtp/233.18.204.103:5140
+#EXTINF:-1 group-title="央卫IPV4",宁夏卫视
+http://180.165.8.71:19999/rtp/233.18.204.230:5140
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+http://180.165.8.71:19999/rtp/233.18.204.110:5140
+#EXTINF:-1 group-title="央卫IPV4",青海卫视
+http://180.165.8.71:19999/rtp/233.18.204.112:5140
+#EXTINF:-1 group-title="央卫IPV4",新疆卫视
+http://180.165.8.71:19999/rtp/233.18.204.220:5140
+#EXTINF:-1 group-title="央卫IPV4",西藏卫视
+http://180.165.8.71:19999/rtp/233.18.204.222:5140
+#EXTINF:-1 group-title="央卫IPV4",兵团卫视
+http://180.165.8.71:19999/rtp/233.18.204.221:5140
+#EXTINF:-1 group-title="央卫IPV4",三沙卫视
+http://180.165.8.71:19999/rtp/233.18.204.172:5140
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://180.165.8.71:19999/rtp/233.18.204.90:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://114.242.62.109:888/hls/1/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://114.242.62.109:888/hls/2/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://114.242.62.109:888/hls/3/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://114.242.62.109:888/hls/4/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://114.242.62.109:888/hls/5/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://114.242.62.109:888/hls/6/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://114.242.62.109:888/hls/7/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://114.242.62.109:888/hls/8/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://114.242.62.109:888/hls/9/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://114.242.62.109:888/hls/10/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://114.242.62.109:888/hls/11/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://114.242.62.109:888/hls/12/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://114.242.62.109:888/hls/13/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://114.242.62.109:888/hls/14/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://114.242.62.109:888/hls/15/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://114.242.62.109:888/hls/17/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://114.242.62.109:888/hls/28/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://114.242.62.109:888/hls/29/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://114.242.62.109:888/hls/30/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://114.242.62.109:888/hls/31/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://114.242.62.109:888/hls/32/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://114.242.62.109:888/hls/33/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://114.242.62.109:888/hls/34/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://114.242.62.109:888/hls/35/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",兵团卫视
+http://114.242.62.109:888/hls/36/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://114.242.62.109:888/hls/37/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://114.242.62.109:888/hls/38/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://114.242.62.109:888/hls/39/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://114.242.62.109:888/hls/40/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://114.242.62.109:888/hls/41/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://114.242.62.109:888/hls/42/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://114.242.62.109:888/hls/43/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://114.242.62.109:888/hls/44/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://114.242.62.109:888/hls/45/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://114.242.62.109:888/hls/46/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://114.242.62.109:888/hls/47/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广西卫视
+http://114.242.62.109:888/hls/48/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",陕西卫视
+http://114.242.62.109:888/hls/50/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山西卫视
+http://114.242.62.109:888/hls/51/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",内蒙古卫视
+http://114.242.62.109:888/hls/52/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://27.129.145.110:4433/hls/1/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://27.129.145.110:4433/hls/2/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://27.129.145.110:4433/hls/3/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://27.129.145.110:4433/hls/4/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://27.129.145.110:4433/hls/5/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://27.129.145.110:4433/hls/6/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://27.129.145.110:4433/hls/7/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://27.129.145.110:4433/hls/8/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://27.129.145.110:4433/hls/9/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://27.129.145.110:4433/hls/10/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://27.129.145.110:4433/hls/11/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://27.129.145.110:4433/hls/12/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://27.129.145.110:4433/hls/13/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://27.129.145.110:4433/hls/14/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://27.129.145.110:4433/hls/15/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://27.129.145.110:4433/hls/16/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://27.129.145.110:4433/hls/17/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",三沙卫视
+http://www.zlizi.cn:4023/rtp/239.76.246.74:1234
+#EXTINF:-1 group-title="央卫IPV4",三沙卫视
+http://www.zlizi.cn:4023/rtp/239.76.253.74:9000
+#EXTINF:-1 group-title="央卫IPV4",陕西卫视
+http://www.zlizi.cn:4023/rtp/239.76.254.76:9000
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+http://www.zlizi.cn:4023/rtp/239.76.253.94:9000
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+http://www.zlizi.cn:4023/rtp/239.76.246.94:1234
+#EXTINF:-1 group-title="央卫IPV4",宁夏卫视
+http://www.zlizi.cn:4023/rtp/239.76.252.107:9000
+#EXTINF:-1 group-title="央卫IPV4",宁夏卫视
+http://www.zlizi.cn:4023/rtp/239.76.245.107:1234
+#EXTINF:-1 group-title="央卫IPV4",青海卫视
+http://www.zlizi.cn:4023/rtp/239.76.254.132:9000
+#EXTINF:-1 group-title="央卫IPV4",兵团卫视
+http://www.zlizi.cn:4023/rtp/239.76.252.232:9000
+#EXTINF:-1 group-title="央卫IPV4",兵团卫视
+http://www.zlizi.cn:4023/rtp/239.76.245.232:1234
+#EXTINF:-1 group-title="央卫IPV4",西藏卫视
+http://www.zlizi.cn:4023/rtp/239.76.252.108:9000
+#EXTINF:-1 group-title="央卫IPV4",西藏卫视
+http://www.zlizi.cn:4023/rtp/239.76.245.108:1234
+#EXTINF:-1 group-title="央卫IPV4",新疆卫视
+http://www.zlizi.cn:4023/rtp/239.76.252.109:9000
+#EXTINF:-1 group-title="央卫IPV4",新疆卫视
+http://www.zlizi.cn:4023/rtp/239.76.245.109:1234
+#EXTINF:-1 group-title="央卫IPV4",内蒙古卫视
+http://www.zlizi.cn:4023/rtp/239.76.252.106:9000
+#EXTINF:-1 group-title="央卫IPV4",青海卫视
+http://shangkeyou.9966.org:4001/rtp/239.253.254.195:8000
+#EXTINF:-1 group-title="央卫IPV4",宁夏卫视
+http://139.213.240.6:4203/rtp/239.0.2.4:5670
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+http://139.213.240.6:4203/rtp/239.0.3.22:5670
+#EXTINF:-1 group-title="央卫IPV4",青海卫视
+http://139.213.240.6:4203/rtp/239.0.2.42:5670
+#EXTINF:-1 group-title="央卫IPV4",西藏卫视
+http://139.213.240.6:4203/rtp/239.0.2.133:5670
+#EXTINF:-1 group-title="央卫IPV4",兵团卫视
+http://139.213.240.6:4203/rtp/239.0.2.56:5670
+#EXTINF:-1 group-title="央卫IPV4",新疆卫视
+http://139.213.240.6:4203/rtp/239.0.2.5:5670
+#EXTINF:-1 group-title="央卫IPV4",三沙卫视
+http://home.chenpingfeng.com:14022/udp/239.253.43.113:5146
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://39.150.102.131:19901/tsfile/live/0001_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://39.150.102.131:19901/tsfile/live/0002_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://39.150.102.131:19901/tsfile/live/0003_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://39.150.102.131:19901/tsfile/live/0004_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://39.150.102.131:19901/tsfile/live/0005_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+http://39.150.102.131:19901/tsfile/live/0017_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://39.150.102.131:19901/tsfile/live/0006_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://39.150.102.131:19901/tsfile/live/0007_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://39.150.102.131:19901/tsfile/live/0008_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://39.150.102.131:19901/tsfile/live/0009_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://39.150.102.131:19901/tsfile/live/0010_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://39.150.102.131:19901/tsfile/live/0011_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://39.150.102.131:19901/tsfile/live/0012_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://39.150.102.131:19901/tsfile/live/0013_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://39.150.102.131:19901/tsfile/live/0014_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://39.150.102.131:19901/tsfile/live/0015_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://39.150.102.131:19901/tsfile/live/0139_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://39.150.102.131:19901/tsfile/live/0128_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://39.150.102.131:19901/tsfile/live/0127_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://39.150.102.131:19901/tsfile/live/0124_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://39.150.102.131:19901/tsfile/live/0122_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://39.150.102.131:19901/tsfile/live/0107_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://39.150.102.131:19901/tsfile/live/0135_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://39.150.102.131:19901/tsfile/live/0131_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://39.150.102.131:19901/tsfile/live/0130_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://39.150.102.131:19901/tsfile/live/0126_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://39.150.102.131:19901/tsfile/live/0132_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://39.150.102.131:19901/tsfile/live/0143_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://39.150.102.131:19901/tsfile/live/0138_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://39.150.102.131:19901/tsfile/live/0123_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://39.150.102.131:19901/tsfile/live/0119_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://39.150.102.131:19901/tsfile/live/0120_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://39.150.102.131:19901/tsfile/live/0121_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://39.150.102.131:19901/tsfile/live/0137_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://39.150.102.131:19901/tsfile/live/0142_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://39.150.102.131:19901/tsfile/live/0125_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广西卫视
+http://39.150.102.131:19901/tsfile/live/0113_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://39.150.102.131:19901/tsfile/live/0117_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://39.150.102.131:19901/tsfile/live/0116_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山西卫视
+http://39.150.102.131:19901/tsfile/live/0118_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",陕西卫视
+http://39.150.102.131:19901/tsfile/live/0136_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+http://39.150.102.131:19901/tsfile/live/0141_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",宁夏卫视
+http://39.150.102.131:19901/tsfile/live/0112_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",青海卫视
+http://39.150.102.131:19901/tsfile/live/0140_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",内蒙古卫视
+http://39.150.102.131:19901/tsfile/live/0109_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",西藏卫视
+http://39.150.102.131:19901/tsfile/live/0111_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",新疆卫视
+http://39.150.102.131:19901/tsfile/live/0110_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",兵团卫视
+http://39.150.102.131:19901/tsfile/live/0017_6.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://gfr.x3322.net:9901/tsfile/live/1066_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://gfr.x3322.net:9901/tsfile/live/1067_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://gfr.x3322.net:9901/tsfile/live/1068_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://gfr.x3322.net:9901/tsfile/live/1069_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://gfr.x3322.net:9901/tsfile/live/1070_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://gfr.x3322.net:9901/tsfile/live/1071_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://gfr.x3322.net:9901/tsfile/live/1072_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://gfr.x3322.net:9901/tsfile/live/1073_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://gfr.x3322.net:9901/tsfile/live/1074_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://gfr.x3322.net:9901/tsfile/live/1075_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://gfr.x3322.net:9901/tsfile/live/1076_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://gfr.x3322.net:9901/tsfile/live/1077_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://gfr.x3322.net:9901/tsfile/live/1078_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://gfr.x3322.net:9901/tsfile/live/1079_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://gfr.x3322.net:9901/tsfile/live/1080_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://gfr.x3322.net:9901/tsfile/live/1081_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://gfr.x3322.net:9901/tsfile/live/1082_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+http://gfr.x3322.net:9901/tsfile/live/1083_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://gfr.x3322.net:9901/tsfile/live/1084_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://gfr.x3322.net:9901/tsfile/live/1085_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://gfr.x3322.net:9901/tsfile/live/1086_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://gfr.x3322.net:9901/tsfile/live/1087_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://gfr.x3322.net:9901/tsfile/live/1088_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://gfr.x3322.net:9901/tsfile/live/1089_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://gfr.x3322.net:9901/tsfile/live/1090_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://gfr.x3322.net:9901/tsfile/live/1091_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://gfr.x3322.net:9901/tsfile/live/1092_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://gfr.x3322.net:9901/tsfile/live/1093_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://gfr.x3322.net:9901/tsfile/live/1094_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://gfr.x3322.net:9901/tsfile/live/1095_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://gfr.x3322.net:9901/tsfile/live/1096_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://gfr.x3322.net:9901/tsfile/live/1097_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://gfr.x3322.net:9901/tsfile/live/1098_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://gfr.x3322.net:9901/tsfile/live/1099_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://gfr.x3322.net:9901/tsfile/live/1100_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://www.frankgb.cn:4022/udp/239.49.8.19:9614
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://www.frankgb.cn:4022/udp/239.49.8.50:9802
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://www.frankgb.cn:4022/udp/239.49.8.74:8000
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://www.frankgb.cn:4022/udp/239.49.8.51:9806
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://www.frankgb.cn:4022/udp/239.49.8.75:8000
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://www.frankgb.cn:4022/udp/239.49.8.76:8000
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://www.frankgb.cn:4022/udp/239.49.0.126:8000
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://www.frankgb.cn:4022/udp/239.49.8.77:8000
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://www.frankgb.cn:4022/udp/239.49.8.53:9814
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://www.frankgb.cn:4022/udp/239.49.8.54:9818
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://www.frankgb.cn:4022/udp/239.49.0.127:8000
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://www.frankgb.cn:4022/udp/239.49.8.55:9822
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://www.frankgb.cn:4022/udp/239.49.8.109:8000
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://www.frankgb.cn:4022/udp/239.49.8.56:9826
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://www.frankgb.cn:4022/udp/239.49.0.128:8000
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://www.frankgb.cn:4022/udp/239.49.8.31:8000
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://www.frankgb.cn:4022/udp/239.49.8.52:9810
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://www.frankgb.cn:4022/udp/239.49.8.11:9414
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://www.frankgb.cn:4022/udp/239.49.8.17:9606
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://www.frankgb.cn:4022/udp/239.49.8.20:9618
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://www.frankgb.cn:4022/udp/239.49.8.12:9418
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://www.frankgb.cn:4022/udp/239.49.8.13:9422
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://www.frankgb.cn:4022/udp/239.49.8.15:9430
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://www.frankgb.cn:4022/udp/239.49.8.110:8000
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://www.frankgb.cn:4022/udp/239.49.8.7:9306
+#EXTINF:-1 group-title="央卫IPV4",山西卫视
+http://www.frankgb.cn:4022/udp/239.49.1.55:8000
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://www.frankgb.cn:4022/udp/239.49.8.35:8620
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://www.frankgb.cn:4022/udp/239.49.8.80:8000
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://www.frankgb.cn:4022/udp/239.49.8.57:9830
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://www.frankgb.cn:4022/udp/239.49.8.112:8000
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://www.frankgb.cn:4022/udp/239.49.8.114:8000
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://www.frankgb.cn:4022/udp/239.49.8.8:9632
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://www.frankgb.cn:4022/udp/239.49.8.29:8000
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://www.frankgb.cn:4022/udp/239.49.8.111:8000
+#EXTINF:-1 group-title="央卫IPV4",广西卫视
+http://www.frankgb.cn:4022/udp/239.49.8.10:8000
+#EXTINF:-1 group-title="央卫IPV4",海南卫视
+http://www.frankgb.cn:4022/udp/239.49.8.83:8000
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://www.frankgb.cn:4022/udp/239.49.8.48:8000
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://www.frankgb.cn:4022/udp/239.49.8.14:9426
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://www.frankgb.cn:4022/udp/239.49.8.113:8000
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://www.frankgb.cn:4022/udp/239.49.0.177:8000
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://www.frankgb.cn:4022/udp/239.49.8.49:8000
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+http://www.frankgb.cn:4022/udp/239.49.0.250:8000
+#EXTINF:-1 group-title="央卫IPV4",青海卫视
+http://www.frankgb.cn:4022/udp/239.49.0.81:8000
+#EXTINF:-1 group-title="央卫IPV4",宁夏卫视
+http://www.frankgb.cn:4022/udp/239.49.1.60:8000
+#EXTINF:-1 group-title="央卫IPV4",三沙卫视
+http://www.frankgb.cn:4022/udp/239.49.0.167:8000
+#EXTINF:-1 group-title="央卫IPV4",西藏卫视
+http://www.frankgb.cn:4022/udp/239.49.1.56:8000
+#EXTINF:-1 group-title="央卫IPV4",新疆卫视
+http://www.frankgb.cn:4022/udp/239.49.1.57:8000
+#EXTINF:-1 group-title="央卫IPV4",兵团卫视
+http://www.frankgb.cn:4022/udp/239.49.1.58:8000
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://180.165.8.71:19999/rtp/233.18.204.52:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://180.165.8.71:19999/rtp/233.18.204.68:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://180.165.8.71:19999/rtp/233.18.204.69:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://180.165.8.71:19999/rtp/233.18.204.70:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://180.165.8.71:19999/rtp/233.18.204.71:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://180.165.8.71:19999/rtp/233.18.204.67:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://180.165.8.71:19999/rtp/233.18.204.72:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://180.165.8.71:19999/rtp/233.18.204.73:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://180.165.8.71:19999/rtp/233.18.204.74:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://180.165.8.71:19999/rtp/233.18.204.75:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://180.165.8.71:19999/rtp/233.18.204.76:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://180.165.8.71:19999/rtp/233.18.204.77:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://180.165.8.71:19999/rtp/233.18.204.78:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://180.165.8.71:19999/rtp/233.18.204.79:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://180.165.8.71:19999/rtp/233.18.204.80:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://180.165.8.71:19999/rtp/233.18.204.81:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://180.165.8.71:19999/rtp/233.18.204.82:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://180.165.8.71:19999/rtp/233.18.204.83:5140
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://180.165.8.71:19999/rtp/233.18.204.99:5140
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://180.165.8.71:19999/rtp/233.18.204.100:5140
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://180.165.8.71:19999/rtp/233.18.204.85:5140
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://180.165.8.71:19999/rtp/233.18.204.84:5140
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://180.165.8.71:19999/rtp/233.18.204.51:5140
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://180.165.8.71:19999/rtp/233.18.204.89:5140
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://180.165.8.71:19999/rtp/233.18.204.87:5140
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://180.165.8.71:19999/rtp/233.18.204.91:5140
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://180.165.8.71:19999/rtp/233.18.204.97:5140
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://180.165.8.71:19999/rtp/233.18.204.101:5140
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://180.165.8.71:19999/rtp/233.18.204.106:5140
+#EXTINF:-1 group-title="央卫IPV4",广西卫视
+http://180.165.8.71:19999/rtp/233.18.204.107:5140
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://180.165.8.71:19999/rtp/233.18.204.90:5140
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://180.165.8.71:19999/rtp/233.18.204.93:5140
+#EXTINF:-1 group-title="央卫IPV4",山西卫视
+http://180.165.8.71:19999/rtp/233.18.204.211:5140
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://180.165.8.71:19999/rtp/233.18.204.95:5140
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://180.165.8.71:19999/rtp/233.18.204.92:5140
+#EXTINF:-1 group-title="央卫IPV4",陕西卫视
+http://180.165.8.71:19999/rtp/233.18.204.223:5140
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://180.165.8.71:19999/rtp/233.18.204.94:5140
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://180.165.8.71:19999/rtp/233.18.204.108:5140
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://180.165.8.71:19999/rtp/233.18.204.96:5140
+#EXTINF:-1 group-title="央卫IPV4",内蒙古卫视
+http://180.165.8.71:19999/rtp/233.18.204.217:5140
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://180.165.8.71:19999/rtp/233.18.204.86:5140
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://180.165.8.71:19999/rtp/233.18.204.88:5140
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://180.165.8.71:19999/rtp/233.18.204.105:5140
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://180.165.8.71:19999/rtp/233.18.204.103:5140
+#EXTINF:-1 group-title="央卫IPV4",宁夏卫视
+http://180.165.8.71:19999/rtp/233.18.204.230:5140
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+http://180.165.8.71:19999/rtp/233.18.204.110:5140
+#EXTINF:-1 group-title="央卫IPV4",青海卫视
+http://180.165.8.71:19999/rtp/233.18.204.112:5140
+#EXTINF:-1 group-title="央卫IPV4",新疆卫视
+http://180.165.8.71:19999/rtp/233.18.204.220:5140
+#EXTINF:-1 group-title="央卫IPV4",西藏卫视
+http://180.165.8.71:19999/rtp/233.18.204.222:5140
+#EXTINF:-1 group-title="央卫IPV4",兵团卫视
+http://180.165.8.71:19999/rtp/233.18.204.221:5140
+#EXTINF:-1 group-title="央卫IPV4",三沙卫视
+http://180.165.8.71:19999/rtp/233.18.204.172:5140
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://27.129.145.110:4433/hls/1/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://27.129.145.110:4433/hls/2/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://27.129.145.110:4433/hls/3/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://27.129.145.110:4433/hls/4/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://27.129.145.110:4433/hls/5/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://27.129.145.110:4433/hls/6/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://27.129.145.110:4433/hls/7/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://27.129.145.110:4433/hls/8/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://27.129.145.110:4433/hls/9/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://27.129.145.110:4433/hls/10/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://27.129.145.110:4433/hls/11/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://27.129.145.110:4433/hls/12/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://27.129.145.110:4433/hls/13/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://27.129.145.110:4433/hls/14/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://27.129.145.110:4433/hls/15/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://27.129.145.110:4433/hls/16/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://27.129.145.110:4433/hls/17/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://27.129.145.110:4433/hls/18/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://27.129.145.110:4433/hls/23/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://27.129.145.110:4433/hls/24/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://27.129.145.110:4433/hls/25/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://27.129.145.110:4433/hls/26/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://27.129.145.110:4433/hls/27/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://27.129.145.110:4433/hls/28/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://27.129.145.110:4433/hls/29/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://27.129.145.110:4433/hls/30/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://27.129.145.110:4433/hls/31/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://27.129.145.110:4433/hls/32/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://27.129.145.110:4433/hls/33/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://27.129.145.110:4433/hls/34/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://27.129.145.110:4433/hls/35/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://27.129.145.110:4433/hls/36/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://27.129.145.110:4433/hls/37/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://27.129.145.110:4433/hls/38/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://27.129.145.110:4433/hls/39/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://27.129.145.110:4433/hls/40/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://hczn.x3322.net:9901/tsfile/live/0001_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://hczn.x3322.net:9901/tsfile/live/0002_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://hczn.x3322.net:9901/tsfile/live/0003_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://hczn.x3322.net:9901/tsfile/live/0016_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://hczn.x3322.net:9901/tsfile/live/0005_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://hczn.x3322.net:9901/tsfile/live/0006_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://hczn.x3322.net:9901/tsfile/live/0007_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://hczn.x3322.net:9901/tsfile/live/0008_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://hczn.x3322.net:9901/tsfile/live/0009_1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://bztv.tvbus.cc:8081/cdnlive/cctv1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://bztv.tvbus.cc:8081/cdnlive/cctv2.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://bztv.tvbus.cc:8081/cdnlive/cctv3.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://bztv.tvbus.cc:8081/cdnlive/cctv4.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://bztv.tvbus.cc:8081/cdnlive/cctv5.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://bztv.tvbus.cc:8081/cdnlive/cctv6.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://bztv.tvbus.cc:8081/cdnlive/cctv7.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://bztv.tvbus.cc:8081/cdnlive/cctv8.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://bztv.tvbus.cc:8081/cdnlive/cctv9.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://bztv.tvbus.cc:8081/cdnlive/cctv10.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://bztv.tvbus.cc:8081/cdnlive/cctv11.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://bztv.tvbus.cc:8081/cdnlive/cctv12.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://bztv.tvbus.cc:8081/cdnlive/cctv13.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://bztv.tvbus.cc:8081/cdnlive/cctv14.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://bztv.tvbus.cc:8081/cdnlive/cctv15.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://bztv.tvbus.cc:8081/cdnlive/cctv16.m3u8
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://bztv.tvbus.cc:8081/cdnlive/bjws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://bztv.tvbus.cc:8081/cdnlive/dfws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://bztv.tvbus.cc:8081/cdnlive/jsws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://bztv.tvbus.cc:8081/cdnlive/zjws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://bztv.tvbus.cc:8081/cdnlive/hnws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://bztv.tvbus.cc:8081/cdnlive/ahws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://bztv.tvbus.cc:8081/cdnlive/sdws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://bztv.tvbus.cc:8081/cdnlive/gdws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://bztv.tvbus.cc:8081/cdnlive/scws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://bztv.tvbus.cc:8081/cdnlive/cqws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://bztv.tvbus.cc:8081/cdnlive/hbws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://bztv.tvbus.cc:8081/cdnlive/haws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://bztv.tvbus.cc:8081/cdnlive/hews.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://bztv.tvbus.cc:8081/cdnlive/dnws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://bztv.tvbus.cc:8081/cdnlive/jxws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://bztv.tvbus.cc:8081/cdnlive/lnws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://bztv.tvbus.cc:8081/cdnlive/hljws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://bztv.tvbus.cc:8081/cdnlive/jlws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://bztv.tvbus.cc:8081/cdnlive/ynws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://bztv.tvbus.cc:8081/cdnlive/gzws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广西卫视
+http://bztv.tvbus.cc:8081/cdnlive/gxws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山西卫视
+http://bztv.tvbus.cc:8081/cdnlive/sxws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",陕西卫视
+http://bztv.tvbus.cc:8081/cdnlive/snws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+http://bztv.tvbus.cc:8081/cdnlive/gsws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",宁夏卫视
+http://bztv.tvbus.cc:8081/cdnlive/nxws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",青海卫视
+http://bztv.tvbus.cc:8081/cdnlive/qhws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",新疆卫视
+http://bztv.tvbus.cc:8081/cdnlive/xjws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",西藏卫视
+http://bztv.tvbus.cc:8081/cdnlive/xzws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",海南卫视
+http://bztv.tvbus.cc:8081/cdnlive/lyws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://bztv.tvbus.cc:8081/cdnlive/szws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://112.92.129.96:9898/hls/18/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://112.92.129.96:9898/hls/19/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://112.92.129.96:9898/hls/20/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://112.92.129.96:9898/hls/21/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://112.92.129.96:9898/hls/22/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+http://112.92.129.96:9898/hls/23/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://112.92.129.96:9898/hls/24/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://112.92.129.96:9898/hls/25/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://112.92.129.96:9898/hls/26/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://112.92.129.96:9898/hls/27/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://112.92.129.96:9898/hls/28/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://112.92.129.96:9898/hls/29/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://112.92.129.96:9898/hls/30/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://112.92.129.96:9898/hls/31/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://112.92.129.96:9898/hls/32/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://112.92.129.96:9898/hls/33/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://112.92.129.96:9898/hls/127/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://112.92.129.96:9898/hls/34/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://112.92.129.96:9898/hls/16/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://112.92.129.96:9898/hls/35/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://112.92.129.96:9898/hls/36/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://112.92.129.96:9898/hls/37/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://112.92.129.96:9898/hls/38/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://112.92.129.96:9898/hls/39/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://112.92.129.96:9898/hls/40/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://112.92.129.96:9898/hls/41/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://112.92.129.96:9898/hls/45/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://112.92.129.96:9898/hls/48/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://112.92.129.96:9898/hls/49/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://112.92.129.96:9898/hls/54/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",海南卫视
+http://112.92.129.96:9898/hls/63/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广西卫视
+http://112.92.129.96:9898/hls/64/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://112.92.129.96:9898/hls/66/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+http://112.92.129.96:9898/hls/69/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://112.92.129.96:9898/hls/101/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://330459.xyz:8188/rtp/225.1.1.120:5002
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://330459.xyz:8188/rtp/225.1.1.133:5002
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://330459.xyz:8188/rtp/225.1.1.158:5002
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://330459.xyz:8188/rtp/225.1.1.150:5002
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://330459.xyz:8188/rtp/225.1.1.160:5002
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+http://330459.xyz:8188/rtp/225.1.1.121:5002
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://330459.xyz:8188/rtp/225.1.1.195:5002
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://330459.xyz:8188/rtp/225.1.1.138:5002
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://330459.xyz:8188/rtp/225.1.1.196:5002
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://330459.xyz:8188/rtp/225.1.1.119:5002
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://330459.xyz:8188/rtp/225.1.1.140:5002
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://330459.xyz:8188/rtp/225.1.2.192:5002
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://330459.xyz:8188/rtp/225.1.1.142:5002
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://330459.xyz:8188/rtp/225.1.2.193:5002
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://330459.xyz:8188/rtp/225.1.1.144:5002
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://330459.xyz:8188/rtp/225.1.2.194:5002
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://330459.xyz:8188/rtp/225.1.2.237:5002
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://330459.xyz:8188/rtp/225.1.2.52:5002
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://330459.xyz:8188/rtp/225.1.1.111:5002
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://219.147.245.238:25480/newlive/live/hls/1/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://219.147.245.238:25480/newlive/live/hls/2/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://219.147.245.238:25480/newlive/live/hls/3/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://219.147.245.238:25480/newlive/live/hls/4/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://219.147.245.238:25480/newlive/live/hls/5/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://219.147.245.238:25480/newlive/live/hls/7/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://219.147.245.238:25480/newlive/live/hls/8/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://219.147.245.238:25480/newlive/live/hls/9/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://219.147.245.238:25480/newlive/live/hls/10/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://219.147.245.238:25480/newlive/live/hls/11/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://219.147.245.238:25480/newlive/live/hls/12/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://219.147.245.238:25480/newlive/live/hls/13/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://219.147.245.238:25480/newlive/live/hls/14/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://219.147.245.238:25480/newlive/live/hls/15/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://219.147.245.238:25480/newlive/live/hls/16/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://219.147.245.238:25480/newlive/live/hls/107/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://219.147.245.238:25480/newlive/live/hls/88/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://219.147.245.238:25480/newlive/live/hls/95/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://219.147.245.238:25480/newlive/live/hls/100/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://219.147.245.238:25480/newlive/live/hls/101/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://219.147.245.238:25480/newlive/live/hls/102/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://219.147.245.238:25480/newlive/live/hls/103/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://219.147.245.238:25480/newlive/live/hls/105/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://219.147.245.238:25480/newlive/live/hls/106/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://219.147.245.238:25480/newlive/live/hls/96/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://219.147.245.238:25480/newlive/live/hls/97/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://219.147.245.238:25480/newlive/live/hls/98/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://219.147.245.238:25480/newlive/live/hls/99/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://219.147.245.238:25480/newlive/live/hls/91/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://219.147.245.238:25480/newlive/live/hls/92/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://219.147.245.238:25480/newlive/live/hls/93/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://219.147.245.238:25480/newlive/live/hls/94/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://219.147.245.238:25480/newlive/live/hls/89/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://219.147.245.238:25480/newlive/live/hls/90/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://219.147.245.238:25480/newlive/live/hls/40/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://219.147.245.238:25480/newlive/live/hls/41/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",海南卫视
+http://219.147.245.238:25480/newlive/live/hls/42/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山西卫视
+http://219.147.245.238:25480/newlive/live/hls/43/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",陕西卫视
+http://219.147.245.238:25480/newlive/live/hls/44/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://219.147.245.238:25480/newlive/live/hls/85/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://219.147.245.238:25480/newlive/live/hls/87/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",内蒙古卫视
+http://219.147.245.238:25480/newlive/live/hls/45/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",宁夏卫视
+http://219.147.245.238:25480/newlive/live/hls/46/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+http://219.147.245.238:25480/newlive/live/hls/47/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",青海卫视
+http://219.147.245.238:25480/newlive/live/hls/48/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",新疆卫视
+http://219.147.245.238:25480/newlive/live/hls/50/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://61.138.99.166:1080/hls/1/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://61.138.99.166:1080/hls/2/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://61.138.99.166:1080/hls/3/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://61.138.99.166:1080/hls/4/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://61.138.99.166:1080/hls/5/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+http://61.138.99.166:1080/hls/16/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://61.138.99.166:1080/hls/6/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://61.138.99.166:1080/hls/7/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://61.138.99.166:1080/hls/8/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://61.138.99.166:1080/hls/9/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://61.138.99.166:1080/hls/10/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://61.138.99.166:1080/hls/11/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://61.138.99.166:1080/hls/12/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://61.138.99.166:1080/hls/13/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://61.138.99.166:1080/hls/14/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://61.138.99.166:1080/hls/15/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://61.138.99.166:1080/hls/60/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://61.138.99.166:1080/hls/61/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://61.138.99.166:1080/hls/63/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://61.138.99.166:1080/hls/65/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://61.138.99.166:1080/hls/66/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://61.138.99.166:1080/hls/68/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://61.138.99.166:1080/hls/69/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://61.138.99.166:1080/hls/71/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://61.138.99.166:1080/hls/72/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://61.138.99.166:1080/hls/76/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://61.138.99.166:1080/hls/78/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://61.138.99.166:1080/hls/79/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://61.138.99.166:1080/hls/82/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://61.138.99.166:1080/hls/83/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://61.138.99.166:1080/hls/85/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://61.138.99.166:1080/hls/86/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://61.138.99.166:1080/hls/87/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://61.138.99.166:1080/hls/88/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://61.138.99.166:1080/hls/91/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://61.138.99.166:1080/hls/92/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",宁夏卫视
+http://61.138.99.166:1080/hls/93/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+http://61.138.99.166:1080/hls/95/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",青海卫视
+http://61.138.99.166:1080/hls/96/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",海南卫视
+http://61.138.99.166:1080/hls/99/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://61.138.99.166:1080/hls/70/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",内蒙古卫视
+http://61.138.99.166:1080/hls/31/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://112.92.129.96:9898/hls/18/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://112.92.129.96:9898/hls/19/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://112.92.129.96:9898/hls/20/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://112.92.129.96:9898/hls/21/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://112.92.129.96:9898/hls/22/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://112.92.129.96:9898/hls/23/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://112.92.129.96:9898/hls/24/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://112.92.129.96:9898/hls/25/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://112.92.129.96:9898/hls/26/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://112.92.129.96:9898/hls/27/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://112.92.129.96:9898/hls/28/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://112.92.129.96:9898/hls/29/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://112.92.129.96:9898/hls/30/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://112.92.129.96:9898/hls/31/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://112.92.129.96:9898/hls/32/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://112.92.129.96:9898/hls/33/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://112.92.129.96:9898/hls/127/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://112.92.129.96:9898/hls/34/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://112.92.129.96:9898/hls/1/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://112.92.129.96:9898/hls/16/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://112.92.129.96:9898/hls/35/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://112.92.129.96:9898/hls/36/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://112.92.129.96:9898/hls/37/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://112.92.129.96:9898/hls/38/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://112.92.129.96:9898/hls/39/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://112.92.129.96:9898/hls/40/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://112.92.129.96:9898/hls/41/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://112.92.129.96:9898/hls/45/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://112.92.129.96:9898/hls/48/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://112.92.129.96:9898/hls/49/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://112.92.129.96:9898/hls/54/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",海南卫视
+http://112.92.129.96:9898/hls/63/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广西卫视
+http://112.92.129.96:9898/hls/64/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://112.92.129.96:9898/hls/66/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+http://112.92.129.96:9898/hls/69/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://112.92.129.96:9898/hls/101/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://112.92.129.96:9898/hls/46/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://112.92.129.96:9898/hls/42/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://112.92.129.96:9898/hls/43/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://112.92.129.96:9898/hls/44/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://112.92.129.96:9898/hls/47/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://112.92.129.96:9898/hls/55/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",陕西卫视
+http://112.92.129.96:9898/hls/57/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://112.92.129.96:9898/hls/58/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山西卫视
+http://112.92.129.96:9898/hls/59/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",新疆卫视
+http://112.92.129.96:9898/hls/61/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",西藏卫视
+http://112.92.129.96:9898/hls/65/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",宁夏卫视
+http://112.92.129.96:9898/hls/68/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://222.85.198.92:8000/hls/1/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://222.85.198.92:8000/hls/2/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://222.85.198.92:8000/hls/3/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://222.85.198.92:8000/hls/4/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://222.85.198.92:8000/hls/5/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://222.85.198.92:8000/hls/6/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://222.85.198.92:8000/hls/7/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://222.85.198.92:8000/hls/8/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://222.89.29.232:808/hls/9/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://222.85.198.92:8000/hls/9/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://222.85.198.92:8000/hls/10/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://222.85.198.92:8000/hls/11/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://222.85.198.92:8000/hls/12/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://222.85.198.92:8000/hls/13/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://222.85.198.92:8000/hls/14/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://222.85.198.92:8000/hls/15/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://222.85.198.92:8000/hls/29/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://222.85.198.92:8000/hls/17/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://222.85.198.92:8000/hls/46/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://222.85.198.92:8000/hls/27/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://222.85.198.92:8000/hls/20/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://222.85.198.92:8000/hls/16/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://222.85.198.92:8000/hls/19/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://222.85.198.92:8000/hls/18/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://222.85.198.92:8000/hls/43/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://222.85.198.92:8000/hls/35/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://222.85.198.92:8000/hls/44/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://222.85.198.92:8000/hls/45/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://222.90.21.30:9901/hls/18/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://222.90.21.30:9901/hls/20/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://222.90.21.30:9901/hls/21/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://222.90.21.30:9901/hls/22/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://222.90.21.30:9901/hls/23/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://222.90.21.30:9901/hls/24/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://221.226.51.220:50081/newlive/live/hls/32/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://222.90.21.30:9901/hls/19/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://222.90.21.30:9901/hls/25/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://222.90.21.30:9901/hls/26/index.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024078203.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024075403.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024068503.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2029797103.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024078403.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024072003.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2029793003.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024078603.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024078703.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2027248703_dlna.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2027248803_dlna.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2025896003.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2027248903_dlna.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2027249003_dlna.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2027249102_dlna.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2027249303_dlna.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2027249403_dlna.m3u8
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024052703.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024054503.m3u8
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2019927003.m3u8
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024061103.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024171403.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2029797303.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024171203.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024054803.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024061703.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024171103.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024054703.m3u8
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2029797003.m3u8
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2025561503.m3u8
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024171303.m3u8
+#EXTINF:-1 group-title="央卫IPV4",内蒙古卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2025561203.m3u8
+#EXTINF:-1 group-title="央卫IPV4",宁夏卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2025608503.m3u8
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2025561703.m3u8
+#EXTINF:-1 group-title="央卫IPV4",青海卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2025559103.m3u8
+#EXTINF:-1 group-title="央卫IPV4",陕西卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2029795103.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024171503.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山西卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2025560803.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2029787903.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024061503.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024060903.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024061303.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广西卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024060703.m3u8
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2025561303.m3u8
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024061603.m3u8
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024061403.m3u8
+#EXTINF:-1 group-title="央卫IPV4",新疆卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2019927403.m3u8
+#EXTINF:-1 group-title="央卫IPV4",西藏卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2025558003.m3u8
+#EXTINF:-1 group-title="央卫IPV4",海南卫视
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2024055603.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://e3.woc.iiiya.cn:18888/rtp/239.61.3.61:9884
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://e3.woc.iiiya.cn:18888/rtp/239.61.3.60:9878
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.174:9032
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://e3.woc.iiiya.cn:18888/rtp/239.61.3.34:9722
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.206:9224
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://e3.woc.iiiya.cn:18888/rtp/239.61.3.35:9728
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.171:9014
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://e3.woc.iiiya.cn:18888/rtp/239.61.3.36:9734
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.175:9038
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://e3.woc.iiiya.cn:18888/rtp/239.61.3.37:9740
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.172:9020
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.176:9044
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.21:8120
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.177:9050
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.23:8132
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.178:9056
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.25:8144
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://e3.woc.iiiya.cn:18888/rtp/239.61.3.9:9572
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.28:8162
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.31:8180
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.30:8174
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.29:8168
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.132:8708
+#EXTINF:-1 group-title="央卫IPV4",海峡卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.151:8894
+#EXTINF:-1 group-title="央卫IPV4",厦门卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.11:8060
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.57:8336
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.33:8192
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.119:8708
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.120:8714
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.3.46:9794
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.34:8198
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.159:8942
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.248:9476
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.180:9068
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.251:9494
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.182:9080
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.181:9074
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.250:9488
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.32:8186
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.61:8360
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.59:8348
+#EXTINF:-1 group-title="央卫IPV4",海南卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.42:8246
+#EXTINF:-1 group-title="央卫IPV4",广西卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.48:8282
+#EXTINF:-1 group-title="央卫IPV4",陕西卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.38:8222
+#EXTINF:-1 group-title="央卫IPV4",青海卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.60:8354
+#EXTINF:-1 group-title="央卫IPV4",宁夏卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.56:8330
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.223:9326
+#EXTINF:-1 group-title="央卫IPV4",山西卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.224:9332
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.225:9338
+#EXTINF:-1 group-title="央卫IPV4",内蒙古卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.226:9344
+#EXTINF:-1 group-title="央卫IPV4",新疆卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.227:9350
+#EXTINF:-1 group-title="央卫IPV4",兵团卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.228:9356
+#EXTINF:-1 group-title="央卫IPV4",西藏卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.2.229:9362
+#EXTINF:-1 group-title="央卫IPV4",三沙卫视
+http://e3.woc.iiiya.cn:18888/rtp/239.61.3.10:9578
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://183.250.156.180:9999/newlive/live/hls/1/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://183.250.156.180:9999/newlive/live/hls/2/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://183.250.156.180:9999/newlive/live/hls/3/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://183.250.156.180:9999/newlive/live/hls/4/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://183.250.156.180:9999/newlive/live/hls/5/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+http://183.250.156.180:9999/newlive/live/hls/6/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://183.250.156.180:9999/newlive/live/hls/7/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://183.250.156.180:9999/newlive/live/hls/8/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://183.250.156.180:9999/newlive/live/hls/9/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://183.250.156.180:9999/newlive/live/hls/10/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://183.250.156.180:9999/newlive/live/hls/11/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://183.250.156.180:9999/newlive/live/hls/12/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://183.250.156.180:9999/newlive/live/hls/13/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://183.250.156.180:9999/newlive/live/hls/14/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://183.250.156.180:9999/newlive/live/hls/15/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://183.250.156.180:9999/newlive/live/hls/17/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://183.250.156.180:9999/newlive/live/hls/30/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://183.250.156.180:9999/newlive/live/hls/31/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://183.250.156.180:9999/newlive/live/hls/32/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://183.250.156.180:9999/newlive/live/hls/29/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://183.250.156.180:9999/newlive/live/hls/37/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",海峡卫视
+http://183.250.156.180:9999/newlive/live/hls/27/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://183.250.156.180:9999/newlive/live/hls/36/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://183.250.156.180:9999/newlive/live/hls/35/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://183.250.156.180:9999/newlive/live/hls/20/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",厦门卫视
+http://183.250.156.180:9999/newlive/live/hls/28/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://183.250.156.180:9999/newlive/live/hls/40/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://183.250.156.180:9999/newlive/live/hls/39/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://183.250.156.180:9999/newlive/live/hls/33/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://183.250.156.180:9999/newlive/live/hls/34/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://183.250.156.180:9999/newlive/live/hls/38/live.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://43.226.62.230:2026/ysp1012.php?id=cctv1
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://43.226.62.230:2026/ysp1012.php?id=cctv2
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://43.226.62.230:2026/ysp1012.php?id=cctv3
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://43.226.62.230:2026/ysp1012.php?id=cctv4
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://43.226.62.230:2026/ysp1012.php?id=cctv5
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://43.226.62.230:2026/ysp1012.php?id=cctv6
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://43.226.62.230:2026/ysp1012.php?id=cctv7
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://43.226.62.230:2026/ysp1012.php?id=cctv8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://43.226.62.230:2026/ysp1012.php?id=cctv9
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://43.226.62.230:2026/ysp1012.php?id=cctv10
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://43.226.62.230:2026/ysp1012.php?id=cctv13
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://43.226.62.230:2026/ysp1012.php?id=cctv14
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://43.226.62.230:2026/ysp1012.php?id=cctv15
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://43.226.62.230:2026/ysp1012.php?id=cctv16
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://43.226.62.230:2026/ysp1012.php?id=cctv17
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://43.226.62.230:2026/ysp1012.php?id=bjws
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://43.226.62.230:2026/ysp1012.php?id=jsws
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://43.226.62.230:2026/ysp1012.php?id=dfws
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://43.226.62.230:2026/ysp1012.php?id=zjws
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://43.226.62.230:2026/ysp1012.php?id=hnws
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://43.226.62.230:2026/ysp1012.php?id=hbws
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://43.226.62.230:2026/ysp1012.php?id=gdws
+#EXTINF:-1 group-title="央卫IPV4",广西卫视
+http://43.226.62.230:2026/ysp1012.php?id=gxws
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://43.226.62.230:2026/ysp1012.php?id=hljws
+#EXTINF:-1 group-title="央卫IPV4",海南卫视
+http://43.226.62.230:2026/ysp1012.php?id=hainanws
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://43.226.62.230:2026/ysp1012.php?id=cqws
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://43.226.62.230:2026/ysp1012.php?id=szws
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://43.226.62.230:2026/ysp1012.php?id=scws
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://43.226.62.230:2026/ysp1012.php?id=henanws
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://43.226.62.230:2026/ysp1012.php?id=dnws
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://43.226.62.230:2026/ysp1012.php?id=gzws
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://43.226.62.230:2026/ysp1012.php?id=jxws
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://43.226.62.230:2026/ysp1012.php?id=lnws
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://43.226.62.230:2026/ysp1012.php?id=ahws
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://43.226.62.230:2026/ysp1012.php?id=hebws
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://43.226.62.230:2026/ysp1012.php?id=sdws
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://43.226.62.230:2026/ysp1012.php?id=tjws
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://43.226.62.230:2026/ysp1012.php?id=jlws
+#EXTINF:-1 group-title="央卫IPV4",陕西卫视
+http://43.226.62.230:2026/ysp1012.php?id=saxws
+#EXTINF:-1 group-title="央卫IPV4",宁夏卫视
+http://43.226.62.230:2026/ysp1012.php?id=nxws
+#EXTINF:-1 group-title="央卫IPV4",内蒙古卫视
+http://43.226.62.230:2026/ysp1012.php?id=nmgws
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://43.226.62.230:2026/ysp1012.php?id=ynws
+#EXTINF:-1 group-title="央卫IPV4",山西卫视
+http://43.226.62.230:2026/ysp1012.php?id=shanxiws
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+http://43.226.62.230:2026/ysp1012.php?id=gsws
+#EXTINF:-1 group-title="央卫IPV4",青海卫视
+http://43.226.62.230:2026/ysp1012.php?id=qhws
+#EXTINF:-1 group-title="央卫IPV4",西藏卫视
+http://43.226.62.230:2026/ysp1012.php?id=xizangws
+#EXTINF:-1 group-title="央卫IPV4",新疆卫视
+http://43.226.62.230:2026/ysp1012.php?id=xjws
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://sagrad.org:8181/3m1080p/cctv1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://sagrad.org:8181/3m1080p/cctv2.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://sagrad.org:8181/3m1080p/cctv3.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://sagrad.org:8181/3m1080p/cctv4.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://sagrad.org:8181/3m1080p/cctv5.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://sagrad.org:8181/3m1080p/cctv6.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://sagrad.org:8181/3m1080p/cctv7.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://sagrad.org:8181/3m1080p/cctv8.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://sagrad.org:8181/3m1080p/cctv9.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://sagrad.org:8181/3m1080p/cctv10.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://sagrad.org:8181/3m1080p/cctv11.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://sagrad.org:8181/3m1080p/cctv12.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://sagrad.org:8181/3m1080p/cctv13.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://sagrad.org:8181/3m1080p/cctv14.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://sagrad.org:8181/3m1080p/cctv15.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://sagrad.org:8181/3m1080p/cctv16.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://sagrad.org:8181/3m1080p/cctv17.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://sagrad.org:8181/3m1080p/hnws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://sagrad.org:8181/3m1080p/zjws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://sagrad.org:8181/3m1080p/jsws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://sagrad.org:8181/3m1080p/cqws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://sagrad.org:8181/3m1080p/dfws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://sagrad.org:8181/3m1080p/dnws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://sagrad.org:8181/3m1080p/gdws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",甘肃卫视
+http://sagrad.org:8181/3m1080p/gsws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://sagrad.org:8181/3m1080p/gzws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://sagrad.org:8181/3m1080p/hbws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",厦门卫视
+http://sagrad.org:8181/3m1080p/xmws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山西卫视
+http://sagrad.org:8181/3m1080p/sxws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://sagrad.org:8181/3m1080p/haws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://sagrad.org:8181/3m1080p/hews.m3u8
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://sagrad.org:8181/3m1080p/scws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",陕西卫视
+http://sagrad.org:8181/3m1080p/snws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://sagrad.org:8181/3m1080p/ahws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://sagrad.org:8181/3m1080p/bjws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://sagrad.org:8181/3m1080p/hljws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://sagrad.org:8181/3m1080p/jlws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://sagrad.org:8181/3m1080p/jxws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://sagrad.org:8181/3m1080p/lnws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://sagrad.org:8181/3m1080p/sdws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",青海卫视
+http://sagrad.org:8181/3m1080p/qhws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",新疆卫视
+http://sagrad.org:8181/3m1080p/xjws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",西藏卫视
+http://sagrad.org:8181/3m1080p/xzws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",海南卫视
+http://sagrad.org:8181/3m1080p/lyws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",三沙卫视
+http://sagrad.org:8181/3m1080p/ssws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://sagrad.org:8181/3m1080p/szws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://sagrad.org:8181/3m1080p/tjws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://sagrad.org:8181/3m1080p/ynws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",兵团卫视
+http://sagrad.org:8181/3m1080p/btws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",宁夏卫视
+http://sagrad.org:8181/3m1080p/nxws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",内蒙卫视
+http://sagrad.org:8181/3m1080p/nmgws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+http://xymm.1000s.dpdns.org:8767/cctv1.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+http://xymm.1000s.dpdns.org:8767/cctv2.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+http://xymm.1000s.dpdns.org:8767/cctv3.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+http://xymm.1000s.dpdns.org:8767/cctv4.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+http://xymm.1000s.dpdns.org:8767/cctv5.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+http://xymm.1000s.dpdns.org:8767/cctv5p.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+http://xymm.1000s.dpdns.org:8767/cctv6.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+http://xymm.1000s.dpdns.org:8767/cctv7.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+http://xymm.1000s.dpdns.org:8767/cctv8.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+http://xymm.1000s.dpdns.org:8767/cctv9.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+http://xymm.1000s.dpdns.org:8767/cctv10.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+http://xymm.1000s.dpdns.org:8767/cctv11.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+http://xymm.1000s.dpdns.org:8767/cctv12.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+http://xymm.1000s.dpdns.org:8767/cctv13.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+http://xymm.1000s.dpdns.org:8767/cctv14.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+http://xymm.1000s.dpdns.org:8767/cctv15.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://xymm.1000s.dpdns.org:8767/cctv16.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+http://xymm.1000s.dpdns.org:8767/cctv164k.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+http://xymm.1000s.dpdns.org:8767/cctv17.m3u8
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+http://xymm.1000s.dpdns.org:8767/bjws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+http://xymm.1000s.dpdns.org:8767/jsws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+http://xymm.1000s.dpdns.org:8767/dfws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+http://xymm.1000s.dpdns.org:8767/zjws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+http://xymm.1000s.dpdns.org:8767/hnws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+http://xymm.1000s.dpdns.org:8767/hbws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+http://xymm.1000s.dpdns.org:8767/gdws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",广西卫视
+http://xymm.1000s.dpdns.org:8767/gxws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+http://xymm.1000s.dpdns.org:8767/hljws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",海南卫视
+http://xymm.1000s.dpdns.org:8767/hainanws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+http://xymm.1000s.dpdns.org:8767/cqws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+http://xymm.1000s.dpdns.org:8767/szws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+http://xymm.1000s.dpdns.org:8767/scws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+http://xymm.1000s.dpdns.org:8767/henanws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+http://xymm.1000s.dpdns.org:8767/dnws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+http://xymm.1000s.dpdns.org:8767/gzws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+http://xymm.1000s.dpdns.org:8767/jxws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+http://xymm.1000s.dpdns.org:8767/lnws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+http://xymm.1000s.dpdns.org:8767/ahws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+http://xymm.1000s.dpdns.org:8767/hebws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+http://xymm.1000s.dpdns.org:8767/sdws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+http://xymm.1000s.dpdns.org:8767/tjws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+http://xymm.1000s.dpdns.org:8767/jlws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",陕西卫视
+http://xymm.1000s.dpdns.org:8767/saxws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",宁夏卫视
+http://xymm.1000s.dpdns.org:8767/nxws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",内蒙古卫视
+http://xymm.1000s.dpdns.org:8767/nmgws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+http://xymm.1000s.dpdns.org:8767/ynws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",山西卫视
+http://xymm.1000s.dpdns.org:8767/shanxiws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",青海卫视
+http://xymm.1000s.dpdns.org:8767/qhws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",西藏卫视
+http://xymm.1000s.dpdns.org:8767/xizangws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",新疆卫视
+http://xymm.1000s.dpdns.org:8767/xjws.m3u8
+#EXTINF:-1 group-title="央卫IPV4",CCTV1
+https://ysp-za.pages.dev/play/cctv1?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",CCTV2
+https://ysp-za.pages.dev/play/cctv2?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",CCTV3
+https://ysp-za.pages.dev/play/cctv3?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",CCTV4
+https://ysp-za.pages.dev/play/cctv4?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",CCTV5
+https://ysp-za.pages.dev/play/cctv5?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",CCTV5+
+https://ysp-za.pages.dev/play/cctv5p?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",CCTV6
+https://ysp-zb.pages.dev/play/cctv6?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",CCTV7
+https://ysp-zb.pages.dev/play/cctv7?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",CCTV8
+https://ysp-zb.pages.dev/play/cctv8?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",CCTV9
+https://ysp-zb.pages.dev/play/cctv9?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",CCTV10
+https://ysp-zb.pages.dev/play/cctv10?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",CCTV11
+https://ysp-zb.pages.dev/play/cctv11?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",CCTV12
+https://ysp-zb.pages.dev/play/cctv12?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",CCTV13
+https://ysp-zb.pages.dev/play/cctv13?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",CCTV14
+https://ysp-zb.pages.dev/play/cctv14?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",CCTV15
+https://ysp-zb.pages.dev/play/cctv15?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",CCTV16
+https://ysp-zb.pages.dev/play/cctv16?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",CCTV17
+https://ysp-zb.pages.dev/play/cctv17?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",北京卫视
+https://ysp-zb.pages.dev/play/bjws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",江苏卫视
+https://ysp-zb.pages.dev/play/jsws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",东方卫视
+https://ysp-zb.pages.dev/play/dfws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",浙江卫视
+https://ysp-zb.pages.dev/play/zjws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",湖南卫视
+https://ysp-zb.pages.dev/play/hnws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",湖北卫视
+https://ysp-zb.pages.dev/play/hbws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",广东卫视
+https://ysp-zb.pages.dev/play/gdws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",广西卫视
+https://ysp-zb.pages.dev/play/gxws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",黑龙江卫视
+https://ysp-zb.pages.dev/play/hljws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",海南卫视
+https://ysp-zb.pages.dev/play/hainanws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",重庆卫视
+https://ysp-zb.pages.dev/play/cqws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",深圳卫视
+https://ysp-zb.pages.dev/play/szws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",四川卫视
+https://ysp-zb.pages.dev/play/scws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",河南卫视
+https://ysp-zb.pages.dev/play/henanws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",东南卫视
+https://ysp-zb.pages.dev/play/dnws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",贵州卫视
+https://ysp-zb.pages.dev/play/gzws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",江西卫视
+https://ysp-zb.pages.dev/play/jxws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",辽宁卫视
+https://ysp-zb.pages.dev/play/lnws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",安徽卫视
+https://ysp-zb.pages.dev/play/ahws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",河北卫视
+https://ysp-zb.pages.dev/play/hebws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",山东卫视
+https://ysp-zb.pages.dev/play/sdws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",天津卫视
+https://ysp-zb.pages.dev/play/tjws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",吉林卫视
+https://ysp-zb.pages.dev/play/jlws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",陕西卫视
+https://ysp-zb.pages.dev/play/saxws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",宁夏卫视
+https://ysp-zb.pages.dev/play/nxws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",内蒙古卫视
+https://ysp-zb.pages.dev/play/nmgws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",云南卫视
+https://ysp-zb.pages.dev/play/ynws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",山西卫视
+https://ysp-zb.pages.dev/play/shanxiws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",青海卫视
+https://ysp-zb.pages.dev/play/qhws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",西藏卫视
+https://ysp-zb.pages.dev/play/xizangws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV4",新疆卫视
+https://ysp-zb.pages.dev/play/xjws?token=8f3a9c2e7b1d4f6i
+#EXTINF:-1 group-title="央卫IPV6",CCTV-1HD
+http://38.75.136.137:98/gslb/dsdqpub/cctv1hd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-2HD
+http://38.75.136.137:98/gslb/dsdqpub/cctv2hd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-3HD
+http://38.75.136.137:98/gslb/dsdqpub/cctv3hd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-4HD
+http://38.75.136.137:98/gslb/dsdqpub/cctv4hd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-5HD
+http://38.75.136.137:98/gslb/dsdqpub/cctv5hd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-5+HD
+http://38.75.136.137:98/gslb/dsdqpub/cctv5p.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-6HD
+http://38.75.136.137:98/gslb/dsdqpub/cctv6hd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-7HD
+http://38.75.136.137:98/gslb/dsdqpub/cctv7hd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-8HD
+http://38.75.136.137:98/gslb/dsdqpub/cctv8hd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-9HD
+http://38.75.136.137:98/gslb/dsdqpub/cctv9hd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-10HD
+http://38.75.136.137:98/gslb/dsdqpub/cctv10hd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-11HD
+http://38.75.136.137:98/gslb/dsdqpub/cctv11hd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-12HD
+http://38.75.136.137:98/gslb/dsdqpub/cctv12hd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-13HD
+http://38.75.136.137:98/gslb/dsdqpub/cctv13hd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-14HD
+http://38.75.136.137:98/gslb/dsdqpub/cctv14hd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-15HD
+http://38.75.136.137:98/gslb/dsdqpub/cctv15hd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-16HD
+http://38.75.136.137:98/gslb/dsdqpub/cctv16hd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-17HD
+http://38.75.136.137:98/gslb/dsdqpub/cctv17hd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-4K超高清
+http://38.75.136.137:98/gslb/dsdqpub/cctv4k.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-8K超高清
+http://38.75.136.137:98/gslb/dsdqpub/cctv8k.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-1HD
+http://107.150.60.122/live/cctv1hd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-2HD
+http://107.150.60.122/live/cctv2hd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-3HD
+http://107.150.60.122/live/cctv3hd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-4HD
+http://107.150.60.122/live/cctv4hd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-5HD
+http://107.150.60.122/live/cctv5hd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-6HD
+http://107.150.60.122/live/cctv6hd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-7HD
+http://107.150.60.122/live/cctv7hd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-8HD
+http://107.150.60.122/live/cctv8hd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-9HD
+http://107.150.60.122/live/cctv9hd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-10HD
+http://107.150.60.122/live/cctv10hd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-11HD
+http://107.150.60.122/live/cctv11hd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-12HD
+http://107.150.60.122/live/cctv12hd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-13HD
+http://107.150.60.122/live/cctv13hd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-14HD
+http://107.150.60.122/live/cctv14hd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-15HD
+http://107.150.60.122/live/cctv15hd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-16HD
+http://107.150.60.122/live/cctv16hd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-17HD
+http://107.150.60.122/live/cctv17hd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-5+HD
+http://107.150.60.122/live/cctv5p.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-4K超高清
+http://107.150.60.122/live/cctv4k.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-8K超高清
+http://107.150.60.122/live/cctv8k.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CGTN-Documentary紀錄頻道
+https://0472.org/hls/cgtnd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CGTN-Pусский俄語頻道
+https://0472.org/hls/cgtne.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CGTN-Français法語頻道
+https://0472.org/hls/cgtnf.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CGTN-Español西班牙語頻道
+https://0472.org/hls/cgtnx.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CGTN-英語新聞頻道
+https://0472.org/hls/cgtna.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CGTN西语
+http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CGTN记录
+https://english-livetx.cgtn.com/hls/yypdjlctzb_hd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CGTN阿语
+http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV-4K超高清
+http://192.187.124.34:81/live/cctv4ka.m3u8
+#EXTINF:-1 group-title="央卫IPV6",CCTV16-4K超高清
+http://192.187.124.34:81/live/cctv164k.m3u8
+#EXTINF:-1 group-title="央卫IPV6",湖南卫视4K
+http://192.187.124.34:81/live/hnws4k.m3u8
+#EXTINF:-1 group-title="央卫IPV6",深圳卫视4K
+http://192.187.124.34:81/live/szws4k.m3u8
+#EXTINF:-1 group-title="央卫IPV6",江苏卫视4K
+http://192.187.124.34:81/live/jsws4k.m3u8
+#EXTINF:-1 group-title="央卫IPV6",浙江卫视4K
+http://192.187.124.34:81/live/zjws4k.m3u8
+#EXTINF:-1 group-title="央卫IPV6",四川卫视4K
+http://192.187.124.34:81/live/scws4k.m3u8
+#EXTINF:-1 group-title="央卫IPV6",山东卫视4K
+http://192.187.124.34:81/live/sdws4k.m3u8
+#EXTINF:-1 group-title="央卫IPV6",东方卫视4K
+http://192.187.124.34:81/live/dfws4k.m3u8
+#EXTINF:-1 group-title="央卫IPV6",广东卫视4K
+http://192.187.124.34:81/live/gdws4k.m3u8
+#EXTINF:-1 group-title="央卫IPV6",求索纪录
+http://192.187.124.34:81/live/qsjl.m3u8
+#EXTINF:-1 group-title="央卫IPV6",求索动物
+http://192.187.124.34:81/live/qsdw.m3u8
+#EXTINF:-1 group-title="央卫IPV6",求索海淘
+http://192.187.124.34:81/live/qskx.m3u8
+#EXTINF:-1 group-title="央卫IPV6",求索生活
+http://192.187.124.34:81/live/qssh.m3u8
+#EXTINF:-1 group-title="央卫IPV6",精彩影视
+http://192.187.124.34:81/live/hsjcys.m3u8
+#EXTINF:-1 group-title="央卫IPV6",风尚音乐
+http://192.187.124.34:81/live/hsfsyy.m3u8
+#EXTINF:-1 group-title="央卫IPV6",精品剧场
+http://192.187.124.34:81/live/hsjpjc.m3u8
+#EXTINF:-1 group-title="央卫IPV6",欧美影院
+http://192.187.124.34:81/live/hsomyy.m3u8
+#EXTINF:-1 group-title="央卫IPV6",少儿动漫
+http://192.187.124.34:81/live/hssedm.m3u8
+#EXTINF:-1 group-title="央卫IPV6",探索纪录
+http://192.187.124.34:81/live/hstsjl.m3u8
+#EXTINF:-1 group-title="央卫IPV6",亚洲影院
+http://192.187.124.34:81/live/hsyzyy.m3u8
+#EXTINF:-1 group-title="央卫IPV6",IHOT爱院线
+http://192.187.124.34:81/live/ihotayx.m3u8
+#EXTINF:-1 group-title="央卫IPV6",睛彩广场舞
+http://192.187.124.34:81/live/jcgcw.m3u8
+#EXTINF:-1 group-title="央卫IPV6",睛彩竞技
+http://192.187.124.34:81/live/jcjj.m3u8
+#EXTINF:-1 group-title="央卫IPV6",睛彩青少
+http://192.187.124.34:81/live/jcqs.m3u8
+#EXTINF:-1 group-title="央卫IPV6",睛彩篮球
+http://192.187.124.34:81/live/jclq.m3u8
+#EXTINF:-1 group-title="央卫IPV6",湖南电影
+http://192.187.124.34:81/live/hndya.m3u8
+#EXTINF:-1 group-title="央卫IPV6",湖南电视剧
+http://192.187.124.34:81/live/hndsja.m3u8
+#EXTINF:-1 group-title="央卫IPV6",湖南经视
+http://192.187.124.34:81/live/hnjsa.m3u8
+#EXTINF:-1 group-title="央卫IPV6",湖南都市
+http://192.187.124.34:81/live/hndsa.m3u8
+#EXTINF:-1 group-title="央卫IPV6",湖南爱晚
+http://192.187.124.34:81/live/hngga.m3u8
+#EXTINF:-1 group-title="央卫IPV6",湖南娱乐
+http://192.187.124.34:81/live/hnyla.m3u8
+#EXTINF:-1 group-title="央卫IPV6",湖南教育
+http://192.187.124.34:81/live/hndjy.m3u8
+#EXTINF:-1 group-title="央卫IPV6",金鹰纪实
+http://192.187.124.34:81/live/hnjyjsa.m3u8
+#EXTINF:-1 group-title="央卫IPV6",湖南国际
+http://192.187.124.34:81/live/hngj.m3u8
+#EXTINF:-1 group-title="央卫IPV6",湖南导视
+http://192.187.124.34:81/live/hnda.m3u8
+#EXTINF:-1 group-title="央卫IPV6",中国教育1HD
+http://38.75.136.137:98/gslb/dsdqpub/cetv1hd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",中国教育2
+http://38.75.136.137:98/gslb/dsdqpub/cetv2.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",中国教育3
+http://38.75.136.137:98/gslb/dsdqpub/cetv3.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",中国教育4
+http://38.75.136.137:98/gslb/dsdqpub/cetv4.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",早期教育
+http://38.75.136.137:98/gslb/dsdqpub/zqjy.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CHC动作电影
+http://38.75.136.137:98/gslb/dsdqpub/chcdz.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CHC影迷电影
+http://38.75.136.137:98/gslb/dsdqpub/chchd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CHC家庭影院
+http://38.75.136.137:98/gslb/dsdqpub/chcjt.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",重温经典
+http://38.75.136.137:98/gslb/dsdqpub/cwjd.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-电视指南
+http://38.75.136.137:98/gslb/dsdqpub/dszn.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-第一剧场
+http://38.75.136.137:98/gslb/dsdqpub/dyjc.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-风云剧场
+http://38.75.136.137:98/gslb/dsdqpub/fyjc.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-风云音乐
+http://38.75.136.137:98/gslb/dsdqpub/fyyy.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-风云足球
+http://38.75.136.137:98/gslb/dsdqpub/fyzq.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-高尔夫网球
+http://38.75.136.137:98/gslb/dsdqpub/gefwq.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-兵器科技
+http://38.75.136.137:98/gslb/dsdqpub/gfjs.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-女性时尚
+http://38.75.136.137:98/gslb/dsdqpub/nxss.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-世界地理
+http://38.75.136.137:98/gslb/dsdqpub/sjdl.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-怀旧剧场
+http://38.75.136.137:98/gslb/dsdqpub/hjjc.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",CCTV-央视台球
+http://38.75.136.137:98/gslb/dsdqpub/ystq.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",中央新影-老故事
+http://38.75.136.137:98/gslb/dsdqpub/lgs.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",中央新影-发现之旅
+http://38.75.136.137:98/gslb/dsdqpub/fxzl.m3u8?auth=testpub
+#EXTINF:-1 group-title="央卫IPV6",红牛运动
+http://rbmn-live.akamaized.net:80/hls/live/590964/BoRB-AT/master_1660.m3u8
+#EXTINF:-1 group-title="央卫IPV6",东方卫视
+http://113.98.11.46:3000/651632648
+#EXTINF:-1 group-title="央卫IPV6",江苏卫视
+http://113.98.11.46:3000/623899368
+#EXTINF:-1 group-title="央卫IPV6",广东卫视
+http://113.98.11.46:3000/608831231
+#EXTINF:-1 group-title="央卫IPV6",北京卫视
+http://113.98.11.46:3000/630287636
+#EXTINF:-1 group-title="央卫IPV6",辽宁卫视
+http://113.98.11.46:3000/630291707
+#EXTINF:-1 group-title="央卫IPV6",河北卫视
+http://113.98.11.46:3000/962042070
+#EXTINF:-1 group-title="央卫IPV6",江西卫视
+http://113.98.11.46:3000/783847495
+#EXTINF:-1 group-title="央卫IPV6",河南卫视
+http://113.98.11.46:3000/790187291
+#EXTINF:-1 group-title="央卫IPV6",陕西卫视
+http://113.98.11.46:3000/738910838
+#EXTINF:-1 group-title="央卫IPV6",大湾区卫视
+http://113.98.11.46:3000/608917627
+#EXTINF:-1 group-title="央卫IPV6",湖北卫视
+http://113.98.11.46:3000/947472496
+#EXTINF:-1 group-title="央卫IPV6",吉林卫视
+http://113.98.11.46:3000/947472500
+#EXTINF:-1 group-title="央卫IPV6",青海卫视
+http://113.98.11.46:3000/947472506
+#EXTINF:-1 group-title="央卫IPV6",东南卫视
+http://113.98.11.46:3000/849116810
+#EXTINF:-1 group-title="央卫IPV6",海南卫视
+http://113.98.11.46:3000/947472502
+#EXTINF:-1 group-title="央卫IPV6",海峡卫视
+http://113.98.11.46:3000/849119120
+#EXTINF:-1 group-title="央卫IPV6",中国农林卫视
+http://113.98.11.46:3000/956904896
+#EXTINF:-1 group-title="央卫IPV6",兵团卫视
+http://113.98.11.46:3000/956923145
+#EXTINF:-1 group-title="央卫IPV6",宁夏卫视
+http://113.98.11.46:3000/738910535
+#EXTINF:-1 group-title="央卫IPV6",重庆卫视
+http://113.98.11.46:3000/738910914
+#EXTINF:-1 group-title="央卫IPV6",三沙卫视
+http://113.98.11.46:3000/961023778
+#EXTINF:-1 group-title="央卫IPV6",黑龙江卫视
+http://113.98.11.46:3000/738906901
+#EXTINF:-1 group-title="影视",影迷电影
+http://112.92.129.96:9898/hls/53/index.m3u8
+#EXTINF:-1 group-title="影视",动作电影
+http://112.92.129.96:9898/hls/119/index.m3u8
+#EXTINF:-1 group-title="影视",家庭影院
+http://112.92.129.96:9898/hls/118/index.m3u8
+#EXTINF:-1 group-title="影视",家庭影院
+http://113.195.172.192:1808/hls/150/index.m3u8
+#EXTINF:-1 group-title="影视",动作电影
+http://113.195.172.192:1808/hls/149/index.m3u8
+#EXTINF:-1 group-title="影视",影迷电影
+http://113.195.172.192:1808/hls/148/index.m3u8
+#EXTINF:-1 group-title="影视",家庭影院
+http://113.195.172.192:1808/hls/16/index.m3u8
+#EXTINF:-1 group-title="影视",动作电影
+http://113.195.172.192:1808/hls/15/index.m3u8
+#EXTINF:-1 group-title="影视",影迷电影
+http://113.195.172.192:1808/hls/14/index.m3u8
+#EXTINF:-1 group-title="影视",第一剧场
+http://113.195.172.192:1808/hls/151/index.m3u8
+#EXTINF:-1 group-title="影视",风云剧场
+http://113.195.172.192:1808/hls/153/index.m3u8
+#EXTINF:-1 group-title="影视",怀旧剧场
+http://113.195.172.192:1808/hls/154/index.m3u8
+#EXTINF:-1 group-title="影视",第一剧场
+http://173.208.212.130:8181/720p/dyjc.m3u8
+#EXTINF:-1 group-title="影视",风云剧场
+http://173.208.212.130:8181/720p/fyjc.m3u8
+#EXTINF:-1 group-title="影视",怀旧剧场
+http://173.208.212.130:8181/720p/hjjc.m3u8
+#EXTINF:-1 group-title="影视",动作电影
+http://zmgd.zyrnet.com:8888/hls/126/index.m3u8
+#EXTINF:-1 group-title="影视",影迷电影
+http://zmgd.zyrnet.com:8888/hls/127/index.m3u8
+#EXTINF:-1 group-title="影视",家庭影院
+http://zmgd.zyrnet.com:8888/hls/128/index.m3u8
+#EXTINF:-1 group-title="影视",家庭影院
+http://lysj.aylzline.top:8899/rtp/225.1.2.214:11422
+#EXTINF:-1 group-title="影视",动作电影
+http://lysj.aylzline.top:8899/rtp/225.1.2.215:11428
+#EXTINF:-1 group-title="影视",影迷电影
+http://lysj.aylzline.top:8899/rtp/225.1.2.210:11398
+#EXTINF:-1 group-title="影视",动作电影
+http://330459.xyz:8188/rtp/225.1.1.215:5002
+#EXTINF:-1 group-title="影视",影迷电影
+http://330459.xyz:8188/rtp/225.1.1.214:5002
+#EXTINF:-1 group-title="影视",家庭影院
+http://330459.xyz:8188/rtp/225.1.1.213:5002
+#EXTINF:-1 group-title="影视",第一剧场
+http://330459.xyz:8188/rtp/225.1.2.175:5002
+#EXTINF:-1 group-title="影视",怀旧剧场
+http://330459.xyz:8188/rtp/225.1.2.173:5002
+#EXTINF:-1 group-title="影视",风云剧场
+http://330459.xyz:8188/rtp/225.1.2.174:5002
+#EXTINF:-1 group-title="影视",动作电影
+http://120.238.94.82:9901/tsfile/live/1052_1.m3u8
+#EXTINF:-1 group-title="影视",影迷电影
+http://nas.201606.xyz:4022/rtp/239.10.0.88:5140
+#EXTINF:-1 group-title="影视",家庭影院
+http://27.41.245.153:12315/hls/905/index.m3u8
+#EXTINF:-1 group-title="影视",第一剧场
+http://183.10.180.202:212/tsfile/live/1047_1.m3u8
+#EXTINF:-1 group-title="影视",第一剧场
+http://w.yao87.com:4022/rtp/239.76.254.49:9000
+#EXTINF:-1 group-title="影视",风云剧场
+http://w.yao87.com:4022/rtp/239.76.254.50:9000
+#EXTINF:-1 group-title="影视",风云剧场
+http://112.92.128.71:9003/hls/22/index.m3u8
+#EXTINF:-1 group-title="影视",怀旧剧场
+http://w.yao87.com:4022/rtp/239.76.254.53:9000
+#EXTINF:-1 group-title="影视",怀旧剧场
+http://112.92.128.71:9003/hls/21/index.m3u8
+#EXTINF:-1 group-title="影视",怀旧剧场
+http://nas.whuu.store:8003/rtsp/123.147.113.84:554/04000001/01000000004000000000000000000401?AuthInfo=xxx&userid=
+#EXTINF:-1 group-title="影视",家庭影院
+http://113.26.251.182:8009/hls/82/index.m3u8
+#EXTINF:-1 group-title="影视",动作电影
+http://113.26.251.182:8009/hls/83/index.m3u8
+#EXTINF:-1 group-title="影视",动作电影
+http://www.zyxrmt.cn:8009/hls/83/index.m3u8
+#EXTINF:-1 group-title="影视",第一剧场
+http://111.226.211.145:8188/udp/239.254.201.218:7258
+#EXTINF:-1 group-title="影视",风云剧场
+http://111.226.211.145:8188/udp/239.254.201.219:7257
+#EXTINF:-1 group-title="影视",怀旧剧场
+http://111.226.211.145:8188/udp/239.254.201.220:7256
+#EXTINF:-1 group-title="影视",动作电影
+http://120.198.84.146:9901/tsfile/live/1018_1.m3u8
+#EXTINF:-1 group-title="影视",第一剧场
+http://120.198.84.146:9901/tsfile/live/1001_1.m3u8
+#EXTINF:-1 group-title="影视",影迷电影
+http://180.165.8.71:19999/rtp/233.18.204.175:5140
+#EXTINF:-1 group-title="影视",家庭影院
+http://180.165.8.71:19999/rtp/233.18.204.173:5140
+#EXTINF:-1 group-title="影视",动作电影
+http://180.165.8.71:19999/rtp/233.18.204.174:5140
+#EXTINF:-1 group-title="影视",第一剧场
+http://180.165.8.71:19999/rtp/233.18.204.184:5140
+#EXTINF:-1 group-title="影视",风云剧场
+http://180.165.8.71:19999/rtp/233.18.204.183:5140
+#EXTINF:-1 group-title="影视",怀旧剧场
+http://180.165.8.71:19999/rtp/233.18.204.182:5140
+#EXTINF:-1 group-title="影视",影迷电影
+http://home.660888.xyz:4000/rtp/225.0.4.230:7980
+#EXTINF:-1 group-title="影视",家庭影院
+http://home.660888.xyz:4000/rtp/225.0.4.228:7980
+#EXTINF:-1 group-title="影视",动作电影
+http://home.660888.xyz:4000/rtp/225.0.4.229:7980
+#EXTINF:-1 group-title="影视",家庭影院
+http://198.204.228.26/live/chcjt.m3u8
+#EXTINF:-1 group-title="影视",动作电影
+http://198.204.228.26/live/chcdz.m3u8
+#EXTINF:-1 group-title="影视",影迷电影
+http://198.204.228.26/live/chchd.m3u8
+#EXTINF:-1 group-title="影视",第一剧场
+http://198.204.228.26/live/dyjc.m3u8
+#EXTINF:-1 group-title="影视",风云剧场
+http://198.204.228.26/live/fyjc.m3u8
+#EXTINF:-1 group-title="影视",怀旧剧场
+http://198.204.228.26/live/hjjc.m3u8
+#EXTINF:-1 group-title="影视",第一剧场
+http://173.208.212.130:8181/720p/dyjc.m3u8
+#EXTINF:-1 group-title="影视",风云剧场
+http://173.208.212.130:8181/720p/fyjc.m3u8
+#EXTINF:-1 group-title="影视",怀旧剧场
+http://173.208.212.130:8181/720p/hjjc.m3u8
+#EXTINF:-1 group-title="影视",家庭影院
+http://112.92.129.96:9898/hls/118/index.m3u8
+#EXTINF:-1 group-title="影视",动作电影
+http://112.92.129.96:9898/hls/119/index.m3u8
+#EXTINF:-1 group-title="影视",影迷电影
+http://112.92.129.96:9898/hls/53/index.m3u8
+#EXTINF:-1 group-title="影视",家庭影院
+http://113.26.251.182:8009/hls/82/index.m3u8
+#EXTINF:-1 group-title="影视",动作电影
+http://113.26.251.182:8009/hls/83/index.m3u8
+#EXTINF:-1 group-title="影视",家庭影院
+http://192.151.150.154/live/chcjt.m3u8
+#EXTINF:-1 group-title="影视",动作电影
+http://192.151.150.154/live/chcdz.m3u8
+#EXTINF:-1 group-title="影视",影迷电影
+http://192.151.150.154/live/chchd.m3u8
+#EXTINF:-1 group-title="影视",第一剧场
+http://192.151.150.154/live/dyjc.m3u8
+#EXTINF:-1 group-title="影视",风云剧场
+http://192.151.150.154/live/fyjc.m3u8
+#EXTINF:-1 group-title="影视",怀旧剧场
+http://192.151.150.154/live/hjjc.m3u8
+#EXTINF:-1 group-title="影视",怀旧剧场
+http://207.56.13.146:81/cdnlive/hjjc.m3u8
+#EXTINF:-1 group-title="影视",第一剧场
+http://207.56.13.146:81/cdnlive/dyjc.m3u8
+#EXTINF:-1 group-title="影视",风云剧场
+http://207.56.13.146:81/cdnlive/fyjc.m3u8
+#EXTINF:-1 group-title="影视",怀旧剧场
+http://207.56.13.146:81/cdnlive/hjjc.m3u8
+#EXTINF:-1 group-title="影视",第一剧场
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2026874203_dlna.m3u8
+#EXTINF:-1 group-title="影视",怀旧剧场
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2026874303_dlna.m3u8
+#EXTINF:-1 group-title="影视",风云剧场
+http://23.236.104.41:80/outlivecloud-cdn.ysp.cctv.cn/ysp/2025637103_dlna.m3u8
+#EXTINF:-1 group-title="影视",影迷电影
+https://play-drm.aliiptv.com/live/chchd.m3u8?verify=1790055422-xpMFhJqowqGBs0VxhjOjG3Az3VsDILjvsptawVYrMqc
+#EXTINF:-1 group-title="影视",动作电影
+https://play-drm.aliiptv.com/live/chcaction.m3u8?verify=1790055452-haArVMy-u2TjqtYlNJvEDtpMqHvF34zLmOlF7_VgBCU
+#EXTINF:-1 group-title="影视",家庭影院
+https://play-drm.aliiptv.com/live/CHCHomeTheater.m3u8?verify=1790055477-fYKnSiFQAl9VE8PeXykM_13mBsYCmaXD4u2bZIUEvto
+#EXTINF:-1 group-title="影视",影迷电影
+http://iiptv.xyz/IP6CS.php?id=CHC 影迷电影
+#EXTINF:-1 group-title="影视",家庭影院
+http://iiptv.xyz/IP6CS.php?id=CHC 家庭影院
+#EXTINF:-1 group-title="影视",动作电影
+http://iiptv.xyz/IP6CS.php?id=CHC 动作电影
+#EXTINF:-1 group-title="影视",私人影院
+https://play-drm.aliiptv.com/live/cinep.m3u8?verify=1790055685-41qU2mWvdiouBURMyXVOyxEzMOUldQwQyJYPk9UE7CA
+#EXTINF:-1 group-title="影视",东森洋片
+https://play-drm.aliiptv.com/live/dsyp.m3u8?verify=1790055742-nUiApG2-yy5wpOcVZw5t_wVHbI7BHUYCVCdWMP-w0M8
+#EXTINF:-1 group-title="影视",东森电影
+https://play-drm.aliiptv.com/live/dsdy.m3u8?verify=1790055773-aWnRKgjtW53iZTzuI798W4rK9w-DqJ0dUguzl47DfAY
+#EXTINF:-1 group-title="影视",龙祥时代
+https://play-drm.aliiptv.com/live/lstime.m3u8?verify=1790055805-hYx1isexkNhv_YYvpIrPaQxo9rcXuRSHNwhEfY3cSKw
+#EXTINF:-1 group-title="影视",天映经典
+https://play-drm.aliiptv.com/live/CelestialClassicMovies.m3u8?verify=1790055522-pTpExCWEFJ2c05UbpuoUQt3v6ZsrOpUUOJYT-4h2DDA
+#EXTINF:-1 group-title="影视",ROCK
+https://play-drm.aliiptv.com/live/ROCKAction.m3u8?verify=1790055894-F2j-wtGgVKs_WfQnTzL3QWwgX1qsQM2xhAPErkMTz0Y
+#EXTINF:-1 group-title="影视",cinemax
+https://play-drm.aliiptv.com/live/cinemax.m3u8?verify=1790055946-JxpWXPpk9ZKP3fL_gl9QEhWSfhITb4-TScW3d6amBEQ
+#EXTINF:-1 group-title="影视",纬来电影
+https://play-drm.aliiptv.com/live/wldy.m3u8?verify=1790055976-wyGtozkwX0NPniGzK_Pn9VczVp6ona8cYC7dp09lPbE
+#EXTINF:-1 group-title="影视",东森戏剧
+https://play-drm.aliiptv.com/live/dsxj.m3u8?verify=1790055998-ORESMzDTdfnHHWmVtzQnhZX9k5KRu8028l4B9dZxSo8
+#EXTINF:-1 group-title="影视",warnertv
+https://play-drm.aliiptv.com/live/warnertv.m3u8?verify=1790056290-4w7vbzmuwXKZyBBGiSOJERiRrXvWX5rqEGe_H61vbuQ
+#EXTINF:-1 group-title="影视",cinemax
+https://play-drm.aliiptv.com/live/cinemax.m3u8?verify=1790056624-5ULcVZAwcBf-b0qIhZeeb_FfgmUZSsJC9L-Cw-f3VkU
+#EXTINF:-1 group-title="影视",now爆谷
+http://qingyi.7766.org:7007/0.ts#http://qingyi.7766.org:7007/1.ts#http://124.244.129.167:7007/0.ts#http://124.244.129.167:7007/1.ts
+#EXTINF:-1 group-title="影视",now星影
+http://qingyi.7766.org:7003/0.ts#http://qingyi.7766.org:7003/1.ts#http://124.244.129.167:7003/0.ts#http://124.244.129.167:7003/1.ts
+#EXTINF:-1 group-title="影视",龙华电影
+http://iptv.4666888.xyz/iptv2A.php?id=56
+#EXTINF:-1 group-title="影视",龙华电影
+https://8.fast.hidns.vip/163189/lhdy
+#EXTINF:-1 group-title="影视",龙华洋片
+https://8.fast.hidns.vip/163189/lhyp
+#EXTINF:-1 group-title="影视",龙华经典
+https://8.fast.hidns.vip/163189/lhjd
+#EXTINF:-1 group-title="影视",龙华偶像
+https://8.fast.hidns.vip/163189/lhox
+#EXTINF:-1 group-title="影视",龙华戏剧
+https://8.fast.hidns.vip/163189/lhxj
+#EXTINF:-1 group-title="影视",龙华电影
+https://8.fast.hidns.vip/163189/lhdy
+#EXTINF:-1 group-title="影视",龙华洋片
+https://8.fast.hidns.vip/163189/lhyp
+#EXTINF:-1 group-title="影视",龙华经典
+https://8.fast.hidns.vip/163189/lhjd
+#EXTINF:-1 group-title="影视",经典电影
+http://120.238.84.45:9901/tsfile/live/1040_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="影视",经典电影
+http://www.kem.ink:8188/rtp/239.77.0.104:5146
+#EXTINF:-1 group-title="影视",经典电影
+http://www.maomizi.cn:9530/rtp/239.77.1.89:5146
+#EXTINF:-1 group-title="影视",经典电影
+http://yanshifen.top:8889/rtp/239.77.0.104:5146
+#EXTINF:-1 group-title="影视",民视影剧
+http://iptv.4666888.xyz/iptv2A.php?id=53
+#EXTINF:-1 group-title="影视",广东影视
+http://112.92.129.96:9898/hls/10/index.m3u8
+#EXTINF:-1 group-title="影视",广东影视
+http://220.231.188.194:8088/hls/32/index.m3u8
+#EXTINF:-1 group-title="影视",广东影视
+http://120.198.84.146:9901/tsfile/live/1010_1.m3u8
+#EXTINF:-1 group-title="影视",广东影视
+http://183.239.108.37:1698/hls/16/index.m3u8
+#EXTINF:-1 group-title="影视",广东影视
+http://120.198.86.186:9901/tsfile/live/1018_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="影视",广东影视
+http://218.13.138.139:59901/tsfile/live/1006_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="影视",广东影视
+http://www.syy3.top:3861/udp/239.77.0.217:5146
+#EXTINF:-1 group-title="影视",广东影视
+http://pr.19760929.xyz:9688/rtp/239.77.0.217:5146
+#EXTINF:-1 group-title="影视",广东影视
+http://hongzhijiaoyu.net:8188/udp/239.77.0.217:5146
+#EXTINF:-1 group-title="影视",广东影视
+http://www.yahao.host:4022/udp/239.77.0.217:5146
+#EXTINF:-1 group-title="影视",广东影视
+http://gdyd.7259.cc.cd:4111/udp/239.77.0.217:5146
+#EXTINF:-1 group-title="影视",广东影视
+http://gdyd.7259.cc.cd:4014/udp/239.77.0.217:5146
+#EXTINF:-1 group-title="影视",广东影视
+http://lbyjlt.vv5678.cn:8880/udp/239.77.0.217:5146
+#EXTINF:-1 group-title="影视",广东影视
+http://vp.maomizi.cc:9530/udp/239.77.0.217:5146
+#EXTINF:-1 group-title="影视",广东影视
+http://61.145.188.90:50055/udp/239.77.0.217:5146
+#EXTINF:-1 group-title="影视",广东影视
+http://www.1328099.xyz:9688/udp/239.77.0.217:5146
+#EXTINF:-1 group-title="影视",广东影视
+http://iptv.xxika.net:8188/udp/239.77.0.217:5146
+#EXTINF:-1 group-title="影视",广西影视
+http://192.151.150.154/live/gxys.m3u8
+#EXTINF:-1 group-title="影视",广西影视
+http://198.204.228.26/live/gxys.m3u8
+#EXTINF:-1 group-title="影视",广西影视
+http://107.150.60.122/live/gxys.m3u8
+#EXTINF:-1 group-title="影视",广西影视
+http://36.136.11.222:18885/tsfile/live/1004_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="影视",南宁影视
+https://hls.nntv.cn/nnlive/YSYL_244.m3u8
+#EXTINF:-1 group-title="影视",峨眉电影
+http://118.122.144.115:8888/newlive/live/hls/32/live.m3u8
+#EXTINF:-1 group-title="影视",峨眉电影
+http://222.214.208.34:59901/tsfile/live/1004_1.m3u8
+#EXTINF:-1 group-title="影视",峨眉电影
+http://175.154.151.98:808/hls/27/index.m3u8
+#EXTINF:-1 group-title="影视",峨眉电影
+http://www.lb5221111.asia:2222/udp/239.94.0.103:5140
+#EXTINF:-1 group-title="影视",峨眉电影
+http://iptv.032000.xyz:8848/udp/239.94.0.103:5140
+#EXTINF:-1 group-title="影视",峨眉电影
+http://183.220.20.17:4321/udp/239.11.0.11:5140
+#EXTINF:-1 group-title="影视",峨眉电影
+http://scdx.zubo.cc.cd:9977/rtp/239.94.0.103:5140
+#EXTINF:-1 group-title="影视",峨眉电影
+http://nas.201606.xyz:4022/rtp/239.11.0.11:5140
+#EXTINF:-1 group-title="影视",湖南电影
+http://218.77.84.102:85/tsfile/live/149/2005_1.m3u8?key=txiptv
+#EXTINF:-1 group-title="影视",深圳电视剧
+http://120.233.73.4:19901/tsfile/live/1036_1.m3u8?key=txiptv
+#EXTINF:-1 group-title="影视",深圳电视剧
+http://115.44.140.170:18180/TV00000000000000000041@HHZT
+#EXTINF:-1 group-title="影视",深圳电视剧
+http://183.239.108.37:1698/hls/61/index.m3u8
+#EXTINF:-1 group-title="影视",湖南电视剧
+http://218.77.84.102:85/tsfile/live/148/2004_1.m3u8?key=txiptv
+#EXTINF:-1 group-title="影视",湖南电视剧
+http://111.8.242.104:8088/tsfile/live/1013_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="影视",湖南电影
+http://111.8.242.104:8088/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="影视",重温经典
+http://113.26.251.182:8009/hls/59/index.m3u8
+#EXTINF:-1 group-title="影视",重温经典
+http://8.138.7.223/tv/cwjd.php
+#EXTINF:-1 group-title="影视",重温经典
+http://183.129.255.66:8480/hls/50/index.m3u8
+#EXTINF:-1 group-title="影视",重温经典
+http://120.76.248.139/live/bfgd/4200000636.m3u8
+#EXTINF:-1 group-title="影视",重温经典
+http://120.76.248.139/live/bfgd/4200000635.m3u8
+#EXTINF:-1 group-title="影视",重温经典
+http://m.061899.xyz/mg/cwjd
+#EXTINF:-1 group-title="影视",重温经典
+http://8.138.7.223/tv/cwjd.php
+#EXTINF:-1 group-title="影视",重温经典
+http://218.206.193.218:8888/hls/29/index.m3u8
+#EXTINF:-1 group-title="影视",重温经典
+http://fast.163189.xyz/163189/cwjd
+#EXTINF:-1 group-title="影视",重温经典
+http://111.221.137.234:44330/tsfile/live/0143_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 group-title="影视",重温经典
+https://php.jdshipin.com:2096/TVOD/iptv.php?id=cwjd
+#EXTINF:-1 group-title="影视",杭州影视
+http://183.129.255.66:8480/hls/22/index.m3u8
+#EXTINF:-1 group-title="影视",Y+剧场
+http://hms3659nc3747353871.live.aikan.miguvideo.com/PLTV/88888888/224/3221230226/1.m3u8?tenantId=8601&accountinfo=~~V2.0~SSxnh2gPZaV_9wZMz86ofwc38bf04ecfc078f584095a9c6e91b9e1~3twbaBwUaqzfkJ5qW9C0gp1C11OJXhanim-P8XrfoHFX-jV3R0FL2wbo-VR8pOhzd5938d01ed8f640cebb709a281e7b1d3~ExtInfo9W1qynAo8QtSBzK-JlHBbQ3bb1f3410d135b117fdf58086980a86d:20240603131532:UTC,c864060416ccf5986b3e5940417477879245774,117.148.130.144,20240603131532,4444444684,c864060416ccf5986b3e5940417477879245774,-1,0,1,,,2,1000000201,,,2,23,0,241,9ec0a2dcdcfd4259318d50a38cde552c,,,1,1,140151867,END&fbl=
+#EXTINF:-1 group-title="影视",BesTV
+http://118.122.144.115:8888/newlive/live/hls/39/live.m3u8
+#EXTINF:-1 group-title="影视",凤凰电影
+http://221.7.175.154:8445/tsfile/live/1022_1.m3u8?key=txiptv
+#EXTINF:-1 group-title="影视",凤凰电影
+http://221.7.175.154:8445/tsfile/live/1022_1.m3u8?key=txiptv$广西
+#EXTINF:-1 group-title="影视",凤凰电影
+http://221.7.175.154:85/tsfile/live/1022_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="影视",凤凰电影
+http://221.7.175.154:85/tsfile/live/1022_1.m3u8?key=txiptv&playlive=1&authid=0$广西
+#EXTINF:-1 group-title="影视",凤凰电影
+http://122.224.58.42:85/tsfile/live/1022_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="影视",凤凰电影
+http://122.224.58.42:85/tsfile/live/1022_1.m3u8?key=txiptv&playlive=1&authid=0%24%E6%B5%99%E6%B1%9F/%E7%BB%8D%E5%85%B4/%E7%94%B5%E4%BF%A1
+#EXTINF:-1 group-title="影视",凤凰电影
+http://122.224.58.42:85/tsfile/live/1022_1.m3u8?key=txiptv&playlive=1&authid=0$浙江电信
+#EXTINF:-1 group-title="影视",凤凰电影
+http://122.224.58.42:85/tsfile/live/1022_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="影视",湖南电影
+http://218.77.84.102:85/tsfile/live/149/2005_1.m3u8?key=txiptv
+#EXTINF:-1 group-title="影视",北京电影
+http://36.110.54.118:866/hls/21/index.m3u8
+#EXTINF:-1 group-title="影视",北京剧场
+http://36.110.54.118:866/hls/20/index.m3u8
+#EXTINF:-1 group-title="影视",北京电影
+http://route.079915.xyz:4022/rtp/239.3.1.250:8001
+#EXTINF:-1 group-title="影视",北京影视
+http://home.airengine.net:9003/rtp/228.1.1.190:8000
+#EXTINF:-1 group-title="影视",北京影视
+http://h.sysmgr.cn:58888/rtp/239.3.1.158:8000
+#EXTINF:-1 group-title="影视",北京影视
+http://223.70.234.222:20080/hls/20/index.m3u8
+#EXTINF:-1 group-title="影视",天津影视
+http://192.151.150.154/live/tjtv3.m3u8
+#EXTINF:-1 group-title="影视",天津影视
+http://lanfenggood.cn:4022/udp/225.1.1.149:5002
+#EXTINF:-1 group-title="影视",四川影视
+http://175.154.151.98:808/hls/21/index.m3u8
+#EXTINF:-1 group-title="影视",四川影视
+http://222.214.208.34:59901/tsfile/live/1018_1.m3u8
+#EXTINF:-1 group-title="影视",四川影视
+http://183.220.20.17:4321/udp/239.11.0.77:5140
+#EXTINF:-1 group-title="影视",峨眉电影
+http://175.154.151.98:808/hls/27/index.m3u8
+#EXTINF:-1 group-title="影视",四川影视
+http://182.140.125.47:808/hls/30/index.m3u8
+#EXTINF:-1 group-title="影视",峨眉电影
+http://182.140.125.47:808/hls/58/index.m3u8
+#EXTINF:-1 group-title="影视",北京剧场
+http://home.airengine.net:9003/rtp/228.1.1.126:8001
+#EXTINF:-1 group-title="影视",北京电影
+http://home.airengine.net:9003/rtp/228.1.1.124:8001
+#EXTINF:-1 group-title="影视",北京电影
+http://www.ogrehq.com:20146/rtp/239.3.1.250:8001
+#EXTINF:-1 group-title="影视",北京剧场
+http://h.sysmgr.cn:58888/rtp/239.3.1.95:8001
+#EXTINF:-1 group-title="影视",北京电影
+http://h.sysmgr.cn:58888/rtp/239.3.1.250:8001
+#EXTINF:-1 group-title="影视",北京影视
+http://qqdwtypm.f3322.org:64022/rtp/239.3.1.158:8000
+#EXTINF:-1 group-title="影视",北京电影
+http://qqdwtypm.f3322.org:64022/rtp/239.3.1.250:8001
+#EXTINF:-1 group-title="影视",北京剧场
+http://qqdwtypm.f3322.org:64022/rtp/239.3.1.95:8001
+#EXTINF:-1 group-title="影视",动作电影
+http://120.198.84.146:9901/tsfile/live/1018_1.m3u8
+#EXTINF:-1 group-title="影视",怀旧剧场
+http://120.198.84.146:9901/tsfile/live/1001_1.m3u8
+#EXTINF:-1 group-title="影视",广东影视
+http://120.198.84.146:9901/tsfile/live/1010_1.m3u8
+#EXTINF:-1 group-title="影视",动作电影
+http://218.79.76.43:8989/数字频道/CHC动作电影
+#EXTINF:-1 group-title="影视",家庭影院
+http://218.79.76.43:8989/数字频道/CHC家庭影院
+#EXTINF:-1 group-title="影视",影迷电影
+http://218.79.76.43:8989/数字频道/CHC影迷电影
+#EXTINF:-1 group-title="影视",第一剧场
+http://218.79.76.43:8989/数字频道/第一剧场
+#EXTINF:-1 group-title="影视",风云剧场
+http://218.79.76.43:8989/数字频道/风云剧场
+#EXTINF:-1 group-title="影视",怀旧剧场
+http://218.79.76.43:8989/数字频道/怀旧剧场
+#EXTINF:-1 group-title="影视",北京电影
+http://ccj.gohome.link:55556/rtp/239.3.1.250:8001
+#EXTINF:-1 group-title="影视",北京剧场
+http://ccj.gohome.link:55556/rtp/239.3.1.95:8001
+#EXTINF:-1 group-title="影视",北京影视
+http://ccj.gohome.link:55556/rtp/239.3.1.158:8000
+#EXTINF:-1 group-title="影视",北京影视
+http://114.242.62.109:888/hls/20/index.m3u8
+#EXTINF:-1 group-title="影视",湖南电影
+http://192.187.124.34:81/live/hndya.m3u8
+#EXTINF:-1 group-title="影视",湖南电视剧
+http://192.187.124.34:81/live/hndsja.m3u8
+#EXTINF:-1 group-title="影视",北京剧场
+http://114.242.62.109:888/hls/49/index.m3u8
+#EXTINF:-1 group-title="影视",动作电影
+http://www.zlizi.cn:4023/rtp/239.76.245.243:1234
+#EXTINF:-1 group-title="影视",家庭影院
+http://www.zlizi.cn:4023/rtp/239.76.245.241:1234
+#EXTINF:-1 group-title="影视",影迷电影
+http://www.zlizi.cn:4023/rtp/239.76.245.242:1234
+#EXTINF:-1 group-title="影视",动作电影
+http://www.zlizi.cn:4023/rtp/239.76.252.243:9000
+#EXTINF:-1 group-title="影视",家庭影院
+http://www.zlizi.cn:4023/rtp/239.76.252.241:9000
+#EXTINF:-1 group-title="影视",影迷电影
+http://www.zlizi.cn:4023/rtp/239.76.252.242:9000
+#EXTINF:-1 group-title="影视",风云剧场
+http://www.zlizi.cn:4023/rtp/239.76.254.50:9000
+#EXTINF:-1 group-title="影视",怀旧剧场
+http://www.zlizi.cn:4023/rtp/239.76.254.53:9000
+#EXTINF:-1 group-title="影视",第一剧场
+http://www.zlizi.cn:4023/rtp/239.76.254.49:9000
+#EXTINF:-1 group-title="影视",湖南电影
+http://www.zlizi.cn:4023/rtp/239.76.252.119:9000
+#EXTINF:-1 group-title="影视",湖南电影
+http://www.zlizi.cn:4023/rtp/239.76.253.106:9000
+#EXTINF:-1 group-title="影视",湖南电影
+http://www.zlizi.cn:4023/rtp/239.76.245.119:1234
+#EXTINF:-1 group-title="影视",湖南电影
+http://www.zlizi.cn:4023/rtp/239.76.246.106:1234
+#EXTINF:-1 group-title="影视",湖南电视剧
+http://www.zlizi.cn:4023/rtp/239.76.252.118:9000
+#EXTINF:-1 group-title="影视",湖南电视剧
+http://www.zlizi.cn:4023/rtp/239.76.253.108:9000
+#EXTINF:-1 group-title="影视",湖南电视剧
+http://www.zlizi.cn:4023/rtp/239.76.246.108:1234
+#EXTINF:-1 group-title="影视",湖南电视剧
+http://www.zlizi.cn:4023/rtp/239.76.245.118:1234
+#EXTINF:-1 group-title="影视",动作电影
+http://shangkeyou.9966.org:4001/rtp/239.253.254.153:8000
+#EXTINF:-1 group-title="影视",影迷电影
+http://shangkeyou.9966.org:4001/rtp/239.253.254.154:8000
+#EXTINF:-1 group-title="影视",家庭影院
+http://shangkeyou.9966.org:4001/rtp/239.253.254.152:8000
+#EXTINF:-1 group-title="影视",动作电影
+http://www.gaochao.host:4022/rtp/239.69.1.242:11094
+#EXTINF:-1 group-title="影视",家庭影院
+http://www.gaochao.host:4022/rtp/239.69.1.243:11100
+#EXTINF:-1 group-title="影视",影迷电影
+http://www.gaochao.host:4022/rtp/239.69.1.241:11088
+#EXTINF:-1 group-title="影视",动作电影
+http://e3.woc.iiiya.cn:18888/rtp/239.61.3.16:9616
+#EXTINF:-1 group-title="影视",HDO
+https://play-drm.aliiptv.com/live/hbotw.m3u8?verify=1790056444-tDBo1je7aKklYPa7xgm2umnr4TGv8S5mpTeKOZX4rPs
+#EXTINF:-1 group-title="影视",HDO家庭影院
+https://play-drm.aliiptv.com/live/HBOfamilyHD.m3u8?verify=1790056355-vU35IFSqkMxqvpHU0KJxCMNj5nAMyF5RqG6f0Vmevz
+#EXTINF:-1 group-title="影视",hdo强档影院
+https://play-drm.aliiptv.com/live/HBOHitsHD.m3u8?verify=1790056376-3h4Cr8Ngj_O6ExW3QRz_qEjYgxMOSj9PVrSZRMaFZz
+#EXTINF:-1 group-title="影视",hdo原创影院
+https://play-drm.aliiptv.com/live/HBOSignature.m3u8?verify=1790056398-aY7FJgRtwYT7vaYqSY2n72NJLtpKXweF7dZ3yOWnKX4
+#EXTINF:-1 group-title="影视",天映经典
+https://play-drm.aliiptv.com/live/CelestialClassicMovies.m3u8?verify=1790055522-pTpExCWEFJ2c05UbpuoUQt3v6ZsrOpUUOJYT-4h2DDA
+#EXTINF:-1 group-title="影视",动作电影
+http://gfr.x3322.net:9901/tsfile/live/1102_1.m3u8
+#EXTINF:-1 group-title="网影",华数影院
+http://113.25.252.226:9901/tsfile/live/1002_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 group-title="网影",华数电影
+http://118.122.144.115:8888/newlive/live/hls/38/live.m3u8
+#EXTINF:-1 group-title="网影",百视电影
+http://118.122.144.115:8888/newlive/live/hls/39/live.m3u8
+#EXTINF:-1 group-title="网影",动作电影
+http://cfss.cc/cdn/huya/11602077.flv
+#EXTINF:-1 group-title="网影",经典电影
+http://120.198.84.146:9901/tsfile/live/1016_1.m3u8
+#EXTINF:-1 group-title="网影",不挤影院
+http://cfss.cc/cdn/huya/11352897.flv
+#EXTINF:-1 group-title="网影",欢笑影院
+http://cfss.cc/cdn/huya/11352894.flv
+#EXTINF:-1 group-title="网影",国产悬疑
+http://cfss.cc/cdn/huya/11342395.flv
+#EXTINF:-1 group-title="网影",黑帮斗争
+http://cfss.cc/cdn/huya/11342419.flv
+#EXTINF:-1 group-title="网影",喜乐影院
+http://cfss.cc/cdn/huya/21059580.flv
+#EXTINF:-1 group-title="网影",Han国动作片
+http://cfss.cc/cdn/huya/11352884.flv
+#EXTINF:-1 group-title="网影",电视剧一频道
+http://cfss.cc/cdn/huya/29465862.flv
+#EXTINF:-1 group-title="网影",电视剧二频道
+http://cfss.cc/cdn/huya/11336591.flv
+#EXTINF:-1 group-title="网影",电视剧三频道
+http://cfss.cc/cdn/huya/21059563.flv
+#EXTINF:-1 group-title="网影",电视剧四频道
+http://cfss.cc/cdn/huya/26355783.flv
+#EXTINF:-1 group-title="网影",电视剧五频道
+http://cfss.cc/cdn/huya/11352912.flv
+#EXTINF:-1 group-title="网影",电视剧六频道
+http://cfss.cc/cdn/huya/11352936.flv
+#EXTINF:-1 group-title="网影",电视剧七频道
+http://cfss.cc/cdn/huya/21059630.flv
+#EXTINF:-1 group-title="网影",电视剧八频道
+http://cfss.cc/cdn/huya/26355775.flv
+#EXTINF:-1 group-title="网影",电视剧九频道
+http://cfss.cc/cdn/huya/21059594.flv
+#EXTINF:-1 group-title="网影",电视剧十频道
+http://cfss.cc/cdn/huya/11336592.flv
+#EXTINF:-1 group-title="网影",电视剧十一道
+http://cfss.cc/cdn/huya/11602088.flv
+#EXTINF:-1 group-title="网影",周星驰专场
+https://isus.cc/php/huya.php?id=11336587
+#EXTINF:-1 group-title="网影",周星驰专场
+http://cfss.cc/cdn/huya/11342412.flv
+#EXTINF:-1 group-title="网影",周星驰专场
+https://live.ottiptv.cc/huya/11336587
+#EXTINF:-1 group-title="网影",周星驰专场
+http://192.151.150.154/live/lbzxc.m3u8
+#EXTINF:-1 group-title="网影",周星驰专场
+http://198.204.228.26/live/lbzxc.m3u8
+#EXTINF:-1 group-title="网影",李连杰专场
+https://isus.cc/php/huya.php?id=11342390
+#EXTINF:-1 group-title="网影",李连杰专场
+http://cfss.cc/cdn/huya/11342390.flv
+#EXTINF:-1 group-title="网影",刘德华专场
+https://isus.cc/php/huya.php?id=11342424
+#EXTINF:-1 group-title="网影",刘德华专场
+http://cfss.cc/cdn/huya/11342424.flv
+#EXTINF:-1 group-title="网影",刘德华专场
+https://live.ottiptv.cc/huya/11342424
+#EXTINF:-1 group-title="网影",周润发专场
+https://isus.cc/php/huya.php?id=11342387
+#EXTINF:-1 group-title="网影",周润发专场
+http://cfss.cc/cdn/huya/11342387.flv
+#EXTINF:-1 group-title="网影",周润发专场
+http://192.151.150.154/live/lbzrf.m3u8
+#EXTINF:-1 group-title="网影",周润发专场
+http://198.204.228.26/live/lbzrf.m3u8
+#EXTINF:-1 group-title="网影",洪金宝专场
+https://isus.cc/php/huya.php?id=11279251
+#EXTINF:-1 group-title="网影",洪金宝专场
+http://cfss.cc/cdn/huya/11279251.flv
+#EXTINF:-1 group-title="网影",洪金宝专场
+https://live.ottiptv.cc/huya/11279251
+#EXTINF:-1 group-title="网影",梁家辉专场
+https://isus.cc/php/huya.php?id=11342429
+#EXTINF:-1 group-title="网影",梁家辉专场
+http://cfss.cc/cdn/huya/11342429.flv
+#EXTINF:-1 group-title="网影",梁家辉专场
+https://live.ottiptv.cc/huya/11342429
+#EXTINF:-1 group-title="网影",成龙专场
+https://isus.cc/php/huya.php?id=11342386
+#EXTINF:-1 group-title="网影",成龙专场
+http://cfss.cc/cdn/huya/11342386.flv
+#EXTINF:-1 group-title="网影",成龙专场
+https://live.ottiptv.cc/huya/11342386
+#EXTINF:-1 group-title="网影",成龙专场
+http://192.151.150.154/live/lbcl.m3u8
+#EXTINF:-1 group-title="网影",成龙专场
+http://198.204.228.26/live/lbcl.m3u8
+#EXTINF:-1 group-title="网影",吴京专场
+https://isus.cc/php/huya.php?id=11602077
+#EXTINF:-1 group-title="网影",吴京专场
+http://cfss.cc/cdn/huya/11602041.flv
+#EXTINF:-1 group-title="网影",吴京专场
+https://live.ottiptv.cc/huya/11602077
+#EXTINF:-1 group-title="网影",徐峥专场
+https://isus.cc/php/huya.php?id=11602043
+#EXTINF:-1 group-title="网影",徐峥专场
+https://live.ottiptv.cc/huya/11602043
+#EXTINF:-1 group-title="网影",徐克专场
+https://isus.cc/php/huya.php?id=11352909
+#EXTINF:-1 group-title="网影",王晶专场
+https://isus.cc/php/huya.php?id=11602058
+#EXTINF:-1 group-title="网影",王晶专场
+http://cfss.cc/cdn/huya/11602058.flv
+#EXTINF:-1 group-title="网影",王晶专场
+https://live.ottiptv.cc/huya/11602058
+#EXTINF:-1 group-title="网影",黄渤专场
+https://isus.cc/php/huya.php?id=11352876
+#EXTINF:-1 group-title="网影",黄渤专场
+http://cfss.cc/cdn/huya/11352876.flv
+#EXTINF:-1 group-title="网影",黄渤专场
+https://live.ottiptv.cc/huya/11352876
+#EXTINF:-1 group-title="网影",沈腾专场
+https://isus.cc/php/huya.php?id=11601968
+#EXTINF:-1 group-title="网影",沈腾专场
+http://cfss.cc/cdn/huya/11601968.flv
+#EXTINF:-1 group-title="网影",沈腾专场
+https://live.ottiptv.cc/huya/11601968
+#EXTINF:-1 group-title="网影",邓超专场
+https://isus.cc/php/huya.php?id=11336592
+#EXTINF:-1 group-title="网影",古天乐专场
+https://isus.cc/php/huya.php?id=29982675
+#EXTINF:-1 group-title="网影",古天乐专场
+http://cfss.cc/cdn/huya/11602041.flv
+#EXTINF:-1 group-title="网影",古天乐专场
+https://live.ottiptv.cc/huya/29982675
+#EXTINF:-1 group-title="网影",林正英专场
+https://isus.cc/php/huya.php?id=11342421
+#EXTINF:-1 group-title="网影",林正英专场
+https://live.ottiptv.cc/huya/11342421
+#EXTINF:-1 group-title="网影",林正英专场
+http://192.151.150.154/live/lblzy.m3u8
+#EXTINF:-1 group-title="网影",林正英专场
+http://198.204.228.26/live/lblzy.m3u8
+#EXTINF:-1 group-title="网影",王宝强专场
+https://isus.cc/php/huya.php?id=30080251
+#EXTINF:-1 group-title="网影",陈小春专场
+https://isus.cc/php/huya.php?id=11336719
+#EXTINF:-1 group-title="网影",郭富城专场
+https://isus.cc/php/huya.php?id=20985865
+#EXTINF:-1 group-title="网影",张卫健专场
+https://isus.cc/php/huya.php?id=11342423
+#EXTINF:-1 group-title="网影",张卫健专场
+https://live.ottiptv.cc/huya/11342423
+#EXTINF:-1 group-title="网影",陈小春专场
+https://live.ottiptv.cc/huya/11336719
+#EXTINF:-1 group-title="网影",甄子丹专场
+http://cfss.cc/cdn/huya/11352935.flv
+#EXTINF:-1 group-title="网影",许冠英专场
+http://cfss.cc/cdn/huya/11601972.flv
+#EXTINF:-1 group-title="网影",邱淑贞专场
+http://cfss.cc/cdn/huya/11352949.flv
+#EXTINF:-1 group-title="网影",周海媚专场
+http://cfss.cc/cdn/huya/11279247.flv
+#EXTINF:-1 group-title="网影",斯坦森专场
+https://isus.cc/php/huya.php?id=21059588
+#EXTINF:-1 group-title="网影",斯坦森专场
+https://live.ottiptv.cc/huya/21059588
+#EXTINF:-1 group-title="网影",马东锡专场
+https://isus.cc/php/huya.php?id=21059556
+#EXTINF:-1 group-title="网影",马东锡专场
+https://live.ottiptv.cc/huya/21059556
+#EXTINF:-1 group-title="网影",埋堆堆专场
+http://cfss.cc/cdn/huya/23864973.flv
+#EXTINF:-1 group-title="网影",科幻片系列
+https://isus.cc/php/huya.php?id=11352965
+#EXTINF:-1 group-title="网影",星球片系列
+https://isus.cc/php/huya.php?id=30080234
+#EXTINF:-1 group-title="网影",战争片系列
+https://isus.cc/php/huya.php?id=21059618
+#EXTINF:-1 group-title="网影",爱情片系列
+https://isus.cc/php/huya.php?id=29982639
+#EXTINF:-1 group-title="网影",奇幻片系列
+https://isus.cc/php/huya.php?id=26355847
+#EXTINF:-1 group-title="网影",穿越片系列
+https://isus.cc/php/huya.php?id=29465892
+#EXTINF:-1 group-title="网影",悬疑片系列
+https://isus.cc/php/huya.php?id=21059530
+#EXTINF:-1 group-title="网影",喜剧片系列
+https://isus.cc/php/huya.php?id=11602044
+#EXTINF:-1 group-title="网影",英雄片系列
+https://isus.cc/php/huya.php?id=11601980
+#EXTINF:-1 group-title="网影",枪战片系列
+https://isus.cc/php/huya.php?id=21059579
+#EXTINF:-1 group-title="网影",警匪片系列
+https://isus.cc/php/huya.php?id=30041512
+#EXTINF:-1 group-title="网影",灾难片系列
+https://isus.cc/php/huya.php?id=23728647
+#EXTINF:-1 group-title="网影",怪兽片系列
+https://isus.cc/php/huya.php?id=29982674
+#EXTINF:-1 group-title="网影",都市剧专区
+https://isus.cc/php/huya.php?id=29982666
+#EXTINF:-1 group-title="网影",强森轮播
+http://cfss.cc/cdn/huya/21059581.flv
+#EXTINF:-1 group-title="网影",玄幻轮播
+http://cfss.cc/cdn/huya/11342414.flv
+#EXTINF:-1 group-title="网影",喜剧轮播
+http://cfss.cc/cdn/huya/11352877.flv
+#EXTINF:-1 group-title="网影",港片轮播
+http://cfss.cc/cdn/huya/11602043.flv
+#EXTINF:-1 group-title="网影",国产轮播
+http://cfss.cc/cdn/huya/11352973.flv
+#EXTINF:-1 group-title="网影",漫威轮播
+http://cfss.cc/cdn/huya/11602034.flv
+#EXTINF:-1 group-title="网影",宇宙轮播
+http://cfss.cc/cdn/huya/11342428.flv
+#EXTINF:-1 group-title="网影",怪兽轮播
+http://cfss.cc/cdn/huya/21059577.flv
+#EXTINF:-1 group-title="网影",武侠轮播
+http://cfss.cc/cdn/huya/11342427.flv
+#EXTINF:-1 group-title="网影",警匪轮播
+http://cfss.cc/cdn/huya/11352886.flv
+#EXTINF:-1 group-title="网影",罪犯轮播
+http://cfss.cc/cdn/huya/11352962.flv
+#EXTINF:-1 group-title="网影",枪战轮播
+http://cfss.cc/cdn/huya/21059579.flv
+#EXTINF:-1 group-title="网影",盗墓轮播
+http://cfss.cc/cdn/huya/21059552.flv
+#EXTINF:-1 group-title="网影",海盗轮播
+http://cfss.cc/cdn/huya/21059595.flv
+#EXTINF:-1 group-title="网影",推荐轮播
+http://cfss.cc/cdn/huya/11602041.flv
+#EXTINF:-1 group-title="网影",救援轮播
+http://cfss.cc/cdn/huya/21059594.flv
+#EXTINF:-1 group-title="网影",热血轮播
+http://cfss.cc/cdn/huya/11352934.flv
+#EXTINF:-1 group-title="网影",谍战轮播
+http://cfss.cc/cdn/huya/21059585.flv
+#EXTINF:-1 group-title="网影",战争轮播
+http://cfss.cc/cdn/huya/21059592.flv
+#EXTINF:-1 group-title="网影",小鬼头轮播
+http://cfss.cc/cdn/huya/11352963.flv
+#EXTINF:-1 group-title="网影",陈翔六点频道
+http://cfss.cc/cdn/huya/11274154.flv
+#EXTINF:-1 group-title="网影",喜剧专场频道
+http://cfss.cc/cdn/huya/11602044.flv
+#EXTINF:-1 group-title="网影",高分动作频道
+http://cfss.cc/cdn/huya/11352884.flv
+#EXTINF:-1 group-title="网影",不挤影院频道
+http://cfss.cc/cdn/huya/11352897.flv
+#EXTINF:-1 group-title="网影",黑帮斗争频道
+http://cfss.cc/cdn/huya/11342419.flv
+#EXTINF:-1 group-title="网影",嫣然影厅频道
+http://cfss.cc/cdn/huya/11601977.flv
+#EXTINF:-1 group-title="网影",女神系列频道
+http://cfss.cc/cdn/huya/11336571.flv
+#EXTINF:-1 group-title="网影",经典女神频道
+http://cfss.cc/cdn/huya/11352909.flv
+#EXTINF:-1 group-title="网影",许氏三杰频道
+http://cfss.cc/cdn/huya/11602033.flv
+#EXTINF:-1 group-title="网影",经典港片频道
+http://cfss.cc/cdn/huya/11352965.flv
+#EXTINF:-1 group-title="网影",镖行天下频道
+http://cfss.cc/cdn/huya/11352969.flv
+#EXTINF:-1 group-title="网影",蘑菇影厅频道
+http://cfss.cc/cdn/huya/11601981.flv
+#EXTINF:-1 group-title="网影",搞笑恐怖频道
+http://cfss.cc/cdn/huya/11601960.flv
+#EXTINF:-1 group-title="网影",死神来了频道
+http://cfss.cc/cdn/huya/11352903.flv
+#EXTINF:-1 group-title="网影",超异能族频道
+http://cfss.cc/cdn/huya/21059586.flv
+#EXTINF:-1 group-title="网影",古墓系列频道
+http://cfss.cc/cdn/huya/11352913.flv
+#EXTINF:-1 group-title="网影",动作电影频道
+http://cfss.cc/cdn/huya/11602077.flv
+#EXTINF:-1 group-title="网影",搞笑喜剧频道
+http://cfss.cc/cdn/huya/11342423.flv
+#EXTINF:-1 group-title="网影",欢笑影院频道
+http://cfss.cc/cdn/huya/11352894.flv
+#EXTINF:-1 group-title="网影",国产悬疑频道
+http://cfss.cc/cdn/huya/11342395.flv
+#EXTINF:-1 group-title="网影",快意江湖频道
+http://cfss.cc/cdn/huya/11342435.flv
+#EXTINF:-1 group-title="网影",喜乐影院频道
+http://cfss.cc/cdn/huya/21059580.flv
+#EXTINF:-1 group-title="网影",怪兽系列频道
+http://cfss.cc/cdn/huya/21059554.flv
+#EXTINF:-1 group-title="网影",杰森斯坦频道
+http://cfss.cc/cdn/huya/21059588.flv
+#EXTINF:-1 group-title="网影",寻秦记轮播
+http://cfss.cc/cdn/huya/29465848.flv
+#EXTINF:-1 group-title="网影",寻秦记轮播
+http://cfss.cc/cdn/huya/29633850.flv
+#EXTINF:-1 group-title="网影",西游记轮播
+http://cfss.cc/cdn/huya/29465859.flv
+#EXTINF:-1 group-title="网影",扫黄先锋频道
+http://cfss.cc/cdn/huya/29465855.flv
+#EXTINF:-1 group-title="网影",楚汉骄雄频道
+http://cfss.cc/cdn/huya/29465854.flv
+#EXTINF:-1 group-title="网影",陀枪师姐频道
+http://cfss.cc/cdn/huya/29465857.flv
+#EXTINF:-1 group-title="网影",法证先锋频道
+http://cfss.cc/cdn/huya/29465861.flv
+#EXTINF:-1 group-title="网影",刑事侦缉频道
+http://cfss.cc/cdn/huya/29465856.flv
+#EXTINF:-1 group-title="网影",笑看风云频道
+http://cfss.cc/cdn/huya/29465858.flv
+#EXTINF:-1 group-title="网影",大唐双龙频道
+http://cfss.cc/cdn/huya/29465850.flv
+#EXTINF:-1 group-title="网影",洗冤录轮播
+http://cfss.cc/cdn/huya/29465851.flv
+#EXTINF:-1 group-title="网影",金枝欲孽频道
+http://cfss.cc/cdn/huya/29465847.flv
+#EXTINF:-1 group-title="网影",野蛮奶奶频道
+http://cfss.cc/cdn/huya/23863796.flv
+#EXTINF:-1 group-title="网影",创世纪轮播
+http://cfss.cc/cdn/huya/29465852.flv
+#EXTINF:-1 group-title="网影",封神榜轮播
+http://cfss.cc/cdn/huya/29465849.flv
+#EXTINF:-1 group-title="网影",神雕侠侣频道
+http://cfss.cc/cdn/huya/30454429.flv
+#EXTINF:-1 group-title="网影",妙手仁心频道
+http://cfss.cc/cdn/huya/29465853.flv
+#EXTINF:-1 group-title="网影",活佛济公频道
+http://cfss.cc/cdn/huya/23903123.flv
+#EXTINF:-1 group-title="网影",倚天屠龙频道
+http://cfss.cc/cdn/huya/27834853.flv
+#EXTINF:-1 group-title="网影",鹿鼎记98频道
+http://cfss.cc/cdn/huya/26355806.flv
+#EXTINF:-1 group-title="网影",小李飞刀频道
+http://cfss.cc/cdn/huya/11342417.flv
+#EXTINF:-1 group-title="网影",水月洞天频道
+http://cfss.cc/cdn/huya/21059567.flv
+#EXTINF:-1 group-title="网影",绝代双娇频道
+http://cfss.cc/cdn/huya/29465867.flv
+#EXTINF:-1 group-title="网影",风云雄霸频道
+http://cfss.cc/cdn/huya/21059612.flv
+#EXTINF:-1 group-title="网影",如懿传轮播
+http://cfss.cc/cdn/huya/29465868.flv
+#EXTINF:-1 group-title="网影",芈月传轮播
+http://cfss.cc/cdn/huya/11352975.flv
+#EXTINF:-1 group-title="网影",延禧攻略频道
+http://cfss.cc/cdn/huya/26355864.flv
+#EXTINF:-1 group-title="网影",王子青蛙频道
+http://cfss.cc/cdn/huya/11601964.flv
+#EXTINF:-1 group-title="网影",永夜星河频道
+http://cfss.cc/cdn/huya/23734169.flv
+#EXTINF:-1 group-title="网影",玫瑰故事频道
+http://cfss.cc/cdn/huya/23865142.flv
+#EXTINF:-1 group-title="网影",漫长季节频道
+http://cfss.cc/cdn/huya/11342393.flv
+#EXTINF:-1 group-title="网影",梦华录轮播
+http://cfss.cc/cdn/huya/11336590.flv
+#EXTINF:-1 group-title="网影",乌龙院闯频道
+http://cfss.cc/cdn/huya/26355767.flv
+#EXTINF:-1 group-title="网影",新楚留香频道
+http://cfss.cc/cdn/huya/26355848.flv
+#EXTINF:-1 group-title="网影",新楚留香频道
+http://cfss.cc/cdn/huya/23863804.flv
+#EXTINF:-1 group-title="网影",无心法师频道
+http://cfss.cc/cdn/huya/30080233.flv
+#EXTINF:-1 group-title="网影",征服轮播
+http://cfss.cc/cdn/huya/30311494.flv
+#EXTINF:-1 group-title="网影",蜡笔小新频道
+http://cfss.cc/cdn/huya/30299353.flv
+#EXTINF:-1 group-title="网影",海绵宝宝频道
+http://cfss.cc/cdn/huya/11352919.flv
+#EXTINF:-1 group-title="网影",龙珠轮播
+http://cfss.cc/cdn/huya/10279885.flv
+#EXTINF:-1 group-title="网影",叮当全集频道
+http://cfss.cc/cdn/huya/11601963.flv
+#EXTINF:-1 group-title="网影",樱桃小丸频道
+http://cfss.cc/cdn/huya/11342394.flv
+#EXTINF:-1 group-title="网影",猫和老鼠频道
+http://cfss.cc/cdn/huya/11352879.flv
+#EXTINF:-1 group-title="网影",精绝古城频道
+http://cfss.cc/cdn/huya/11352871.flv
+#EXTINF:-1 group-title="网影",怒晴湘西频道
+http://cfss.cc/cdn/huya/11602075.flv
+#EXTINF:-1 group-title="网影",龙岭迷窟频道
+http://cfss.cc/cdn/huya/29465863.flv
+#EXTINF:-1 group-title="网影",云南虫谷频道
+http://cfss.cc/cdn/huya/11352898.flv
+#EXTINF:-1 group-title="网影",JJ斗地主频道
+http://cfss.cc/cdn/huya/14079954.flv
+#EXTINF:-1 group-title="网影",亮剑轮播
+http://cfss.cc/cdn/huya/30080238.flv
+#EXTINF:-1 group-title="网影",民兵葛二频道
+http://cfss.cc/cdn/huya/11602072.flv
+#EXTINF:-1 group-title="网影",我的团长频道
+http://cfss.cc/cdn/huya/11352910.flv
+#EXTINF:-1 group-title="网影",铁道游击频道
+http://cfss.cc/cdn/huya/11352936.flv
+#EXTINF:-1 group-title="网影",铁梨花轮播
+http://cfss.cc/cdn/huya/11352912.flv
+#EXTINF:-1 group-title="网影",康熙微服频道
+http://cfss.cc/cdn/huya/11342418.flv
+#EXTINF:-1 group-title="网影",御赐仵作频道
+http://cfss.cc/cdn/huya/11352948.flv
+#EXTINF:-1 group-title="网影",新水浒传频道
+http://cfss.cc/cdn/huya/11342384.flv
+#EXTINF:-1 group-title="网影",开端轮播
+http://cfss.cc/cdn/huya/11342397.flv
+#EXTINF:-1 group-title="网影",神探狄仁频道
+http://cfss.cc/cdn/huya/11352958.flv
+#EXTINF:-1 group-title="网影",三国演义频道
+http://cfss.cc/cdn/huya/11602081.flv
+#EXTINF:-1 group-title="网影",新三国演频道
+http://cfss.cc/cdn/huya/11352944.flv
+#EXTINF:-1 group-title="网影",问心轮播
+http://cfss.cc/cdn/huya/11352890.flv
+#EXTINF:-1 group-title="网影",家有儿女频道
+http://cfss.cc/cdn/huya/29774370.flv
+#EXTINF:-1 group-title="网影",全职高手频道
+http://cfss.cc/cdn/huya/11352901.flv
+#EXTINF:-1 group-title="网影",炊事班的频道
+http://cfss.cc/cdn/huya/19524135.flv
+#EXTINF:-1 group-title="网影",医馆笑传频道
+http://cfss.cc/cdn/huya/11352891.flv
+#EXTINF:-1 group-title="网影",杨光生活频道
+http://cfss.cc/cdn/huya/11602085.flv
+#EXTINF:-1 group-title="网影",陈情令轮播
+http://cfss.cc/cdn/huya/29465862.flv
+#EXTINF:-1 group-title="网影",神医喜来频道
+http://cfss.cc/cdn/huya/11601978.flv
+#EXTINF:-1 group-title="网影",大宋提刑频道
+http://cfss.cc/cdn/huya/26355856.flv
+#EXTINF:-1 group-title="网影",鹊刀门传频道
+http://cfss.cc/cdn/huya/29805872.flv
+#EXTINF:-1 group-title="网影",白鹿原轮播
+http://cfss.cc/cdn/huya/11342416.flv
+#EXTINF:-1 group-title="网影",长相思轮播
+http://cfss.cc/cdn/huya/11336593.flv
+#EXTINF:-1 group-title="网影",你是我的频道
+http://cfss.cc/cdn/huya/11352920.flv
+#EXTINF:-1 group-title="网影",一代枭雄频道
+http://cfss.cc/cdn/huya/11342398.flv
+#EXTINF:-1 group-title="网影",庆余年轮播
+http://cfss.cc/cdn/huya/11352960.flv
+#EXTINF:-1 group-title="网影",铁齿铜牙频道
+http://cfss.cc/cdn/huya/11342396.flv
+#EXTINF:-1 group-title="网影",镖行天下频道
+http://cfss.cc/cdn/huya/11352969.flv
+#EXTINF:-1 group-title="网影",雪中悍刀频道
+http://cfss.cc/cdn/huya/11336592.flv
+#EXTINF:-1 group-title="网影",星汉灿烂频道
+http://cfss.cc/cdn/huya/11336591.flv
+#EXTINF:-1 group-title="网影",将夜轮播
+http://cfss.cc/cdn/huya/11352885.flv
+#EXTINF:-1 group-title="网影",父母爱情频道
+http://cfss.cc/cdn/huya/11602071.flv
+#EXTINF:-1 group-title="网影",大染坊轮播
+http://cfss.cc/cdn/huya/11602086.flv
+#EXTINF:-1 group-title="网影",地下交通频道
+http://cfss.cc/cdn/huya/11342433.flv
+#EXTINF:-1 group-title="网影",邻里一家频道
+http://cfss.cc/cdn/huya/11342426.flv
+#EXTINF:-1 group-title="网影",雍正王朝频道
+http://cfss.cc/cdn/huya/11342439.flv
+#EXTINF:-1 group-title="网影",士兵突击频道
+http://cfss.cc/cdn/huya/11342430.flv
+#EXTINF:-1 group-title="网影",爱情公寓频道
+http://cfss.cc/cdn/huya/11336726.flv

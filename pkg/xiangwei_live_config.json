@@ -1,5 +1,5 @@
 {
-  "version": 15,
+  "version": 16,
   "default": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xiangwei_mytv_full_20261225_v6.json.gz",
   "sources": [
     {
@@ -40,6 +40,16 @@
     {
       "name": "直播｜经典老电影与剧场（10台）",
       "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_classic_movies_20261226.m3u",
+      "enabled": true
+    },
+    {
+      "name": "直播｜ZBDS央视卫视（396台）",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_zbds_iptv4_20270102.txt",
+      "enabled": true
+    },
+    {
+      "name": "直播｜THCY8全量（1933条）",
+      "url": "https://cfg.m2027.icu/gh/mytv2026/ysc-config/main/pkg/xw_src_thcy8_20270102.m3u",
       "enabled": true
     }
   ]
