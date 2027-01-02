@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2027-01-02 03:51:11",
+  "updated": "2027-01-02 04:01:06",
   "sites": {},
   "events": [
     {
@@ -173,13 +173,5 @@
     }
   ],
   "active": 0,
-  "pending": {
-    "PanWebShareGuangYa": {
-      "kind": "original",
-      "count": 1,
-      "first": "2027-01-02 03:51:11",
-      "last": "2027-01-02 03:51:11",
-      "reason": "HTTP 520 / 7343B"
-    }
-  }
+  "pending": {}
 }
